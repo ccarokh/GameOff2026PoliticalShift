@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &955748734777659762
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 876312551606883871}
+  - component: {fileID: 9218608308055533031}
+  - component: {fileID: 3692581614990842236}
+  m_Layer: 0
+  m_Name: ElectionHelper
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &876312551606883871
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955748734777659762}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9218608308055533031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955748734777659762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05f74f9f85abf0e729b1fa7235884251, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Characters.CharacterAppearance
+  m_Catalog: {fileID: 11400000, guid: ead2ec380566c4230b2657b302daa19a, type: 2}
+  m_Seed: 0
+  m_RandomSeed: 0
+  m_Blink: 1
+  m_BlinkInterval: {x: 2, y: 6}
+  m_BlinkDuration: 0.14
+  m_Genome:
+    Seed: 0
+    BodyScale: {x: 1, y: 1}
+    Slots:
+    - Part: 0
+      Recolored: 0
+      Color: {x: 0, y: 0}
+      OffsetY: 0
+      Scale: 0
+    - Part: 0
+      Recolored: 0
+      Color: {x: 0, y: 0}
+      OffsetY: 0
+      Scale: 0
+    - Part: 0
+      Recolored: 0
+      Color: {x: 0, y: 0}
+      OffsetY: 0
+      Scale: 0
+    - Part: 0
+      Recolored: 0
+      Color: {x: 0, y: 0}
+      OffsetY: 0
+      Scale: 0
+    - Part: 0
+      Recolored: 0
+      Color: {x: 0, y: 0}
+      OffsetY: 0
+      Scale: 0
+    Human:
+      Enabled: 0
+      Skin:
+        Gray: 0
+        Hue: 0
+        Shade: 0
+      Shirt:
+        Gray: 0
+        Hue: 0
+        Shade: 0
+      Pants:
+        Gray: 0
+        Hue: 0
+        Shade: 0
+      StripeTop:
+        Gray: 0
+        Hue: 0
+        Shade: 0
+      StripeBottom:
+        Gray: 0
+        Hue: 0
+        Shade: 0
+      HairColor:
+        Gray: 0
+        Hue: 0
+        Shade: 0
+      HairAccent:
+        Gray: 0
+        Hue: 0
+        Shade: 0
+      ShirtTop: 0
+      ShirtBottom: 0
+      StripeTopWidth: 0
+      StripeBottomWidth: 0
+      Nose: 0
+      NoseSize: 0
+      NoseY: 0
+      Ears: 0
+      EarSize: 0
+      EarY: 0
+      Hair: 0
+      FringeY: 0
+      LegLift: 0
+      LongSleeves: 0
+      Shoes:
+        Gray: 0
+        Hue: 0
+        Shade: 0
+      EyesBottom: 0
+      EyesTop: 0
+      MouthBottom: 0
+      MouthTop: 0
+      Eyes: 0
+      Brows: 0
+      Mouth: 0
+      Capped: 0
+      Outfit: 0
+--- !u!136 &3692581614990842236
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955748734777659762}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}

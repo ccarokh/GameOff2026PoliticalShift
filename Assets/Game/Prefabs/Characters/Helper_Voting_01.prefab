@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2228157640063489132
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 876312551606883871, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 876312551606883871, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 876312551606883871, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 876312551606883871, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 876312551606883871, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 876312551606883871, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 876312551606883871, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 876312551606883871, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 876312551606883871, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 876312551606883871, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 955748734777659762, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_Name
+      value: Helper_Voting_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 9218608308055533031, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      propertyPath: m_Seed
+      value: 66012
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 955748734777659762, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4793471122924827206}
+  m_SourcePrefab: {fileID: 100100000, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+--- !u!1 &1418495311566669086 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 955748734777659762, guid: 6993a3ac19a40dc5497c45d83f43750d, type: 3}
+  m_PrefabInstance: {fileID: 2228157640063489132}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4793471122924827206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418495311566669086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22dd0cbd8cf748d8b83d6554343b652a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Characters.HelperShirt
+  m_Colour:
+    Gray: 0
+    Hue: 0.47
+    Shade: 0.42
+  m_LongSleeves: 0
+  m_Lettering: {fileID: 6747659997073354590, guid: c6148a5bffaf4780a6ed760a444c912e, type: 3}

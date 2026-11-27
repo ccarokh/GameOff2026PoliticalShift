@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd85090d4a83b3466a7349c81f7a374f, type: 3}
+  m_Name: CoffeeMachine
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Shop.ShopItem
+  m_Title:
+    m_TableReference:
+      m_TableCollectionName: Menu
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ShopItemCoffeeMachineName
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_Description:
+    m_TableReference:
+      m_TableCollectionName: Menu
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ShopItemCoffeeMachineDescription
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_Price: 40
+  m_Category: 0
+  m_Effect: 10
+  m_EffectValue: 2
+  m_Repeatable: 0
+  m_ComingSoon: 0
+  m_AvailableFromElection: 2
+  m_RequiredItem: {fileID: 11400000, guid: d910f36c5e36a4b4f95b5becb857f3e1, type: 2}
+  m_EffectDefinition: {fileID: 11400000, guid: 44b6efb79cbefc2358303df9161649aa, type: 2}
+  references:
+    version: 2
+    RefIds: []

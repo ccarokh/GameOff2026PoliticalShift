@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7b2840b6459eeb7182296d91a78431e, type: 3}
+  m_Name: ToolModels
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Tools.ToolModels
+  m_SqueakyHammer: {fileID: 4885151242324056468, guid: 4a8f3e8c243a4750b710d37adb7b99a3, type: 3}
+  m_WaterGun: {fileID: 6083938847873242277, guid: 85d124e58bf34bb78bbcda3cd308ea01, type: 3}
+  m_DartBlaster: {fileID: 7843760973239618640, guid: 54910f33817a42f18c9998b832e41cce, type: 3}
+  m_FoamDart: {fileID: 3905130590086842823, guid: 73237b7eaea8420cba98cbedd7393e09, type: 3}
+  m_FistGuard: {fileID: 0}
+  m_FistJab: {fileID: 7400000, guid: 28870e052cfb5027b8b3d88f0c5c01a4, type: 2}
+  m_FistCross: {fileID: 7400000, guid: 4099e6d665ab51f8180820e941e6f594, type: 2}
+  m_Crouch: {fileID: 7400000, guid: ea02cff53d3eb8584940481e8324f9fa, type: 2}
+  m_PlayerCatalog: {fileID: 11400000, guid: ead2ec380566c4230b2657b302daa19a, type: 2}
+  m_Fists:
+    Range: 1.5
+    Radius: 0.25
+    Cooldown: 0.55
+    PunchSeconds: 0.25
+    ClipSpeed: 1.6
+    JabHitAt: 0.27
+    CrossHitAt: 0.28
+    ShoveDistance: 0.45
+    ShoveSeconds: 0.15
+    StaggerSeconds: 0.45
+    DefiantHitsBack: 1
+  m_HammerSqueaks:
+  - {fileID: 8300000, guid: fbcd03bd12cc49601a5bd1825fae3240, type: 3}
+  - {fileID: 8300000, guid: aeb1ba95a312ef9f9973f8c3fb600e72, type: 3}
+  - {fileID: 8300000, guid: 2ed35962bff3a6e2096fc1b6270deec4, type: 3}
+  - {fileID: 8300000, guid: 02e8b13cf54e1fcb7ab23d03fc0048a0, type: 3}
+  - {fileID: 8300000, guid: 135e1f51cc821162ab3b43f8ba85c95a, type: 3}
+  - {fileID: 8300000, guid: 449fedf3b31e62096ab37aab95579bdf, type: 3}
+  m_WaterMaterial: {fileID: 2100000, guid: 153d5193b43e37ba0b9b625aab7c29fe, type: 2}

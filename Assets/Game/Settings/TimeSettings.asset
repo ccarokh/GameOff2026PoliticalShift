@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d94daae0731d02f4abce7d026fe86641, type: 3}
+  m_Name: TimeSettings
+  m_EditorClassIdentifier: Assembly-CSharp::TimeSettings
+  m_Clock:
+    m_RealSecondsPerGameHour: 30
+    m_StartTime:
+      m_Hour: 8
+      m_Minute: 0
+  m_Voting:
+    m_Start:
+      m_Hour: 8
+      m_Minute: 0
+    m_End:
+      m_Hour: 20
+      m_Minute: 0
+  m_Counting:
+    m_Start:
+      m_Hour: 20
+      m_Minute: 0
+    m_End:
+      m_Hour: 6
+      m_Minute: 0

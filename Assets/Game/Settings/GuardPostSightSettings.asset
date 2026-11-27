@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2b7f1c3c47393bc0836fee4313746f2, type: 3}
+  m_Name: GuardPostSightSettings
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Guard.GuardSightSettings
+  m_Range: 10
+  m_HalfAngle: 45
+  m_RayCount: 61
+  m_EyeHeight: 1.55
+  m_FloorOffset: 0.03
+  m_IdleColor: {r: 1, g: 0.85, b: 0.25, a: 0.12}
+  m_AlertColor: {r: 1, g: 0.15, b: 0.1, a: 0.38}
+  m_PulseSpeed: 2.5
+  m_Material: {fileID: 2100000, guid: 3dd31c5123845b57a83288660fbfc7c5, type: 2}

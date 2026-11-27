@@ -1,0 +1,165 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Interaction_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 1617516fb2dd04dd79f76618c889882b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 691544064
+    m_Localized: Use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 716709888
+    m_Localized: Use computer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8590328340480
+    m_Localized: Vote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37959960633344
+    m_Localized: Change clothes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37959981604864
+    m_Localized: Change clothes first (management office)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47465197215744
+    m_Localized: No outfits left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 254944329867264
+    m_Localized: Occupied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283771970002944
+    m_Localized: RESULTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283771986780162
+    m_Localized: INVALID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341529520082948
+    m_Localized: Polling station closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969527390642176
+    m_Localized: Pick up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969527411613696
+    m_Localized: Caller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969527411613697
+    m_Localized: "Hello? This is {red}. Quick question: how many votes do I have?
+      \u2026 All of them? Very good. Keep it that way."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969527411613698
+    m_Localized: "Hi, it's {blue}. Sorry, I fell asleep. Did I win yet? \u2026 Wake
+      me when I do."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969527411613699
+    m_Localized: Pizza delivery for the polling station. Three large, extra ballots.
+      Who orders extra ballots?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969527411613700
+    m_Localized: This is the Ministry of Totally Fair Elections. Please keep the
+      ballot box closed. No reason. Bye.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969527411613701
+    m_Localized: Hello, I'd like to vote by phone. Both candidates, please. Twice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969527411613702
+    m_Localized: Hi, it's your mother. Are you rigging an election again? Put on
+      a jacket, it's cold.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969527411613703
+    m_Localized: '{red} again. Someone says {blue} is ahead. Fake news! Recount everything.
+      Twice.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052625369309184
+    m_Localized: Sit down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052625402863616
+    m_Localized: "\xD7{0} \u2013 [Space] Stand up"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052625402863617
+    m_Localized: "\xD7{0} \u2013 [B] Stand up"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1507955358404608
+    m_Localized: "Punch in \u2013 start the shift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1507955379376128
+    m_Localized: Hold to punch out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1507955383570432
+    m_Localized: "{0} costumes left \u2013 hold to punch out"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1507955383570433
+    m_Localized: "1 costume left \u2013 hold to punch out"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1507955383570434
+    m_Localized: "You can still vote once \u2013 hold to punch out"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1507955383570435
+    m_Localized: "{0} ballot boxes still to count \u2013 the shift is not over"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1507955383570436
+    m_Localized: "1 ballot box still to count \u2013 the shift is not over"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1507955383570437
+    m_Localized: The shift is over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1507955383570438
+    m_Localized: '[Space] Stand up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1507955383570439
+    m_Localized: '[B] Stand up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2021962766884864
+    m_Localized: Refill water pistol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2021962771079168
+    m_Localized: Tank is full
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

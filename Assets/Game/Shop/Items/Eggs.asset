@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd85090d4a83b3466a7349c81f7a374f, type: 3}
+  m_Name: Eggs
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Shop.ShopItem
+  m_Title:
+    m_TableReference:
+      m_TableCollectionName: Menu
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ShopItemEggsName
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_Description:
+    m_TableReference:
+      m_TableCollectionName: Menu
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ShopItemEggsDescription
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_Price: 40
+  m_Category: 3
+  m_Effect: 20
+  m_EffectValue: 0
+  m_Repeatable: 1
+  m_ComingSoon: 0
+  m_AvailableFromElection: 2
+  m_RequiredItem: {fileID: 0}
+  m_UnitsPerPurchase: 3
+  m_EffectDefinition: {fileID: 11400000, guid: 54efbeaf94383cb69a971563a6394c0e, type: 2}
+  references:
+    version: 2
+    RefIds: []

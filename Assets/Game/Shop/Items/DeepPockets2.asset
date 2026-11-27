@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd85090d4a83b3466a7349c81f7a374f, type: 3}
+  m_Name: DeepPockets2
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Shop.ShopItem
+  m_Title:
+    m_TableReference:
+      m_TableCollectionName: Menu
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ShopItemDeepPockets2Name
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_Description:
+    m_TableReference:
+      m_TableCollectionName: Menu
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ShopItemDeepPocketsDescription
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_Price: 100
+  m_Category: 0
+  m_Effect: -1
+  m_EffectValue: 10
+  m_Repeatable: 0
+  m_ComingSoon: 0
+  m_AvailableFromElection: 4
+  m_RequiredItem: {fileID: 11400000, guid: 1d803f061488fa342b72acde24c0d3ff, type: 2}
+  m_UnitsPerPurchase: 1
+  m_EffectDefinition: {fileID: 11400000, guid: 3ce0f855544c795308a10ad24328c095, type: 2}
+  references:
+    version: 2
+    RefIds: []

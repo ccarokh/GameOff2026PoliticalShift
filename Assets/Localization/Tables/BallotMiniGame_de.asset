@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: BallotMiniGame_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 5d201c79f6e87fa4d8c43823f76de3a7, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 356093952
+    m_Localized: "G\xFCltig: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065472
+    m_Localized: "Ung\xFCltig: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065473
+    m_Localized: Zieh einen Wahlzettel in die Tischmitte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065474
+    m_Localized: Kreuze genau eine Partei an
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065475
+    m_Localized: Zum Falten die obere oder untere Kante greifen und zur anderen Kante
+      ziehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065476
+    m_Localized: Zieh den gefalteten Zettel in die Urne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065477
+    m_Localized: "Zeit abgelaufen!\n\nG\xFCltige Stimmen: {0}\nUng\xFCltige Stimmen:
+      {1}\n\n{2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065478
+    m_Localized: "Klicken f\xFCr eine neue Runde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065479
+    m_Localized: Klicken zum Beenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4706662883328
+    m_Localized: "Erwischt \u2013 Stimmen verfallen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515468930158592
+    m_Localized: Kreis anklicken, um das Kreuz zu stempeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515468951130112
+    m_Localized: Leuchtende Kante anklicken zum Falten
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

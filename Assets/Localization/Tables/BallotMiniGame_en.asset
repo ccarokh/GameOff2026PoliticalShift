@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: BallotMiniGame_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 5d201c79f6e87fa4d8c43823f76de3a7, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 356093952
+    m_Localized: 'Valid: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065472
+    m_Localized: 'Invalid: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065473
+    m_Localized: Drag a ballot to the middle of the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065474
+    m_Localized: Mark exactly one party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065475
+    m_Localized: To fold, grab the top or bottom edge and drag it to the opposite
+      edge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065476
+    m_Localized: Drag the folded ballot into the ballot box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065477
+    m_Localized: 'Time''s up!
+
+
+      Valid votes: {0}
+
+      Invalid votes: {1}
+
+
+      {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065478
+    m_Localized: Click to start a new round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065479
+    m_Localized: Click to finish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4706662883328
+    m_Localized: "Caught \u2013 votes forfeited"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515468930158592
+    m_Localized: Click a circle to stamp your cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515468951130112
+    m_Localized: Click a glowing edge to fold
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

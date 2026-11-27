@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cd3cdfdbc1cf2e69ab48bed45e3f2c7, type: 3}
+  m_Name: KnockedOut
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Characters.ExpressionPreset
+  Expression: 10
+  Priority: 8
+  Duration: 0
+  Face:
+    BrowY: -2
+    BrowAngle: 0
+    BrowAsym: 0
+    LidTop: 0.12
+    LidBottom: 0
+    LidAngle: 0
+    LidAsym: 0
+    Pupil: 1
+    EyeScale: 1
+    LookX: 0
+    LookY: 0
+    MouthWidth: 26
+    MouthCurve: -0.2
+    MouthOpen: 0.5
+    MouthRound: 0.35
+    MouthWave: 0
+    MouthSkew: 0
+    Teeth: 0
+    Tongue: 1
+    Blush: 0
+    Flush: 0
+    Gloom: 0
+    Sweat: 0
+    EarAngle: 0
+    GlassesSlide: 0
+    Tears: 0
+  Eyes: 3
+  Effects: 4096
+  Hands: 10
+  Body: 10

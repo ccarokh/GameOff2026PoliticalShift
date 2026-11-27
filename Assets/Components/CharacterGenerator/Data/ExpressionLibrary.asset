@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cade41ca0552860f78897ec8173dea4d, type: 3}
+  m_Name: ExpressionLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Characters.ExpressionLibrary
+  Presets:
+  - {fileID: 11400000, guid: dd895e2b9477a998f8604786348ff270, type: 2}
+  - {fileID: 11400000, guid: ec71a6d9f3b5daf02935c1428464c97b, type: 2}
+  - {fileID: 11400000, guid: 55b2c19eab49d866a9eab7047dd00fb2, type: 2}
+  - {fileID: 11400000, guid: b1cbd77db42b3d27f988af7d0802c94d, type: 2}
+  - {fileID: 11400000, guid: 435561a15308a06cba2baa89c0134c33, type: 2}
+  - {fileID: 11400000, guid: db064f38e4fcf0e3a8e0685d0c340ca1, type: 2}
+  - {fileID: 11400000, guid: 4bce68a5aae1d1afca3213d9f467e49a, type: 2}
+  - {fileID: 11400000, guid: 4f4798b88e02c8d1b83805bb3d11fdd7, type: 2}
+  - {fileID: 11400000, guid: 198959e8a339e9141b298fdbabff350f, type: 2}
+  - {fileID: 11400000, guid: ff3c00397fd65094ab1437c32ada8f6d, type: 2}
+  - {fileID: 11400000, guid: c449d5d7255db3a298dbc28ec1beba11, type: 2}
+  - {fileID: 11400000, guid: e2525536afc44cafd800f4ea8a76225e, type: 2}
+  - {fileID: 11400000, guid: e8eb9257d62706fc18e6acbc35158a01, type: 2}
+  - {fileID: 11400000, guid: 2c56fa14cc5bb50088dd835c710659d6, type: 2}

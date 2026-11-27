@@ -1,0 +1,1221 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Menu_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 355ff8f5137b20c48a32edb602db5977, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 582586368
+    m_Localized: Play Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 624529408
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723712
+    m_Localized: Exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723713
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723714
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723715
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723716
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723717
+    m_Localized: Close Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723718
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723719
+    m_Localized: Master Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723720
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723721
+    m_Localized: Sound Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723722
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723723
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723724
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 206101965971456
+    m_Localized: Who are you rigging the election for?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 206101991137280
+    m_Localized: Red Party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 206101991137281
+    m_Localized: Blue Party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090437582848
+    m_Localized: Display Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090454360064
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090454360065
+    m_Localized: Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090454360066
+    m_Localized: Windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609210712064
+    m_Localized: Campaign Supplies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683584
+    m_Localized: 'Balance: ${0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683585
+    m_Localized: ${0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109900
+    m_Localized: Checks your booth after {0} s instead of {1} s.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109899
+    m_Localized: Lazy Poll Worker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683588
+    m_Localized: Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683589
+    m_Localized: Owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683590
+    m_Localized: Too little money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109898
+    m_Localized: '{0} costumes per election instead of {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109897
+    m_Localized: More Costumes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109896
+    m_Localized: Marked ballots fold themselves.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109895
+    m_Localized: Origami Handbook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109894
+    m_Localized: Click a circle to stamp your cross.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109893
+    m_Localized: Voting Stamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109892
+    m_Localized: Walk and sprint {0} % faster.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109891
+    m_Localized: Runner Shoes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109890
+    m_Localized: Coming soon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109889
+    m_Localized: Staff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109888
+    m_Localized: Weapons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469508972544
+    m_Localized: Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109901
+    m_Localized: Deep Pockets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109902
+    m_Localized: Carry {0} ready-made ballots from the printer instead of {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109903
+    m_Localized: Squeaky Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109904
+    m_Localized: "Bonk voters out of the way \u2013 with a squeak. Tool slot 2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109907
+    m_Localized: Hired Help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109908
+    m_Localized: Staff who rig the vote for you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952779975172096
+    m_Localized: Continue (Day {0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952780008726528
+    m_Localized: Start a new campaign? Your saved game (day {0}) will be overwritten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952780008726529
+    m_Localized: New campaign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952780008726530
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367107612672
+    m_Localized: General
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944320
+    m_Localized: Display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944321
+    m_Localized: Graphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944322
+    m_Localized: Render Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944323
+    m_Localized: VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944324
+    m_Localized: Frame Rate Limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944325
+    m_Localized: Quality Preset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944326
+    m_Localized: Shadows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944327
+    m_Localized: Ambient Occlusion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944328
+    m_Localized: Bloom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944329
+    m_Localized: Anti-Aliasing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944330
+    m_Localized: Restore Defaults
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944331
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944332
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944333
+    m_Localized: Low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944334
+    m_Localized: Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944335
+    m_Localized: High
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944336
+    m_Localized: Ultra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944337
+    m_Localized: Custom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944338
+    m_Localized: Unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944339
+    m_Localized: FXAA (fast)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944340
+    m_Localized: SMAA (sharp)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944341
+    m_Localized: native
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944342
+    m_Localized: Overall volume of the whole game. Turns everything up or down at
+      once.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944343
+    m_Localized: Volume of the background music.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944344
+    m_Localized: 'Volume of the sounds in the game world: steps, doors, voices, stamps.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944345
+    m_Localized: Volume of the menu and interface sounds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944346
+    m_Localized: Language of all texts in the game. Changes at once.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944347
+    m_Localized: Fullscreen fills the whole monitor. Windowed runs the game in a
+      window you can move.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944348
+    m_Localized: Size of the picture in pixels. Your monitor's largest size looks
+      sharpest. To save performance, lower the render resolution instead - menus
+      stay sharp.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944349
+    m_Localized: 'Draws the 3D world at a part of the screen resolution and scales
+      it up; menus and texts stay sharp. 75% saves a lot on weaker graphics cards,
+      the picture gets a little softer. Effect on performance: high.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944350
+    m_Localized: Matches the frame rate to your monitor. Prevents torn pictures and
+      keeps the graphics card from working harder than needed. Turn it off only if
+      the controls feel delayed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944351
+    m_Localized: Caps the frames per second while VSync is off. A limit saves power
+      and keeps laptops cool and quiet. Has no effect while VSync is on.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944352
+    m_Localized: Sets shadows, ambient occlusion, bloom and anti-aliasing at once.
+      Low for weak computers, High is the intended look, Ultra for strong graphics
+      cards. Changing a single option switches to Custom.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944353
+    m_Localized: 'Sun shadows indoors and outside. Higher steps reach further and
+      have cleaner, softer edges. Off saves the most, but daylight then looks flat.
+      Effect on performance: high.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944354
+    m_Localized: 'Darkens corners, gaps and the spots where things touch, so objects
+      look grounded. Low computes it at half resolution. Effect on performance: medium.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944355
+    m_Localized: 'Lets bright lights glow softly: lamps, neon signs, the sun. Effect
+      on performance: low.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944356
+    m_Localized: 'Smooths jagged edges. FXAA is very fast but slightly blurry, SMAA
+      is sharper and costs a little more. Effect on performance: low.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944357
+    m_Localized: Volumes and language.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944358
+    m_Localized: Window, resolution and frame rate - what suits your monitor and
+      computer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944359
+    m_Localized: 'Picture quality: one preset for everything, or shadows, effects
+      and edge smoothing one by one.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944360
+    m_Localized: Saves your settings and goes back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944361
+    m_Localized: Sets the four volumes back to their defaults. The language stays.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944362
+    m_Localized: Sets render resolution, VSync and frame rate limit back to their
+      defaults. Display mode and resolution stay.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944363
+    m_Localized: Sets the graphics back to the High preset.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944364
+    m_Localized: Point at an option or select it to see what it does.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673818652672
+    m_Localized: Continue ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673843818496
+    m_Localized: Election Select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673843818497
+    m_Localized: Which election do you want to play again?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673843818498
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014526599168
+    m_Localized: 'Balance: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570688
+    m_Localized: Locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570689
+    m_Localized: 'Available from: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570690
+    m_Localized: 'Needs first: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570691
+    m_Localized: Ballot Stack II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570692
+    m_Localized: Ballot Stack III
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570693
+    m_Localized: Ballot Stack IV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570694
+    m_Localized: Up to {0} ballots per booth visit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570695
+    m_Localized: 4th Costume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570696
+    m_Localized: 5th Costume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570697
+    m_Localized: 6th Costume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570698
+    m_Localized: Lazy Poll Worker I
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570699
+    m_Localized: Lazy Poll Worker II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570700
+    m_Localized: Streak x2.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570701
+    m_Localized: Streak x3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570702
+    m_Localized: Your booth streak pays up to x{0} on every vote of the visit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804569296896
+    m_Localized: Coffee Machine Upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804590268416
+    m_Localized: '{0} % more coffee breaks for the supervisor - just as short, only
+      more often.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804590268417
+    m_Localized: Espresso Machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804590268418
+    m_Localized: '{0} % more breaks - he is hardly at his post any more.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1974021867970560
+    m_Localized: Water Pistol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1974021897330688
+    m_Localized: "Soaks voters \u2013 they go home without voting. 8 shots, refill
+      at the water cooler. Tool slot 3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1977071412191232
+    m_Localized: Foam Dart Blaster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1977071437357056
+    m_Localized: "Darts that get on nerves \u2013 a voter you hit grumbles and goes
+      home without voting. 6 darts, [R] to reload. Tool slot 4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801214656512
+    m_Localized: Sorting Tray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599552
+    m_Localized: Untouched ballots that are already a vote for you file themselves.
+      Invalid and blank ones stay - they are still worth something.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599553
+    m_Localized: Sorting Tray II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599554
+    m_Localized: Files the opponent's ballots as well. Speed instead of margin -
+      switch it at the computer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599555
+    m_Localized: Big Eraser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599556
+    m_Localized: Rubs {0} % wider, so a cross takes fewer strokes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599557
+    m_Localized: Premium Eraser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599558
+    m_Localized: Wider, and takes {1} % more speed before it smears.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793856
+    m_Localized: Registry Access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793857
+    m_Localized: Rebook up to {0} postal votes a night at the computer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793858
+    m_Localized: Ballot Printer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793859
+    m_Localized: "Prints {0} ready-marked ballots an hour into a tray of {1} \u2013
+      pick them up in the management office. Extra votes in the booth, quick swaps
+      [W] at night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793860
+    m_Localized: Ballot Printer II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793861
+    m_Localized: 'Twice as fast: {0} ballots an hour, and the tray holds {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793862
+    m_Localized: A Friend at the Table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793863
+    m_Localized: One of the poll workers moves opponent ballots onto the invalid
+      pile - only as many as go unnoticed. A restless room gets him caught.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793864
+    m_Localized: Your Friend Gets Bold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793865
+    m_Localized: The same man with more nerve - he now counts the opponent's ballots
+      as yours. No second helper, but the full risk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000858148864
+    m_Localized: Complice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869120
+    m_Localized: '{0} man votes for you all day. Up to {1} votes - warn him when
+      a guard checks him.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869121
+    m_Localized: Second complice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869122
+    m_Localized: '{0} men vote for you all day. Up to {1} votes - and two checks
+      to answer.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869123
+    m_Localized: Spare costumes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869124
+    m_Localized: '{0} more booth visits for every complice. Up to {1} votes a day.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951978970550272
+    m_Localized: Tutorials
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951979012493312
+    m_Localized: Show again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951979012493313
+    m_Localized: The explanation cards show once each. This button forgets all of
+      them, so every card opens again the next time its situation comes up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951979012493314
+    m_Localized: "Done \u2013 every explanation card was forgotten and opens again
+      the next time its situation comes up."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3853060681506816
+    m_Localized: Distractions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3853060702478336
+    m_Localized: Eggs (pack of 3)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3853060702478337
+    m_Localized: 'Put one in the microwave in the guard room and get out: when it
+      pops, the election supervisor spends half an hour cleaning up and sees nothing
+      of the corridor. Just don''t let him see you do it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877010997248
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968768
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968769
+    m_Localized: ON THE MOVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968770
+    m_Localized: BOOTH AND COUNTING TABLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968771
+    m_Localized: Restart the day? Everything since you punched in is lost.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968772
+    m_Localized: "Back to the main menu? The running day is lost \u2013 the campaign
+      is saved at the end of each day."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968773
+    m_Localized: "Quit the game? The running day is lost \u2013 the campaign is saved
+      at the end of each day."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968774
+    m_Localized: WASD / arrow keys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968775
+    m_Localized: Walk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968776
+    m_Localized: Left stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968777
+    m_Localized: Mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968778
+    m_Localized: Look around
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968779
+    m_Localized: Right stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968780
+    m_Localized: Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968781
+    m_Localized: Sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968782
+    m_Localized: Press left stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968783
+    m_Localized: C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968784
+    m_Localized: Crouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968785
+    m_Localized: Press right stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968786
+    m_Localized: E
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968787
+    m_Localized: "Use \u2013 booth, mirror, shop, printer, counting"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968788
+    m_Localized: A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968789
+    m_Localized: E on a voter in a booth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968790
+    m_Localized: Report the voter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968791
+    m_Localized: A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968792
+    m_Localized: Hold E at the punch clock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163072
+    m_Localized: "Punch out \u2013 fast forward"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163073
+    m_Localized: Hold A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163074
+    m_Localized: Left mouse button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163075
+    m_Localized: Punch, use the tool in your hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163076
+    m_Localized: RT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163077
+    m_Localized: "1 \u2013 4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163078
+    m_Localized: Choose a tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163079
+    m_Localized: D-pad left / right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163080
+    m_Localized: Q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163081
+    m_Localized: Put the tool away, take it again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163082
+    m_Localized: Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163083
+    m_Localized: R
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163084
+    m_Localized: Reload
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163085
+    m_Localized: X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163086
+    m_Localized: G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163087
+    m_Localized: Warn your bought counter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163088
+    m_Localized: LB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163089
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163090
+    m_Localized: 'Expand the HUD (hold: while held)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163091
+    m_Localized: View
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163092
+    m_Localized: Esc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163093
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163094
+    m_Localized: Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163095
+    m_Localized: Left mouse button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163096
+    m_Localized: Take, mark, fold and drop ballots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163097
+    m_Localized: "\u2013"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163098
+    m_Localized: Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163099
+    m_Localized: Get out of the booth, stand up, close info cards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163100
+    m_Localized: 'B (cards: A)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163101
+    m_Localized: A / S / D
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163102
+    m_Localized: Onto the opponent's, the invalid or your pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163103
+    m_Localized: "\u2013"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163104
+    m_Localized: "W \xB7 Backspace"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163105
+    m_Localized: "Swap in a ballot from your pocket \xB7 undo the last stroke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163106
+    m_Localized: "\u2013"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163107
+    m_Localized: Space (box sorted)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163108
+    m_Localized: "Sign the record \u2013 you stand up by yourself"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163109
+    m_Localized: B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5671889304915968
+    m_Localized: Deep Pockets II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365585051648
+    m_Localized: "Live \xB7 Election Night Special"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383297
+    m_Localized: Every vote counts. Some count twice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383298
+    m_Localized: Press any key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383299
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383300
+    m_Localized: "{0} \xB7 Day {1} \xB7 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383301
+    m_Localized: New campaign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383302
+    m_Localized: asks first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383303
+    m_Localized: '{0} elections reached'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383304
+    m_Localized: After winning election {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383305
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383306
+    m_Localized: "Next up \xB7 Day {0} \xB7 Election {1} of {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383307
+    m_Localized: "Your first election \xB7 {0} of {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383308
+    m_Localized: '{0} prize'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383309
+    m_Localized: open {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383310
+    m_Localized: '{0} for the opponent'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383311
+    m_Localized: Campaign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383312
+    m_Localized: '{0} in the fund'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383313
+    m_Localized: "{0} prize \xB7 open {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383314
+    m_Localized: Select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383315
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383316
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383317
+    m_Localized: Breaking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383318
+    m_Localized: Poll worker cries into a cardboard cutout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383319
+    m_Localized: 'Analysts: "More costumes would have helped"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383320
+    m_Localized: Authority considers coin toss, can't find a coin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383321
+    m_Localized: 'Record turnout: one voter seen four times in one morning'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383322
+    m_Localized: Ballot box complains of back pain after long count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383323
+    m_Localized: Supervisor's coffee machine under suspicion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383324
+    m_Localized: "Warning \xB7 Overwrites your saved campaign"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383325
+    m_Localized: Start a new campaign?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383326
+    m_Localized: 'Your saved campaign is lost: {0}, day {1}, {2}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383327
+    m_Localized: You start again at the first election, with the starting money and
+      nothing bought.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383328
+    m_Localized: Keyboard + mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383329
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383330
+    m_Localized: "Every key also shows in the game where you need it \u2013 in the
+      yellow hint at the bottom and at the piles of the counting table."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383331
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383332
+    m_Localized: "Political Shift is our entry for the GitHub Game Off 2026. Code,
+      scenes, UI and all sounds were made by the team \u2013 everything else is listed
+      below with its source and licence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383333
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383334
+    m_Localized: '"Local Forecast - Elevator" Kevin MacLeod (incompetech.com)
+
+      Licensed
+      under Creative Commons: By Attribution 4.0
+
+      https://creativecommons.org/licenses/by/4.0/'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383335
+    m_Localized: 3D models
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383336
+    m_Localized: "Default Capsule \u2013 GameDev Essential Kit (Free Edition) by
+      AssetHunts! \u2013 Unity Asset Store EULA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383337
+    m_Localized: "School assets by A.R.S|T. \u2013 Unity Asset Store EULA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383338
+    m_Localized: Animations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383339
+    m_Localized: "Universal Animation Library by Quaternius (quaternius.itch.io)
+      \u2013 CC0 1.0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383340
+    m_Localized: Motion capture from the CMU Graphics Lab Motion Capture Database
+      (mocap.cs.cmu.edu), FBX conversion "Huge FBX Mocap Library" by Ward Dewaele
+      / cMonkeys, made from the BVH conversion by Bruce Hahne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383341
+    m_Localized: The data used in this project was obtained from mocap.cs.cmu.edu.
+      The database was created with funding from NSF EIA-0196217.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383342
+    m_Localized: Fonts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383343
+    m_Localized: "Barlow Condensed by The Barlow Project Authors (Jeremy Tribby)
+      \u2013 SIL Open Font License 1.1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383344
+    m_Localized: "Liberation Sans by Red Hat, Inc. \u2013 SIL Open Font License 1.1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383345
+    m_Localized: Textures and models
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383346
+    m_Localized: "The textures, posters, signs and meshes of the polling station
+      were made by the team \u2013 mostly AI-generated, then reworked by hand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383347
+    m_Localized: Sounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383348
+    m_Localized: "Every sound effect is the team's own: synthesised by our scripts
+      or recorded by us. All rights reserved \u2013 for this project only."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383349
+    m_Localized: Made with
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383350
+    m_Localized: Unity 6 and its packages (Unity Companion License)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383351
+    m_Localized: Street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383352
+    m_Localized: Entrance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383354
+    m_Localized: Voting room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383355
+    m_Localized: Hallway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383356
+    m_Localized: Counting table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5802062247464960
+    m_Localized: Outside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5937841703493632
+    m_Localized: Made by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5937841737048064
+    m_Localized: "The team \u2013 names to come"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5937841737048065
+    m_Localized: "Everything the team made itself \u2013 code, scenes, UI, sounds,
+      textures and models: all rights reserved \u2013 for this project only."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

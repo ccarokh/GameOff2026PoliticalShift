@@ -1,0 +1,1172 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Menu Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Menu
+  m_TableCollectionNameGuidString: 355ff8f5137b20c48a32edb602db5977
+  m_Entries:
+  - m_Id: 582586368
+    m_Key: PlayButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 624529408
+    m_Key: SettingsButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723712
+    m_Key: ExitButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723713
+    m_Key: PauseTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723714
+    m_Key: ResumeButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723715
+    m_Key: RestartButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723716
+    m_Key: MainMenuButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723717
+    m_Key: CloseGameButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723718
+    m_Key: SettingsTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723719
+    m_Key: MasterVolumeLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723720
+    m_Key: MusicVolumeLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723721
+    m_Key: SfxVolumeLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723722
+    m_Key: UiVolumeLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723723
+    m_Key: LanguageLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723724
+    m_Key: BackButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 206101965971456
+    m_Key: PartySelectionTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 206101991137280
+    m_Key: PartyRedName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 206101991137281
+    m_Key: PartyBlueName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090437582848
+    m_Key: DisplayModeLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090454360064
+    m_Key: ResolutionLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090454360065
+    m_Key: DisplayModeFullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090454360066
+    m_Key: DisplayModeWindowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609210712064
+    m_Key: ShopTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683584
+    m_Key: ShopBalance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683585
+    m_Key: ShopPrice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683588
+    m_Key: ShopBuy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683589
+    m_Key: ShopOwned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683590
+    m_Key: ShopTooPoor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469508972544
+    m_Key: ShopTabUpgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109888
+    m_Key: ShopTabWeapons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109889
+    m_Key: ShopTabStaff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109890
+    m_Key: ShopComingSoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109891
+    m_Key: ShopItemRunnerShoesName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109892
+    m_Key: ShopItemRunnerShoesDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109893
+    m_Key: ShopItemVotingStampName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109894
+    m_Key: ShopItemVotingStampDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109895
+    m_Key: ShopItemOrigamiHandbookName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109896
+    m_Key: ShopItemOrigamiHandbookDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109897
+    m_Key: ShopItemMoreCostumesName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109898
+    m_Key: ShopItemMoreCostumesDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109899
+    m_Key: ShopItemLazyPollWorkerName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109900
+    m_Key: ShopItemLazyPollWorkerDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109901
+    m_Key: ShopItemDeepPocketsName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109902
+    m_Key: ShopItemDeepPocketsDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109903
+    m_Key: ShopItemBaseballBatName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109904
+    m_Key: ShopItemBaseballBatDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109907
+    m_Key: ShopItemHiredHelpName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109908
+    m_Key: ShopItemHiredHelpDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952779975172096
+    m_Key: ContinueDay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952780008726528
+    m_Key: NewCampaignQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952780008726529
+    m_Key: NewCampaignConfirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952780008726530
+    m_Key: NewCampaignCancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367107612672
+    m_Key: TabGeneral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944320
+    m_Key: TabDisplay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944321
+    m_Key: TabGraphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944322
+    m_Key: RenderScaleLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944323
+    m_Key: VSyncLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944324
+    m_Key: FrameLimitLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944325
+    m_Key: QualityPresetLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944326
+    m_Key: ShadowsLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944327
+    m_Key: AmbientOcclusionLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944328
+    m_Key: BloomLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944329
+    m_Key: AntiAliasingLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944330
+    m_Key: ResetButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944331
+    m_Key: OptionOff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944332
+    m_Key: OptionOn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944333
+    m_Key: OptionLow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944334
+    m_Key: OptionMedium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944335
+    m_Key: OptionHigh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944336
+    m_Key: OptionUltra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944337
+    m_Key: OptionCustom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944338
+    m_Key: OptionUnlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944339
+    m_Key: OptionFxaa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944340
+    m_Key: OptionSmaa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944341
+    m_Key: OptionNative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944342
+    m_Key: Info_MasterVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944343
+    m_Key: Info_MusicVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944344
+    m_Key: Info_SfxVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944345
+    m_Key: Info_UiVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944346
+    m_Key: Info_Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944347
+    m_Key: Info_DisplayMode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944348
+    m_Key: Info_Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944349
+    m_Key: Info_RenderScale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944350
+    m_Key: Info_VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944351
+    m_Key: Info_FrameLimit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944352
+    m_Key: Info_QualityPreset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944353
+    m_Key: Info_Shadows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944354
+    m_Key: Info_AmbientOcclusion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944355
+    m_Key: Info_Bloom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944356
+    m_Key: Info_AntiAliasing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944357
+    m_Key: Info_TabGeneral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944358
+    m_Key: Info_TabDisplay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944359
+    m_Key: Info_TabGraphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944360
+    m_Key: Info_BackButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944361
+    m_Key: Info_ResetGeneral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944362
+    m_Key: Info_ResetDisplay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944363
+    m_Key: Info_ResetGraphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944364
+    m_Key: Info_Hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673818652672
+    m_Key: ContinueElection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673843818496
+    m_Key: ElectionSelect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673843818497
+    m_Key: ElectionSelectTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673843818498
+    m_Key: ElectionSelectBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014526599168
+    m_Key: ShopBalanceMoney
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570688
+    m_Key: ShopLocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570689
+    m_Key: ShopLockedFrom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570690
+    m_Key: ShopNeedsItem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570691
+    m_Key: ShopItemBallotStackIIName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570692
+    m_Key: ShopItemBallotStackIIIName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570693
+    m_Key: ShopItemBallotStackIVName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570694
+    m_Key: ShopItemBallotStackDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570695
+    m_Key: ShopItemCostume4Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570696
+    m_Key: ShopItemCostume5Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570697
+    m_Key: ShopItemCostume6Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570698
+    m_Key: ShopItemLazyPollWorkerIName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570699
+    m_Key: ShopItemLazyPollWorkerIIName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570700
+    m_Key: ShopItemStreak25Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570701
+    m_Key: ShopItemStreak3Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570702
+    m_Key: ShopItemStreakDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804569296896
+    m_Key: ShopItemCoffeeMachineName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804590268416
+    m_Key: ShopItemCoffeeMachineDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804590268417
+    m_Key: ShopItemEspressoMachineName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804590268418
+    m_Key: ShopItemEspressoMachineDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1974021867970560
+    m_Key: ShopItemWaterGunName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1974021897330688
+    m_Key: ShopItemWaterGunDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1977071412191232
+    m_Key: ShopItemDartBlasterName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1977071437357056
+    m_Key: ShopItemDartBlasterDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801214656512
+    m_Key: ShopItemSorterName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599552
+    m_Key: ShopItemSorterDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599553
+    m_Key: ShopItemSorter2Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599554
+    m_Key: ShopItemSorter2Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599555
+    m_Key: ShopItemBigEraserName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599556
+    m_Key: ShopItemBigEraserDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599557
+    m_Key: ShopItemPremiumEraserName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599558
+    m_Key: ShopItemPremiumEraserDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793856
+    m_Key: ShopItemTerminalName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793857
+    m_Key: ShopItemTerminalDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793858
+    m_Key: ShopItemPrinterName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793859
+    m_Key: ShopItemPrinterDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793860
+    m_Key: ShopItemPrinter2Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793861
+    m_Key: ShopItemPrinter2Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793862
+    m_Key: ShopItemBoughtHelperName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793863
+    m_Key: ShopItemBoughtHelperDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793864
+    m_Key: ShopItemBoughtHelper2Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793865
+    m_Key: ShopItemBoughtHelper2Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000858148864
+    m_Key: ShopItemAccompliceName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869120
+    m_Key: ShopItemAccompliceDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869121
+    m_Key: ShopItemAccomplice2Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869122
+    m_Key: ShopItemAccomplice2Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869123
+    m_Key: ShopItemSpareCostumesName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869124
+    m_Key: ShopItemSpareCostumesDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951978970550272
+    m_Key: TutorialsLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951979012493312
+    m_Key: TutorialsResetButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951979012493313
+    m_Key: Info_Tutorials
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951979012493314
+    m_Key: Info_TutorialsDone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3853060681506816
+    m_Key: ShopTabDistractions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3853060702478336
+    m_Key: ShopItemEggsName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3853060702478337
+    m_Key: ShopItemEggsDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877010997248
+    m_Key: ControlsButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968768
+    m_Key: ControlsTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968769
+    m_Key: ControlsSection01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968770
+    m_Key: ControlsSection02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968771
+    m_Key: PauseRestartQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968772
+    m_Key: PauseMainMenuQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968773
+    m_Key: PauseQuitQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968774
+    m_Key: ControlsKeys01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968775
+    m_Key: ControlsAction01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968776
+    m_Key: ControlsPad01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968777
+    m_Key: ControlsKeys02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968778
+    m_Key: ControlsAction02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968779
+    m_Key: ControlsPad02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968780
+    m_Key: ControlsKeys03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968781
+    m_Key: ControlsAction03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968782
+    m_Key: ControlsPad03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968783
+    m_Key: ControlsKeys04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968784
+    m_Key: ControlsAction04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968785
+    m_Key: ControlsPad04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968786
+    m_Key: ControlsKeys05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968787
+    m_Key: ControlsAction05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968788
+    m_Key: ControlsPad05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968789
+    m_Key: ControlsKeys06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968790
+    m_Key: ControlsAction06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968791
+    m_Key: ControlsPad06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968792
+    m_Key: ControlsKeys07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163072
+    m_Key: ControlsAction07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163073
+    m_Key: ControlsPad07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163074
+    m_Key: ControlsKeys08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163075
+    m_Key: ControlsAction08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163076
+    m_Key: ControlsPad08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163077
+    m_Key: ControlsKeys09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163078
+    m_Key: ControlsAction09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163079
+    m_Key: ControlsPad09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163080
+    m_Key: ControlsKeys10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163081
+    m_Key: ControlsAction10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163082
+    m_Key: ControlsPad10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163083
+    m_Key: ControlsKeys11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163084
+    m_Key: ControlsAction11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163085
+    m_Key: ControlsPad11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163086
+    m_Key: ControlsKeys12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163087
+    m_Key: ControlsAction12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163088
+    m_Key: ControlsPad12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163089
+    m_Key: ControlsKeys13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163090
+    m_Key: ControlsAction13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163091
+    m_Key: ControlsPad13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163092
+    m_Key: ControlsKeys14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163093
+    m_Key: ControlsAction14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163094
+    m_Key: ControlsPad14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163095
+    m_Key: ControlsKeys15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163096
+    m_Key: ControlsAction15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163097
+    m_Key: ControlsPad15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163098
+    m_Key: ControlsKeys16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163099
+    m_Key: ControlsAction16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163100
+    m_Key: ControlsPad16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163101
+    m_Key: ControlsKeys17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163102
+    m_Key: ControlsAction17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163103
+    m_Key: ControlsPad17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163104
+    m_Key: ControlsKeys18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163105
+    m_Key: ControlsAction18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163106
+    m_Key: ControlsPad18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163107
+    m_Key: ControlsKeys19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163108
+    m_Key: ControlsAction19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163109
+    m_Key: ControlsPad19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5671889304915968
+    m_Key: ShopItemDeepPockets2Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365585051648
+    m_Key: MenuLive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383297
+    m_Key: MenuTagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383298
+    m_Key: TitlePrompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383299
+    m_Key: MenuContinue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383300
+    m_Key: MenuContinueDetail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383301
+    m_Key: MenuNewCampaign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383302
+    m_Key: MenuAsksFirst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383303
+    m_Key: MenuElectionsReached
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383304
+    m_Key: MenuLockedAfter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383305
+    m_Key: MenuCredits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383306
+    m_Key: MenuNextUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383307
+    m_Key: MenuFirstElection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383308
+    m_Key: MenuPrize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383309
+    m_Key: MenuOpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383310
+    m_Key: MenuHeadStart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383311
+    m_Key: MenuCampaign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383312
+    m_Key: MenuCash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383313
+    m_Key: MenuElectionDetail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383314
+    m_Key: MenuHintSelect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383315
+    m_Key: MenuHintConfirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383316
+    m_Key: MenuHintBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383317
+    m_Key: MenuTickerLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383318
+    m_Key: MenuTicker01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383319
+    m_Key: MenuTicker02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383320
+    m_Key: MenuTicker03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383321
+    m_Key: MenuTicker04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383322
+    m_Key: MenuTicker05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383323
+    m_Key: MenuTicker06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383324
+    m_Key: ConfirmWarning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383325
+    m_Key: ConfirmNewTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383326
+    m_Key: ConfirmNewPoint1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383327
+    m_Key: ConfirmNewPoint2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383328
+    m_Key: ControlsKeyboardTab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383329
+    m_Key: ControlsGamepadTab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383330
+    m_Key: ControlsNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383331
+    m_Key: CreditsTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383332
+    m_Key: CreditsIntro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383333
+    m_Key: CreditsMusicHead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383334
+    m_Key: CreditsMusic01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383335
+    m_Key: CreditsModelsHead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383336
+    m_Key: CreditsModels01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383337
+    m_Key: CreditsModels02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383338
+    m_Key: CreditsAnimationsHead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383339
+    m_Key: CreditsAnimations01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383340
+    m_Key: CreditsAnimations02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383341
+    m_Key: CreditsAnimations03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383342
+    m_Key: CreditsFontsHead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383343
+    m_Key: CreditsFonts01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383344
+    m_Key: CreditsFonts02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383345
+    m_Key: CreditsArtHead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383346
+    m_Key: CreditsArt01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383347
+    m_Key: CreditsSoundsHead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383348
+    m_Key: CreditsSounds01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383349
+    m_Key: CreditsToolsHead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383350
+    m_Key: CreditsTools01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383351
+    m_Key: FeedStreet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383352
+    m_Key: FeedEntrance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383354
+    m_Key: FeedBooths
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383355
+    m_Key: FeedCorridor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383356
+    m_Key: FeedCounting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5802062247464960
+    m_Key: FeedOutside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5937841703493632
+    m_Key: CreditsTeamHead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5937841737048064
+    m_Key: CreditsTeam01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5937841737048065
+    m_Key: CreditsTeam02
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2626797341567090988
+  references:
+    version: 2
+    RefIds:
+    - rid: 2626797341567090988
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794530282996

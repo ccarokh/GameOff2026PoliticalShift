@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab5c02de8ffd03d488efeda1c98ade3e, type: 3}
+  m_Name: HudSettings
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Hud.HudSettings
+  m_Font: {fileID: 12800000, guid: 63b965e1246aa6b40b86639683882ead, type: 3}
+  m_BoldFont: {fileID: 12800000, guid: 2bff88e206dc22a4db269fd0417bd4c0, type: 3}
+  m_HeavyFont: {fileID: 12800000, guid: aa17751b9c120674f82a15f9c2b7f82c, type: 3}
+  m_ProjectionEveryHours: 2
+  m_ProjectionSeconds: 3
+  m_MessageSeconds: 4
+  m_PreWarnMinutes: 60
+  m_HoldSeconds: 0.3
+  m_TickerSpeed: 115
+  m_FadeSeconds: 0.25
+  m_ToolNameSeconds: 1.4
+  m_IncomeHoldSeconds: 0.8
+  m_CountSeconds: 1.2
+  m_ExpenseHoldSeconds: 1.2
+  m_FundAfterSeconds: 3
+  m_WarnSeconds: 5
+  m_DangerSeconds: 3
+  m_ResultSeconds: 1.4
+  m_IntroOnFirstVisit: 1

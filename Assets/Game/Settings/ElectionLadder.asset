@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65de95c36e592f74382eea99c1d55f78, type: 3}
+  m_Name: ElectionLadder
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.ElectionLadder
+  m_Stages:
+  - m_Name:
+      m_TableReference:
+        m_TableCollectionName: Hud
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: election_village
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    m_OpenHour: 13
+    m_CloseHour: 20
+    m_CountingEndHour: 2
+    m_OpponentHeadStart: 0
+    m_Prize: 20
+    m_Ballots: 0
+    m_Misprint: 0
+  - m_Name:
+      m_TableReference:
+        m_TableCollectionName: Hud
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: election_mayor
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    m_OpenHour: 12
+    m_CloseHour: 20
+    m_CountingEndHour: 3
+    m_OpponentHeadStart: 10
+    m_Prize: 40
+    m_Ballots: 1
+    m_Misprint: 0
+  - m_Name:
+      m_TableReference:
+        m_TableCollectionName: Hud
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: election_county
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    m_OpenHour: 10
+    m_CloseHour: 20
+    m_CountingEndHour: 4
+    m_OpponentHeadStart: 22
+    m_Prize: 70
+    m_Ballots: 2
+    m_Misprint: 0
+  - m_Name:
+      m_TableReference:
+        m_TableCollectionName: Hud
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: election_state
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    m_OpenHour: 9
+    m_CloseHour: 20
+    m_CountingEndHour: 5
+    m_OpponentHeadStart: 36
+    m_Prize: 110
+    m_Ballots: 2
+    m_Misprint: 1
+  - m_Name:
+      m_TableReference:
+        m_TableCollectionName: Hud
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: election_national
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    m_OpenHour: 8
+    m_CloseHour: 20
+    m_CountingEndHour: 6
+    m_OpponentHeadStart: 75
+    m_Prize: 160
+    m_Ballots: 2
+    m_Misprint: 1
+  m_WinFactor: 1.4
+  m_WinLeadThreshold: 5
+  m_LossFactor: 0.85
+  m_LossStep: 4
+  references:
+    version: 2
+    RefIds: []

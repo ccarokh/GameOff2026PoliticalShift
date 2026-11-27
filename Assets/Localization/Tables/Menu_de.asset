@@ -1,0 +1,1234 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Menu_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 355ff8f5137b20c48a32edb602db5977, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 582586368
+    m_Localized: Spiel starten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 624529408
+    m_Localized: Einstellungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723712
+    m_Localized: Beenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723713
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723714
+    m_Localized: Fortsetzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723715
+    m_Localized: Neu starten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723716
+    m_Localized: "Hauptmen\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723717
+    m_Localized: Spiel beenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723718
+    m_Localized: Einstellungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723719
+    m_Localized: "Gesamtlautst\xE4rke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723720
+    m_Localized: Musik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723721
+    m_Localized: Effekte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723722
+    m_Localized: "Men\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723723
+    m_Localized: Sprache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628723724
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 206101965971456
+    m_Localized: "F\xFCr wen f\xE4lschst du die Wahl?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 206101991137280
+    m_Localized: Rote Partei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 206101991137281
+    m_Localized: Blaue Partei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090437582848
+    m_Localized: Anzeigemodus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090454360064
+    m_Localized: "Aufl\xF6sung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090454360065
+    m_Localized: Vollbild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226090454360066
+    m_Localized: Fenster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609210712064
+    m_Localized: Wahlkampf-Bedarf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683584
+    m_Localized: "Kontostand: {0} \u20AC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683585
+    m_Localized: "{0} \u20AC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109900
+    m_Localized: Kontrolliert erst nach {0} s statt nach {1} s.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109899
+    m_Localized: Fauler Wahlhelfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683588
+    m_Localized: Kaufen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683589
+    m_Localized: Gekauft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262609231683590
+    m_Localized: Zu wenig Geld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109898
+    m_Localized: "{0} Kost\xFCme pro Wahl statt {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109897
+    m_Localized: "Mehr Kost\xFCme"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109896
+    m_Localized: Angekreuzte Zettel falten sich von selbst.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109895
+    m_Localized: Origami-Handbuch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109894
+    m_Localized: "Kreis anklicken \u2013 das Kreuz wird gestempelt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109893
+    m_Localized: Wahlstempel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109892
+    m_Localized: '{0} % schneller gehen und sprinten.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109891
+    m_Localized: Laufschuhe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109890
+    m_Localized: "Demn\xE4chst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109889
+    m_Localized: Angestellte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109888
+    m_Localized: Waffen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469508972544
+    m_Localized: Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109901
+    m_Localized: Tiefe Taschen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109902
+    m_Localized: "Du tr\xE4gst {0} fertige Zettel vom Drucker statt {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109903
+    m_Localized: Quietschehammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109904
+    m_Localized: "W\xE4hler aus dem Weg bonken \u2013 mit Quietschen. Werkzeug-Slot
+      2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109907
+    m_Localized: Angeheuerte Helfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515469555109908
+    m_Localized: "Helfer, die f\xFCr dich f\xE4lschen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952779975172096
+    m_Localized: Weiterspielen (Tag {0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952780008726528
+    m_Localized: "Neue Kampagne starten? Dein Spielstand (Tag {0}) wird \xFCberschrieben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952780008726529
+    m_Localized: Neue Kampagne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952780008726530
+    m_Localized: Abbrechen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367107612672
+    m_Localized: Allgemein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944320
+    m_Localized: Anzeige
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944321
+    m_Localized: Grafik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944322
+    m_Localized: "Renderaufl\xF6sung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944323
+    m_Localized: VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944324
+    m_Localized: Bildratenlimit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944325
+    m_Localized: "Qualit\xE4tsstufe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944326
+    m_Localized: Schatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944327
+    m_Localized: Umgebungsverdeckung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944328
+    m_Localized: Leuchten (Bloom)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944329
+    m_Localized: "Kantengl\xE4ttung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944330
+    m_Localized: Standard wiederherstellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944331
+    m_Localized: Aus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944332
+    m_Localized: An
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944333
+    m_Localized: Niedrig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944334
+    m_Localized: Mittel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944335
+    m_Localized: Hoch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944336
+    m_Localized: Ultra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944337
+    m_Localized: Benutzerdefiniert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944338
+    m_Localized: Unbegrenzt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944339
+    m_Localized: FXAA (schnell)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944340
+    m_Localized: SMAA (scharf)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944341
+    m_Localized: nativ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944342
+    m_Localized: "Gesamtlautst\xE4rke des Spiels. Regelt alles auf einmal lauter
+      oder leiser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944343
+    m_Localized: "Lautst\xE4rke der Hintergrundmusik."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944344
+    m_Localized: "Lautst\xE4rke der Ger\xE4usche im Spiel: Schritte, T\xFCren, Stimmen,
+      Stempel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944345
+    m_Localized: "Lautst\xE4rke der Men\xFC- und Oberfl\xE4chenger\xE4usche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944346
+    m_Localized: Sprache aller Texte im Spiel. Wechselt sofort.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944347
+    m_Localized: "Vollbild f\xFCllt den ganzen Monitor. Fenster l\xE4sst das Spiel
+      in einem verschiebbaren Fenster laufen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944348
+    m_Localized: "Gr\xF6\xDFe des Bildes in Pixeln. Die gr\xF6\xDFte Aufl\xF6sung
+      des Monitors ist am sch\xE4rfsten. Um Leistung zu sparen, besser die Renderaufl\xF6sung
+      senken \u2013 Men\xFCs bleiben dann scharf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944349
+    m_Localized: "Berechnet die 3D-Welt mit einem Teil der Bildschirmaufl\xF6sung
+      und skaliert sie hoch; Men\xFCs und Texte bleiben scharf. 75 % spart auf schw\xE4cheren
+      Grafikkarten viel, das Bild wird etwas weicher. Wirkung auf die Leistung: hoch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944350
+    m_Localized: "Stimmt die Bildrate auf den Monitor ab. Verhindert zerrissene Bilder
+      und l\xE4sst die Grafikkarte nicht unn\xF6tig hart arbeiten. Nur ausschalten,
+      wenn die Steuerung verz\xF6gert wirkt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944351
+    m_Localized: "Begrenzt die Bilder pro Sekunde, solange VSync aus ist. Eine Grenze
+      spart Strom und h\xE4lt Laptops k\xFChl und leise. Bei eingeschaltetem VSync
+      ohne Wirkung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944352
+    m_Localized: "Stellt Schatten, Umgebungsverdeckung, Leuchten und Kantengl\xE4ttung
+      auf einmal ein. Niedrig f\xFCr schwache Rechner, Hoch ist das vorgesehene Aussehen,
+      Ultra f\xFCr starke Grafikkarten. Eine einzelne \xC4nderung schaltet auf Benutzerdefiniert."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944353
+    m_Localized: "Sonnenschatten drinnen und drau\xDFen. H\xF6here Stufen reichen
+      weiter und haben sauberere, weichere Kanten. Aus spart am meisten, das Tageslicht
+      wirkt dann aber flach. Wirkung auf die Leistung: hoch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944354
+    m_Localized: "Dunkelt Ecken, Fugen und Kontaktstellen ab, damit Gegenst\xE4nde
+      fest stehen. Niedrig berechnet sie in halber Aufl\xF6sung. Wirkung auf die
+      Leistung: mittel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944355
+    m_Localized: "L\xE4sst helle Lichter weich leuchten: Lampen, Leuchtschriften,
+      die Sonne. Wirkung auf die Leistung: gering."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944356
+    m_Localized: "Gl\xE4ttet gezackte Kanten. FXAA ist sehr schnell, aber leicht
+      unscharf, SMAA ist sch\xE4rfer und kostet etwas mehr. Wirkung auf die Leistung:
+      gering."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944357
+    m_Localized: "Lautst\xE4rken und Sprache."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944358
+    m_Localized: "Fenster, Aufl\xF6sung und Bildrate \u2013 passend zu Monitor und
+      Rechner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944359
+    m_Localized: "Bildqualit\xE4t: eine Stufe f\xFCr alles oder Schatten, Effekte
+      und Kantengl\xE4ttung einzeln."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944360
+    m_Localized: "Speichert die Einstellungen und geht zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944361
+    m_Localized: "Setzt die vier Lautst\xE4rken auf die Standardwerte zur\xFCck.
+      Die Sprache bleibt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944362
+    m_Localized: "Setzt Renderaufl\xF6sung, VSync und Bildratenlimit auf die Standardwerte
+      zur\xFCck. Anzeigemodus und Aufl\xF6sung bleiben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944363
+    m_Localized: "Setzt die Grafik auf die Stufe Hoch zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975367157944364
+    m_Localized: "Zeige auf eine Option oder w\xE4hle sie aus, um zu sehen, was sie
+      bewirkt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673818652672
+    m_Localized: Fortsetzen ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673843818496
+    m_Localized: "Wahl ausw\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673843818497
+    m_Localized: "Welche Wahl m\xF6chtest du erneut spielen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1454673843818498
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014526599168
+    m_Localized: 'Kontostand: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570688
+    m_Localized: Gesperrt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570689
+    m_Localized: "Verf\xFCgbar ab: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570690
+    m_Localized: 'Braucht zuerst: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570691
+    m_Localized: Zettelstapel II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570692
+    m_Localized: Zettelstapel III
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570693
+    m_Localized: Zettelstapel IV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570694
+    m_Localized: Bis zu {0} Zettel pro Kabinenbesuch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570695
+    m_Localized: "4. Kost\xFCm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570696
+    m_Localized: "5. Kost\xFCm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570697
+    m_Localized: "6. Kost\xFCm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570698
+    m_Localized: Fauler Wahlhelfer I
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570699
+    m_Localized: Fauler Wahlhelfer II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570700
+    m_Localized: Serie x2,5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570701
+    m_Localized: Serie x3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1460014547570702
+    m_Localized: Deine Serie in der Kabine zahlt bis zu x{0} auf jede Stimme des
+      Besuchs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804569296896
+    m_Localized: Kaffeemaschinen-Upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804590268416
+    m_Localized: "{0} % mehr Kaffeepausen f\xFCr den Wahlaufseher - genauso kurz,
+      nur \xF6fter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804590268417
+    m_Localized: Espressomaschine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1702804590268418
+    m_Localized: '{0} % mehr Pausen - er steht kaum noch an der Anmeldung.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1974021867970560
+    m_Localized: Wasserpistole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1974021897330688
+    m_Localized: "Macht W\xE4hler nass \u2013 sie gehen heim, ohne zu w\xE4hlen.
+      8 Schuss, nachf\xFCllen am Wasserspender. Werkzeug-Slot 3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1977071412191232
+    m_Localized: Schaumpfeil-Blaster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1977071437357056
+    m_Localized: "Pfeile, die nerven \u2013 ein getroffener W\xE4hler grummelt und
+      geht heim, ohne zu w\xE4hlen. 6 Pfeile, [R] nachladen. Werkzeug-Slot 4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801214656512
+    m_Localized: Sortierablage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599552
+    m_Localized: Unberuehrte Zettel, die schon eine Stimme fuer dich sind, legen
+      sich selbst weg. Ungueltige und leere bleiben liegen - die sind noch was wert.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599553
+    m_Localized: Sortierablage II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599554
+    m_Localized: Legt auch die Zettel des Gegners weg. Tempo statt Marge - umschaltbar
+      am Computer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599555
+    m_Localized: Grosser Radierer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599556
+    m_Localized: Radiert {0} % breiter - ein Kreuz braucht weniger Striche.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599557
+    m_Localized: Premium-Radierer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801256599558
+    m_Localized: Breiter, und vertraegt {1} % mehr Tempo, bevor es verschmiert.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793856
+    m_Localized: Registerzugang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793857
+    m_Localized: Buche am Computer bis zu {0} Briefwahlstimmen pro Nacht um.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793858
+    m_Localized: Wahldrucker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793859
+    m_Localized: "Druckt {0} fertig angekreuzte Zettel pro Stunde in eine Ablage
+      f\xFCr {1} \u2013 abholen in der Verwaltung. Extra-Stimmen in der Kabine, schnelles
+      Tauschen [W] in der Nacht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793860
+    m_Localized: Wahldrucker II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793861
+    m_Localized: 'Doppelt so schnell: {0} Zettel pro Stunde, und die Ablage fasst
+      {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793862
+    m_Localized: Ein Freund am Tisch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793863
+    m_Localized: Einer der Wahlhelfer legt Gegnerzettel auf den Stapel der ungueltigen
+      - nur so viele, wie unauffaellig bleiben. Ein unruhiger Raum bringt ihn auf.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793864
+    m_Localized: Dein Freund traut sich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1826801260793865
+    m_Localized: Derselbe Mann mit mehr Mut - er zaehlt die Gegnerzettel jetzt als
+      deine. Kein zweiter Helfer, dafuer das volle Risiko.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000858148864
+    m_Localized: Komplize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869120
+    m_Localized: "{0} Mann w\xE4hlt den ganzen Tag f\xFCr dich. Bis zu {1} Stimmen
+      - warne ihn, wenn eine Wache ihn kontrolliert."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869121
+    m_Localized: Zweiter Komplize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869122
+    m_Localized: "{0} M\xE4nner w\xE4hlen den ganzen Tag f\xFCr dich. Bis zu {1}
+      Stimmen - und zwei Kontrollen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869123
+    m_Localized: "Ersatzkost\xFCme"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4340000916869124
+    m_Localized: "{0} Kabineng\xE4nge mehr f\xFCr jeden Komplizen. Bis zu {1} Stimmen
+      am Tag."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951978970550272
+    m_Localized: Tutorials
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951979012493312
+    m_Localized: Wieder zeigen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951979012493313
+    m_Localized: "Die Erkl\xE4rungskarten erscheinen je einmal. Dieser Knopf vergisst
+      sie alle, dann geht jede Karte wieder auf, sobald ihre Situation das n\xE4chste
+      Mal kommt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4951979012493314
+    m_Localized: "Erledigt \u2013 alle Erkl\xE4rungskarten sind vergessen und gehen
+      wieder auf, sobald ihre Situation das n\xE4chste Mal kommt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3853060681506816
+    m_Localized: Ablenkungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3853060702478336
+    m_Localized: "Eier (3 St\xFCck)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3853060702478337
+    m_Localized: 'Leg eins in die Mikrowelle im Wachraum und verschwinde: Wenn es
+      platzt, putzt der Wahlaufseher eine halbe Stunde und sieht nichts vom Flur.
+      Lass dich nur nicht dabei erwischen.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877010997248
+    m_Localized: Steuerung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968768
+    m_Localized: Steuerung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968769
+    m_Localized: UNTERWEGS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968770
+    m_Localized: "KABINE UND Z\xC4HLTISCH"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968771
+    m_Localized: Den Tag neu starten? Alles seit dem Einstempeln geht verloren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968772
+    m_Localized: "Zur\xFCck ins Hauptmen\xFC? Der laufende Tag geht verloren \u2013
+      gespeichert wird am Ende jedes Tages."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968773
+    m_Localized: "Spiel beenden? Der laufende Tag geht verloren \u2013 gespeichert
+      wird am Ende jedes Tages."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968774
+    m_Localized: WASD / Pfeiltasten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968775
+    m_Localized: Laufen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968776
+    m_Localized: Linker Stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968777
+    m_Localized: Maus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968778
+    m_Localized: Umsehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968779
+    m_Localized: Rechter Stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968780
+    m_Localized: Umschalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968781
+    m_Localized: Sprinten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968782
+    m_Localized: "Linken Stick dr\xFCcken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968783
+    m_Localized: C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968784
+    m_Localized: Ducken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968785
+    m_Localized: "Rechten Stick dr\xFCcken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968786
+    m_Localized: E
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968787
+    m_Localized: "Benutzen \u2013 Kabine, Spiegel, Shop, Drucker, Z\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968788
+    m_Localized: A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968789
+    m_Localized: "E bei W\xE4hler in der Kabine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968790
+    m_Localized: "W\xE4hler melden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968791
+    m_Localized: A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877031968792
+    m_Localized: E an der Stempeluhr halten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163072
+    m_Localized: "Ausstempeln \u2013 Zeitraffer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163073
+    m_Localized: A halten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163074
+    m_Localized: Linke Maustaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163075
+    m_Localized: Schlagen, Werkzeug benutzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163076
+    m_Localized: RT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163077
+    m_Localized: "1 \u2013 4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163078
+    m_Localized: "Werkzeug w\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163079
+    m_Localized: Steuerkreuz links / rechts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163080
+    m_Localized: Q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163081
+    m_Localized: Werkzeug weglegen, wieder nehmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163082
+    m_Localized: Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163083
+    m_Localized: R
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163084
+    m_Localized: Nachladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163085
+    m_Localized: X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163086
+    m_Localized: G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163087
+    m_Localized: "Deinen gekauften Z\xE4hler warnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163088
+    m_Localized: LB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163089
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163090
+    m_Localized: "HUD aufklappen (halten: solange gedr\xFCckt)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163091
+    m_Localized: View
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163092
+    m_Localized: Esc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163093
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163094
+    m_Localized: Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163095
+    m_Localized: Linke Maustaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163096
+    m_Localized: Zettel nehmen, ankreuzen, falten, einwerfen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163097
+    m_Localized: "\u2013"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163098
+    m_Localized: Leertaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163099
+    m_Localized: "Raus aus der Kabine, aufstehen, Infokarten schlie\xDFen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163100
+    m_Localized: 'B (Karten: A)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163101
+    m_Localized: A / S / D
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163102
+    m_Localized: "Auf Gegner-, Ung\xFCltig- oder deinen Stapel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163103
+    m_Localized: "\u2013"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163104
+    m_Localized: "W \xB7 R\xFCcktaste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163105
+    m_Localized: "Zettel aus der Tasche eintauschen \xB7 letzten Strich zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163106
+    m_Localized: "\u2013"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163107
+    m_Localized: Leertaste (Urne fertig)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163108
+    m_Localized: "Protokoll unterschreiben \u2013 du stehst von selbst auf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5628877036163109
+    m_Localized: B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5671889304915968
+    m_Localized: Tiefe Taschen II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365585051648
+    m_Localized: "Live \xB7 Wahlabend Spezial"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383297
+    m_Localized: "Jede Stimme z\xE4hlt. Manche doppelt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383298
+    m_Localized: "Beliebige Taste dr\xFCcken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383299
+    m_Localized: Fortsetzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383300
+    m_Localized: "{0} \xB7 Tag {1} \xB7 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383301
+    m_Localized: Neue Kampagne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383302
+    m_Localized: fragt nach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383303
+    m_Localized: '{0} Wahlen erreicht'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383304
+    m_Localized: Nach Sieg in Wahl {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383305
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383306
+    m_Localized: "Als N\xE4chstes \xB7 Tag {0} \xB7 Wahl {1} von {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383307
+    m_Localized: "Deine erste Wahl \xB7 {0} von {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383308
+    m_Localized: '{0} Preisgeld'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383309
+    m_Localized: "ge\xF6ffnet {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383310
+    m_Localized: "{0} f\xFCr den Gegner"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383311
+    m_Localized: Kampagne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383312
+    m_Localized: '{0} in der Kasse'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383313
+    m_Localized: "{0} Preisgeld \xB7 ge\xF6ffnet {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383314
+    m_Localized: "Ausw\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383315
+    m_Localized: "Best\xE4tigen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383316
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383317
+    m_Localized: Eilmeldung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383318
+    m_Localized: Wahlhelfer weint in einen Pappaufsteller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383319
+    m_Localized: "Analysten: \u201EMehr Kost\xFCme h\xE4tten geholfen\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383320
+    m_Localized: "Beh\xF6rde erw\xE4gt M\xFCnzwurf, findet keine M\xFCnze"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383321
+    m_Localized: "Rekordbeteiligung: derselbe W\xE4hler viermal an einem Vormittag
+      gesichtet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383322
+    m_Localized: "Wahlurne klagt nach langer Ausz\xE4hlung \xFCber R\xFCckenschmerzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383323
+    m_Localized: Kaffeemaschine des Wahlaufsehers unter Verdacht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383324
+    m_Localized: "Achtung \xB7 \xDCberschreibt deine gespeicherte Kampagne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383325
+    m_Localized: Neue Kampagne starten?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383326
+    m_Localized: 'Deine gespeicherte Kampagne geht verloren: {0}, Tag {1}, {2}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383327
+    m_Localized: "Du beginnst wieder bei der ersten Wahl \u2013 mit dem Startgeld
+      und ohne K\xE4ufe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383328
+    m_Localized: Tastatur + Maus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383329
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383330
+    m_Localized: "Jede Taste steht auch im Spiel dort, wo du sie brauchst \u2013
+      im gelben Hinweis unten und an den Stapeln am Z\xE4hltisch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383331
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383332
+    m_Localized: "Political Shift ist unser Beitrag zum GitHub Game Off 2026. Code,
+      Szenen, Oberfl\xE4che und alle Sounds hat das Team gemacht \u2013 alles andere
+      steht unten mit Quelle und Lizenz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383333
+    m_Localized: Musik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383334
+    m_Localized: '"Local Forecast - Elevator" Kevin MacLeod (incompetech.com)
+
+      Licensed
+      under Creative Commons: By Attribution 4.0
+
+      https://creativecommons.org/licenses/by/4.0/'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383335
+    m_Localized: 3D-Modelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383336
+    m_Localized: "Default Capsule \u2013 GameDev Essential Kit (Free Edition) by
+      AssetHunts! \u2013 Unity Asset Store EULA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383337
+    m_Localized: "School assets by A.R.S|T. \u2013 Unity Asset Store EULA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383338
+    m_Localized: Animationen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383339
+    m_Localized: "Universal Animation Library by Quaternius (quaternius.itch.io)
+      \u2013 CC0 1.0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383340
+    m_Localized: Motion capture from the CMU Graphics Lab Motion Capture Database
+      (mocap.cs.cmu.edu), FBX conversion "Huge FBX Mocap Library" by Ward Dewaele
+      / cMonkeys, made from the BVH conversion by Bruce Hahne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383341
+    m_Localized: The data used in this project was obtained from mocap.cs.cmu.edu.
+      The database was created with funding from NSF EIA-0196217.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383342
+    m_Localized: Schriften
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383343
+    m_Localized: "Barlow Condensed by The Barlow Project Authors (Jeremy Tribby)
+      \u2013 SIL Open Font License 1.1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383344
+    m_Localized: "Liberation Sans by Red Hat, Inc. \u2013 SIL Open Font License 1.1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383345
+    m_Localized: Texturen und Modelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383346
+    m_Localized: "Texturen, Plakate, Schilder und Modelle des Wahllokals hat das
+      Team gemacht \u2013 gr\xF6\xDFtenteils KI-generiert, dann von Hand \xFCberarbeitet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383347
+    m_Localized: Sounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383348
+    m_Localized: "Alle Soundeffekte stammen vom Team: von unseren Skripten erzeugt
+      oder selbst aufgenommen. Alle Rechte vorbehalten \u2013 nur f\xFCr dieses Projekt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383349
+    m_Localized: Gemacht mit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383350
+    m_Localized: Unity 6 und seine Pakete (Unity Companion License)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383351
+    m_Localized: "Stra\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383352
+    m_Localized: Eingang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383354
+    m_Localized: Wahlraum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383355
+    m_Localized: Flur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5798365635383356
+    m_Localized: "Z\xE4hltisch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5802062247464960
+    m_Localized: "Drau\xDFen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5937841703493632
+    m_Localized: Gemacht von
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5937841737048064
+    m_Localized: "Das Team \u2013 Namen folgen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5937841737048065
+    m_Localized: "Alles, was das Team selbst gemacht hat \u2013 Code, Szenen, Oberfl\xE4che,
+      Sounds, Texturen und Modelle: Alle Rechte vorbehalten \u2013 nur f\xFCr dieses
+      Projekt."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

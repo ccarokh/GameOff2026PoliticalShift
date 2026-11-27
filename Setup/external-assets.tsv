@@ -1,0 +1,147 @@
+# Files setup.sh puts into Assets/External (#3637). Generated from the working repo - no package content.
+# origin	<package>	<productId>	<packageVersion>	<uploadId>	<packageName as in the metas>
+origin	capsule	307339	v1.0.0	749404	'GameDev Essential Kit - Capsule [Free Edition]'
+origin	school	146253	1.0	436609	School assets
+# file	<package>	<guid in the package>	<mode: asset, asset+lf, meta, meta+origin, override, project, dir>	<sha256>	<path in the project>
+file	-	-	project	2c60315e7155f7cca94507f3f3fa42f23874c3f29f9da7ac1f651c446fee5684	Assets/External.meta
+file	-	-	dir	-	Assets/External
+file	capsule	c2d4e9a6ce772284fbc68940c751db76	meta	4bdd9a9745ba50d32d86495ac09cc991c04f2d5fe32ceac47b80530f8661df24	Assets/External/AssetHunts!.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!
+file	capsule	82170e0bc464ffc40ad7a8aa8969c909	meta	b7aa8df2add73f60cc7f4c9a8e2735de2992c8a1541739566931424107c10800	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule
+file	capsule	eeaddad69c623ed489536d1b00fbb2cb	meta	d69059cea8d2353281512a5d5fed92ab6fbd1f7c1783be03b282b9c7bffeb6ce	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset
+file	capsule	4403299027b357a4ab24e8b1f65f9ff9	meta	7c9ad927c99b9343c962bce3dc45b000f9ea6aefbbd3671aa6b021dbaaea3727	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Eye.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Eye
+file	capsule	81a111b3d6f44d646a746b62ca8d063c	asset	382615f43af385f21848aebec23878cd33317ef56c13369fd559a57efbeed962	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Eye/Eyes_Basic_Male_01.prefab
+file	capsule	81a111b3d6f44d646a746b62ca8d063c	meta+origin	fbccd1b36a1b7c02a57c9ae5745309a1df4ae5723b942b88945282abc147e16d	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Eye/Eyes_Basic_Male_01.prefab.meta
+file	capsule	e23e72855030c4845ba00bf570b4bb26	asset	0ef8ceb010265277e74bff04542a6e62ddb988a5918478c0041d4d1282e76c64	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Eye/Eyes_One_Eyed_01.prefab
+file	capsule	e23e72855030c4845ba00bf570b4bb26	meta+origin	638f71b8d4911fd261d13bcaa3af998abb2b165440e8bb19b121e1207673a54a	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Eye/Eyes_One_Eyed_01.prefab.meta
+file	capsule	b0c1a33b06ea5ef4588fd6716b019981	asset	7bb60dfae08b7ebf589db6912eb2258411338db09accd0f3e2a1e929f56aac9e	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Eye/Eyes_Woble_01.prefab
+file	capsule	b0c1a33b06ea5ef4588fd6716b019981	meta+origin	18d096aa57acb04efe9df1d9926b12b3a090d1ebfaeed047a48ea7bf33487db1	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Eye/Eyes_Woble_01.prefab.meta
+file	capsule	c10de99febbac334ba7e6b4eb629ef11	meta	a5c78f28c71244a5bf8c16c68970f6dd292910a1e9f7cec8b873ce06ea15aa56	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body
+file	capsule	5596175bf3917b849a95e64a67998b23	asset	e0375dd9afb4d7b845d6263434934af358f7a94fdc47f32a3eb7089a0bee3251	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body/Body_AA_01.prefab
+file	capsule	5596175bf3917b849a95e64a67998b23	meta+origin	f8683064c436ac92efc9268b2cc9d9a4f7d8ab0d974ebfa3674e807df85da8d5	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body/Body_AA_01.prefab.meta
+file	capsule	41be4d79a443a004da13479c3c9b7bc0	asset	b3c6b5c258f60da4fc7b0da6eaca43e20b892834b4f223b8c6937cfa83233b08	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body/Body_AB_01.prefab
+file	capsule	41be4d79a443a004da13479c3c9b7bc0	meta+origin	b474ad950473db70f70c469ee2007a7ddf2ca22a6da92128d7626a4b10feef91	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body/Body_AB_01.prefab.meta
+file	capsule	529d244866078e64cadb3e6b10a461ea	asset	57fe2562bbc19698ce8656dee90ff484df38661d7443bf6fce39ac08dbda6c75	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body/Body_AC_01.prefab
+file	capsule	529d244866078e64cadb3e6b10a461ea	meta+origin	3bad395a00537cbf3d8a3aa16a1248200d75b7c4b6ce27fddd6bc74bffff5138	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body/Body_AC_01.prefab.meta
+file	capsule	76bc4c88068cfb742bc4f6265992f313	asset	b8f97d6d4837f26c32ae68b6195c216112d2832f689308364f95c957eaba9c42	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body/Body_AD_01.prefab
+file	capsule	76bc4c88068cfb742bc4f6265992f313	meta+origin	c1ef91c674e285b10f1faa3d7370dfcf89bf86a73ca43651689da7f77a964f79	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body/Body_AD_01.prefab.meta
+file	capsule	a47d8c6a4628014429d0ebc1aea5b725	asset	f58edf022ec8e30e0aef31aa608101e7184272351c5121a73109be2f9065a617	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body/Body_BW_01.prefab
+file	capsule	a47d8c6a4628014429d0ebc1aea5b725	meta+origin	2972538585dcef56548337a23a511544d3af4e4d72ec7c17d0d8a24ecb83b5e4	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Full Body/Body_BW_01.prefab.meta
+file	capsule	218958aa60b62924799d19b18eac79c1	meta	a448b0c10988d0431db5c15569290c73ad09ce137aa7a2cddf8ea8894f079585	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop
+file	capsule	a823c687b79a3fa4c9fe3bdba117c556	asset	cccee07ae966e4d0bd500fc542a885dd516b998e6c0d1e6be3815ddc31e4cc04	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Arrow_01.prefab
+file	capsule	a823c687b79a3fa4c9fe3bdba117c556	meta+origin	258de281aabb6b13a876403547158faee3faf82fa685560fb1a7c27fc3785045	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Arrow_01.prefab.meta
+file	capsule	61215d8b45185274d94244e84fd1fe4b	asset	4f1ca17cd96fcf73dd2c4f510b1230cf0cc8f385127ff7b25906994ab31742f6	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Arrow_02.prefab
+file	capsule	61215d8b45185274d94244e84fd1fe4b	meta+origin	6e135e7c4470662e04c6a529f1829bebfb3db467a6fe82c984edbf9bce68d0c2	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Arrow_02.prefab.meta
+file	capsule	79e9a18c91d78ad4e937856414354692	asset	4f63400b3cd4232de7ac67d6ff63c2c6157767832144560ae0636ecd5cfc13ee	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Arrow_03.prefab
+file	capsule	79e9a18c91d78ad4e937856414354692	meta+origin	aad8167ab7a756f554a8debb9c68500d609085fabf0f617dc7136227c3229d37	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Arrow_03.prefab.meta
+file	capsule	1a6f2e63da0b6e84fb1fafc749a4014a	asset	3f48e616dd1bc19082891aff79d67ddf5946e602b8624f0e8c852271a1970c9b	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Cap_01.prefab
+file	capsule	1a6f2e63da0b6e84fb1fafc749a4014a	meta+origin	670726347e879131c852d442b1d89cb91811c3f148ee6a025fd3e0a6d957d9c9	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Cap_01.prefab.meta
+file	capsule	a49ccb9d3ed8d644684c5b586225ed4e	asset	739bd6f185b835f0769dbce3c6bb79c8ff297f1b003d5c69d365c5ab5e5024a1	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Hat_Cowboy_01.prefab
+file	capsule	a49ccb9d3ed8d644684c5b586225ed4e	meta+origin	c72681fc8fd9db183162b93354c4ce038317791e4dacc8f9d16b4a1d8243f54b	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Hat_Cowboy_01.prefab.meta
+file	capsule	c3dd456838e2a3f41aaaa63427556f84	asset	484b84bdfc9c49122ca32b720e35aeef6382ce5599a796e1be01ff5c5d0f8c8c	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Helmet_Medieval_01.prefab
+file	capsule	c3dd456838e2a3f41aaaa63427556f84	meta+origin	818a74b51ff84c085c7509444b58058a652e7ba600582c6cbe5b841aa10f922f	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Helmet_Medieval_01.prefab.meta
+file	capsule	57fd42345177f874bbd2743a45cde74e	asset	b13fe8bd5d6b1b3a432087e6fc9dfb72b5647fbbe30ac4c3ebae7b931c009b7a	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Helmet_Viking_01.prefab
+file	capsule	57fd42345177f874bbd2743a45cde74e	meta+origin	45fcd98b6959e17cf0e3064717187909b2cb9c45312d2fcbe4f111bd752023b3	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Helmet_Viking_01.prefab.meta
+file	capsule	d7926a58e344cca459635fe34da256ae	asset	7acc4f2017903b28a5e2338409a2c34faaabdf517bbd06a0f0f0ea2fa332821f	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Sunglass_01.prefab
+file	capsule	d7926a58e344cca459635fe34da256ae	meta+origin	2f558f9dd2e6031049fa8c1b141537bccc0c3d14fb1ca2e4ec781114a8d4d55f	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Head Prop/Head_Prop_Sunglass_01.prefab.meta
+file	capsule	fcf2616895a1bec49ba4025ae6fecf0c	meta	c6bebcd9040db692cd0a2ba9a383877b4abbf0be3df33439aea206f789c0403a	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Mouth.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Mouth
+file	capsule	aa5f73c2eb92f5b429abe39574d489df	asset	21194fd47682e8ed3bba6285bef103552645565b5d0fd7bc1d301e4bfc2b76a2	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Mouth/Mouth_Laugh_01.prefab
+file	capsule	aa5f73c2eb92f5b429abe39574d489df	meta+origin	8e1cd1545821470986ee15e5a0d270976340e8ed09f5e126a3b6dc339d781aba	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Mouth/Mouth_Laugh_01.prefab.meta
+file	capsule	9e026f66c59cc4743bebc7c6075a9ff5	asset	9603f87503762270c8252a7e82aad3449f6214623ae8ddd9fa95f18c5e37c280	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Mouth/Mouth_Mustache_02.prefab
+file	capsule	9e026f66c59cc4743bebc7c6075a9ff5	meta+origin	6135bbf9a352744225167b0bd40d5de16d947f6c105574ac6ad1c9c2e3cf6ee7	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Mouth/Mouth_Mustache_02.prefab.meta
+file	capsule	58f5658b1a333de4e8dc927d3be66b7c	meta	463201a8c7cb1a2f70c75fc12f5e4dfbaf0a5416beed7a4dc5d2b184d0801994	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Weapon.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Weapon
+file	capsule	25b19097d48d20c4ea36c4dbafa6c76f	asset	a082d510ebd60ed46b706b2cc3ceeddd08340d30acc59369f3115655ab9d2a98	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Weapon/Weapon_Piston_Single_01.prefab
+file	capsule	25b19097d48d20c4ea36c4dbafa6c76f	meta+origin	1ceeee6fd59813d7b367d45cc3c2f93ce0e6a2e3f3b1127ec9f6cfa410a375e4	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Weapon/Weapon_Piston_Single_01.prefab.meta
+file	capsule	a5e8820dcc051c54892acbc955036b48	asset	06ccdf66fb6b22d1730bb9aa7a6f0883129af89f813a22f7314d5ba0ac8d8f5c	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Weapon/Weapon_Spear_01.prefab
+file	capsule	a5e8820dcc051c54892acbc955036b48	meta+origin	d663a57379d255e12175e623427d9c44ee1fac15a2dcf308d309ca47a8ea14eb	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Weapon/Weapon_Spear_01.prefab.meta
+file	capsule	0727db485c585184ca4174bf10c5e610	asset	b84e8630abce09f4ffde3246754ba613ba006733f63b1439709450a7c01cdfd2	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Weapon/Weapon_Sword_01.prefab
+file	capsule	0727db485c585184ca4174bf10c5e610	meta+origin	892894c8b0ed23cb22128c75c1ba05e6f32bad26b0321386c06789cc13cab6d3	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Asset/Capsule Weapon/Weapon_Sword_01.prefab.meta
+file	capsule	c1d300e3417534f4eb1824d958a7ac3c	meta	a5e8db1f95be93f1c59463cee892b7ecf74b1d12ba3c660641cc7e7fd5896c46	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Convert Render Pipeline.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Convert Render Pipeline
+file	capsule	f7ad002c975302149bd6acb4527d511a	asset+lf	06e0fa53b69920c29d32964bf02993cf88284827668e594dbd2340ad0bf3a4a5	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Hello Fellow Dev!.txt
+file	capsule	f7ad002c975302149bd6acb4527d511a	meta+origin	e254d5a6a529bca3c13224637bdd6fe088ec53c0d39f67b1a902380baed80710	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Hello Fellow Dev!.txt.meta
+file	capsule	a22f4a0d72256824c8ba38f82f8851bb	meta	a13ef0f979389fa46f9a09a4fa1c333914e9bd791058ad2dfaf69bfd443f7fa0	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Material.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Material
+file	capsule	d26e8aeb856db75488b168e71d7687b4	asset	428c545264d732f4f316c9eb9f3a2485004a32eb477be1635aaf33a2aa4159a2	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Material/Color_Palette_01.mat
+file	capsule	d26e8aeb856db75488b168e71d7687b4	meta+origin	a4b639a66000769bcecfdeefb8ec75d52d127b9186df232b57e53b16a4cd6dc2	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Material/Color_Palette_01.mat.meta
+file	capsule	6b286acdda7d0fc4c9b8f6d230608718	meta	e7d8c25f6760bd50764ad6712b0970ced2f54f93d05a9a44d7f05cf27bd77c1e	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Material/Texture.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Material/Texture
+file	capsule	077640344500efb4a8ba2a44ff0e663e	asset	cbc38f8e978ed7a68fe75dae4307b281bd75993cd5cb2948df238a7bedd83db4	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Material/Texture/Color_Palette_01.png
+file	capsule	077640344500efb4a8ba2a44ff0e663e	meta+origin	2750c4ab65c8a7dd0580d29d71d517371753f8a3bfcb2ed5475f4a49f113404e	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Material/Texture/Color_Palette_01.png.meta
+file	capsule	1b1ceeee5064eb24cb8dff869f3395fb	asset+lf	96827b06511420ebd1b52a952144b60d55e6f95dd15e28a082c133199fe4b72b	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Pink Issue!.txt
+file	capsule	1b1ceeee5064eb24cb8dff869f3395fb	meta+origin	36e1fcb0b87503f91d48a121ed64519770b49994e81920007e1eba7b62b70020	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Pink Issue!.txt.meta
+file	capsule	f30b407115130ca48a27199e62ac8d4a	asset	8ae24ba246ed171a32554d9b7df4573f6d56b5b583666319868ac2f5f698d042	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Project_Icon.png
+file	capsule	f30b407115130ca48a27199e62ac8d4a	meta+origin	9b1dc53dc21e76f9f643ded3a5f7211b90967600d1ffa7013584903e5d1b5552	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Project_Icon.png.meta
+file	capsule	b65a520c7484da1478e09cc5343078f5	meta	6e8278a55ede3c634032ffce9e48febfa04baf5086b5ce682e1668543caf3b94	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File.meta
+file	capsule	-	dir	-	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File
+file	capsule	ade63e7fd92c26342a35feb67fcc8d9a	asset	8fce0441f3dfdc6cc9fa980d282fa37628da328c160cada4b28be638953f2bea	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Body_AA_01.fbx
+file	capsule	ade63e7fd92c26342a35feb67fcc8d9a	meta+origin	02118b37bc411b958c686dc2e0a58c349d8ab36b8aa41e1ee335836f2cdf9371	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Body_AA_01.fbx.meta
+file	capsule	7bc280f0f487ec9489f668561a2c988c	asset	112e736b90ba3e4094da95663f6ed6e818963314c2c987394975ece46d9dd6d3	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Body_AB_01.fbx
+file	capsule	7bc280f0f487ec9489f668561a2c988c	meta+origin	f127a559867be9b2d63985d2fe45ac6185c4f85cd434efd2bc4acaafc1aca3dd	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Body_AB_01.fbx.meta
+file	capsule	5b9f696e45493fc4ca55e43c1446dc98	asset	23696d1c7ba07028e806944f78ff33df1b7a3828e204ed748235bf59801c4a13	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Body_AC_01.fbx
+file	capsule	5b9f696e45493fc4ca55e43c1446dc98	meta+origin	cd6963b82a32c7df0ac16c57beac9b1068aba081bad0afc1568a12181d7018f2	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Body_AC_01.fbx.meta
+file	capsule	3f1feb8fab97fa64bb6a1b84ca12d89e	asset	268b5be92055b0cf45d40f84dd612f42191a5c77937b6b638a6407b49e006241	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Body_AD_01.fbx
+file	capsule	3f1feb8fab97fa64bb6a1b84ca12d89e	meta+origin	30a5aa55a46c7373a7c45060cfca25c28d019142989f1e6c5222096fa384f5fe	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Body_AD_01.fbx.meta
+file	capsule	3a87c650f771e0743a0c105d10ab1292	asset	cfb08d8e7d013a5eabbeb1da5857584e857377d8a018f6ce397b522e81d85160	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Body_BW_01.fbx
+file	capsule	3a87c650f771e0743a0c105d10ab1292	meta+origin	a752e76a6976f91e3f38521bf7d7e1fba9f6e204ca7539b52621bb8e412cc2a6	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Body_BW_01.fbx.meta
+file	capsule	5793960467ccd774198cbdee8be16ef1	asset	bb38b402b737b616e3e873899b3ce421cf8ab90b7f4ec74b47976eb019d9d5b8	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Eyes_Basic_Male_01.fbx
+file	capsule	5793960467ccd774198cbdee8be16ef1	meta+origin	1983dc9259bb2bbfb88530d4fd56bd738845ef6700462df702c4380da80c9597	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Eyes_Basic_Male_01.fbx.meta
+file	capsule	272aa3b2164c59f40b2e73247a0c0601	asset	a0388561316b322c56710d3934e0884c6fb04997325e351fe2a5ce4c12d04486	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Eyes_One_Eyed_01.fbx
+file	capsule	272aa3b2164c59f40b2e73247a0c0601	meta+origin	3ef9f71d5783e74422730557b5d32868982f8e97b28b22cb56e807c2b2f717f4	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Eyes_One_Eyed_01.fbx.meta
+file	capsule	407694112a941414585f73a8d8577bd9	asset	6627d33625a823b131d41721dccf4fe3d7ff4f9814c28d0cc565322f718e6e16	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Eyes_Woble_01.fbx
+file	capsule	407694112a941414585f73a8d8577bd9	meta+origin	f42534dbc235a6a2501f95ab91c7407bd4ad057c9aaf11bec28307725fe44427	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Eyes_Woble_01.fbx.meta
+file	capsule	2e666e82a9217bb4191ab6caa6845ebd	asset	6fceba1313453cadec4139330d2cb8c60c53ddcb9125f34a06c20764f013de1a	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Arrow_01.fbx
+file	capsule	2e666e82a9217bb4191ab6caa6845ebd	meta+origin	9184b5e8cd050e3d74716bf3dd6790e1b8479b1efafc9d7fcf9191bd70d8cb19	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Arrow_01.fbx.meta
+file	capsule	cf6fb7119fa9b9a45ae864a65a9c9430	asset	80cf24ba978388a7376f3f948f012a4fc916de6e39debefc4f36b3f0636d48e6	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Arrow_02.fbx
+file	capsule	cf6fb7119fa9b9a45ae864a65a9c9430	meta+origin	54c6b858a8bb87628ac0f5825ba0801b4635e699d595924c48755e52ebab9b2f	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Arrow_02.fbx.meta
+file	capsule	c2afbefbee60f844a81c11e300824729	asset	152aef1894b4272cfc92418cb3940806b17e21a16f159220a54922edd3384783	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Arrow_03.fbx
+file	capsule	c2afbefbee60f844a81c11e300824729	meta+origin	7b06083a8ad6a7065a90542a11e829e5cbc4be95a7d42b16bbdb776532fb8998	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Arrow_03.fbx.meta
+file	capsule	64f3b03029dc7e542aa3005089de8648	asset	e8024da84c438d581417d6ee45d8ebc9b2e84a8f0213acd16acf6694afc69eb7	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Cap_01.fbx
+file	capsule	64f3b03029dc7e542aa3005089de8648	meta+origin	41a643ddc871d81002e260dffa0d3d4c5257ae62bc25dd619513288fc2032b5a	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Cap_01.fbx.meta
+file	capsule	e88e68a7298b5644cb45e01dd3007ccf	asset	fbba894406989293e6937c7b23eeb04a5fd6f3d9a4392c28bf8df37b2186ac09	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Hat_Cowboy_01.fbx
+file	capsule	e88e68a7298b5644cb45e01dd3007ccf	meta+origin	01918feb12ca61f070db482821893d79f9c2622f3a98011ebe8c8bab198f4bd5	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Hat_Cowboy_01.fbx.meta
+file	capsule	13b2cc7ba6c373a49bf58ea6a668d5f4	asset	d46c8a4d7536c766d85ba34600e3dd00b2dcf4b6e8362ed6330d16dbb93993a5	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Helmet_Medieval_01.fbx
+file	capsule	13b2cc7ba6c373a49bf58ea6a668d5f4	meta+origin	4cc4ec60504d59e345dff9f40f5fced986d9a674e77a808e6520bf508579a770	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Helmet_Medieval_01.fbx.meta
+file	capsule	9f77fa7873f896947830d72bb00c90af	asset	3d19474bb4f91cf242fa532b1d305db95718d9ceade0475b0f2ba7a0bbee3ca7	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Helmet_Viking_01.fbx
+file	capsule	9f77fa7873f896947830d72bb00c90af	meta+origin	2c8bdf34ec33cdfec298241dcd43994361fd4fde8ca3999bd7918ce2662031e0	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Helmet_Viking_01.fbx.meta
+file	capsule	538f87223d27e184e8b705d9428ef58f	asset	9b9c5a7f276c6209e7f77c5cdf607df2d18bfa9b1556b02d3b897f5a927ed1f1	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Sunglass_01.fbx
+file	capsule	538f87223d27e184e8b705d9428ef58f	meta+origin	953465cbb06caf91d3158ab5d8834e63b4b6b09e6898b49f1042cc07007f5be3	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Head_Prop_Sunglass_01.fbx.meta
+file	capsule	f0d4266f74f45f14aa346550d8543d6a	asset	2627b930838bfe6ec9fde40a999e21b2eae4b14c30ee5aab294ee2c3c1616b7e	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Mouth_Laugh_01.fbx
+file	capsule	f0d4266f74f45f14aa346550d8543d6a	meta+origin	50726e20dfabdbc9dc53e9d10307fba83d9ccf61c731ec5ddf12d160cb286dda	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Mouth_Laugh_01.fbx.meta
+file	capsule	8e47179927f670346a03f2138e533a68	asset	3952a683f993f71ab43838cb0d0f5c1a829c47232b509918d43716e04c05ce03	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Mouth_Mustache_02.fbx
+file	capsule	8e47179927f670346a03f2138e533a68	meta+origin	5cc89076260f7c64be305c98c9da27fd3e78100de134a882b75a0d7189d402db	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Mouth_Mustache_02.fbx.meta
+file	capsule	9ee46de2d25a4034da687cd7555bf27e	asset	3156326f04e5ab831e04524d118b4c0b01d2f95707981babfd39ab8a498f041f	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Weapon_Piston_Single_01.fbx
+file	capsule	9ee46de2d25a4034da687cd7555bf27e	meta+origin	90695278d08e1d225684c6a9224f4b65b7d0a787e6a3b69be75c010123968600	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Weapon_Piston_Single_01.fbx.meta
+file	capsule	94d0afaaaf7c50347be50af3ef6a2312	asset	73f123ecee2774cf6ab81a10db112a6ae9b7d5582a1ab2e724890999add97c63	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Weapon_Spear_01.fbx
+file	capsule	94d0afaaaf7c50347be50af3ef6a2312	meta+origin	e3492b05b8026f51bb8f2327a1fe56629a35818156a6125c0eb5e45e45b896fa	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Weapon_Spear_01.fbx.meta
+file	capsule	8ab625bc5a46a424ca279b6dc2e29a36	asset	d113d4f5cea50d907070e156f57ea501992bc98b08d0fc9f5bf6754f1532d41c	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Weapon_Sword_01.fbx
+file	capsule	8ab625bc5a46a424ca279b6dc2e29a36	meta+origin	2c85e4389a47ccf3d48b9fa0def957b303a359c2f80f21e2c19f879240b925fd	Assets/External/AssetHunts!/GameDev Essential Kit - Capsule/Source File/Weapon_Sword_01.fbx.meta
+file	school	-	project	5e86623d7fb9da84974bdd2ca6b11e7167672b517cb466b31f74f3f8c3de7d7a	Assets/External/school.meta
+file	school	-	dir	-	Assets/External/school
+file	school	9074304b8a19c6748a559b50b1428855	meta	e0e4b26a48acca2d427a6ec1b69eeed69576b0f31a6b79b2a74fb5a17de44b52	Assets/External/school/Prefabs.meta
+file	school	-	dir	-	Assets/External/school/Prefabs
+file	school	c084cb9a2841b844ebc3f36760cb622d	meta	cc7d96eaa623b8fc510095fea06006b72da95195cb545dcdf2ed4f2d65635013	Assets/External/school/Prefabs/props.meta
+file	school	-	dir	-	Assets/External/school/Prefabs/props
+file	school	6d513e3e97508a3429bc5eac2b8b7145	asset	6d2fb8a37358726f8373a4cb681d2f11ffdb55adac998545f7f2b57ca07fa43a	Assets/External/school/Prefabs/props/table3.prefab
+file	school	6d513e3e97508a3429bc5eac2b8b7145	meta+origin	5cbf73de15250ea1ea975d8e0befb1c8ba40c55a17228981b1b7ab720881f082	Assets/External/school/Prefabs/props/table3.prefab.meta
+file	school	87b942742db18d74cadc81763e504ddf	meta	64c6441519b945b7b0dd6d64be5efcf56cd20831347431494afb1c10f247699f	Assets/External/school/material.meta
+file	school	-	dir	-	Assets/External/school/material
+file	school	4b03c68dd480c5946acba6280c21b674	asset	5f577960fdc585dbfa48010400a00d210bb0081627067da44890dee802c57f12	Assets/External/school/material/1.png
+file	school	4b03c68dd480c5946acba6280c21b674	override	7fd3d31126334b1405195a5562c006e98c877696ec55970414f35ca311dce65f	Assets/External/school/material/1.png.meta
+file	school	7f0cc5bbcb8d137418bf5322cab36bb9	meta	d9764102b3b5e9bc4da3e842ca3f5e6329ad454fb05ae813a97cd5deda451f7b	Assets/External/school/material/Materials.meta
+file	school	-	dir	-	Assets/External/school/material/Materials
+file	school	30b92673b9b7ef44c9c11a474d9910c9	override	4eb1d9a76e4ad7b1d6ab7810ca085e6657b96ce6992248bd64ee5a0e94ed521f	Assets/External/school/material/Materials/1.mat
+file	school	30b92673b9b7ef44c9c11a474d9910c9	meta+origin	907c2c84044e03887c3e9a0914634d2301f71231c7e57234bd86524862dd8b4a	Assets/External/school/material/Materials/1.mat.meta
+file	school	c851fb25127db034c84b47a6c0b2547d	meta	27be29cc0f1ceab0075f71c553f984cb60528b0e6f1d8f98eaef33ef5f276325	Assets/External/school/props.meta
+file	school	-	dir	-	Assets/External/school/props
+file	school	19da5e77d15e6b246ae6557f5f4c3cbe	asset	260589862004b21954cd89e88651d6b54a34312b81bcc25bf6475e88788c1319	Assets/External/school/props/computer.fbx
+file	school	19da5e77d15e6b246ae6557f5f4c3cbe	override	deae4a3a0151ada4c98ede1c26c719cc49cd19c8164941f2e3463dfdcacf6073	Assets/External/school/props/computer.fbx.meta
+file	school	0699d22803476344d956abf42dc88970	asset	b9da5c0e17676aff104fed9c6bb9b177f01aa9b87e37317a30fe41ffed483c40	Assets/External/school/props/table3.fbx
+file	school	0699d22803476344d956abf42dc88970	override	eea10491c5d883be524228571971a2548ee40405ca202805322c3af8690e744c	Assets/External/school/props/table3.fbx.meta

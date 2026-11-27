@@ -1,0 +1,2961 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Hud_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 587769444aaf67e4897f8f32116d3b1d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 704221184
+    m_Localized: LIVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746164224
+    m_Localized: BREAKING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358528
+    m_Localized: "Polling station closes in one hour \u2013 at {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358529
+    m_Localized: "Polling station closed \u2013 the booths take no more votes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358530
+    m_Localized: "Polling station open again \u2013 booths open until {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358531
+    m_Localized: Polling station now open until {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358532
+    m_Localized: Counting centre open until {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358533
+    m_Localized: "Counting centre open until {0} \u2013 polling station still open"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358534
+    m_Localized: Counting centre now open until {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358535
+    m_Localized: "Election over \u2013 the final result is in"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358536
+    m_Localized: "You were seen \u2013 change clothes before the next booth (management
+      office)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358537
+    m_Localized: "You were seen \u2013 no outfits left"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358538
+    m_Localized: "Caught \u2013 ballot box seized, no vote counts. Change clothes
+      before the next booth (management office)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358539
+    m_Localized: "Caught \u2013 ballot box seized, no vote counts. No outfits left"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358540
+    m_Localized: "Knocked out \u2013 you lost an hour, it is now {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358541
+    m_Localized: "Polling station opens \u2013 the queue reaches the parking lot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358542
+    m_Localized: "Polling station extended \u2013 officials cite high turnout"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358543
+    m_Localized: "Voter caught in booth \u2013 officials seize {0} ballots"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358544
+    m_Localized: "Suspicious person leaves booth {0} \u2013 described as conspicuously
+      inconspicuous"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358545
+    m_Localized: Unknown person with moustache enters polling station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358546
+    m_Localized: "Person wakes up in management office \u2013 remembers nothing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358547
+    m_Localized: "PROJECTION \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358548
+    m_Localized: "POLLS CLOSED \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358549
+    m_Localized: "FINAL RESULT \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358550
+    m_Localized: ELECTION DESK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358551
+    m_Localized: RED PARTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358552
+    m_Localized: BLUE PARTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358553
+    m_Localized: '{0} : {1} votes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358554
+    m_Localized: Opponent ahead +{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358555
+    m_Localized: You lead +{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358556
+    m_Localized: Tied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358557
+    m_Localized: CAMPAIGN FUND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358558
+    m_Localized: DEBT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358559
+    m_Localized: "\u20AC{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358560
+    m_Localized: UNRECOGNIZED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358561
+    m_Localized: "RECOGNIZED \u2013 CHANGE CLOTHES"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358562
+    m_Localized: "RECOGNIZED \u2013 NO OUTFITS LEFT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358563
+    m_Localized: NOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358564
+    m_Localized: ELECTION OVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358565
+    m_Localized: VOTING UNTIL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358566
+    m_Localized: VOTING FROM {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358567
+    m_Localized: COUNTING UNTIL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358568
+    m_Localized: COUNTING FROM {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358569
+    m_Localized: TICKER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358570
+    m_Localized: HAMMER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358571
+    m_Localized: YOUR BOOTH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358572
+    m_Localized: POLL WORKER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358573
+    m_Localized: SEC. UNTIL INSPECTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358574
+    m_Localized: IN THE BALLOT BOX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358575
+    m_Localized: Only counts if you get out in time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358576
+    m_Localized: for {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358577
+    m_Localized: '{0} for {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358578
+    m_Localized: '{0} invalid'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358579
+    m_Localized: TAKE BALLOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358580
+    m_Localized: MARK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358581
+    m_Localized: FOLD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358582
+    m_Localized: INTO THE BOX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358583
+    m_Localized: GET OUT & GET COUNTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358584
+    m_Localized: GET OUT NOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358585
+    m_Localized: "{0} in the box \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358586
+    m_Localized: ballot box still empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358587
+    m_Localized: GET OUT NOW!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358588
+    m_Localized: "{0} \u2013 or the ballot box gets seized"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358589
+    m_Localized: HOW TO VOTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358590
+    m_Localized: Mark <color=#C8322A>one party</color> and put the ballot in the
+      box.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358591
+    m_Localized: <color=#C8322A>Get out with {0}</color> before the poll worker comes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358593
+    m_Localized: Hold the left mouse button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358594
+    m_Localized: COUNTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358595
+    m_Localized: CAUGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358596
+    m_Localized: '{0} for {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358597
+    m_Localized: "Out empty-handed \u2013 nothing won, nothing lost"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358598
+    m_Localized: "Ballot box seized \u2013 {0} ballots do not count \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358599
+    m_Localized: "Turnout among capsules hits record high \u2013 experts unsure whether
+      capsules can even vote"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358600
+    m_Localized: Vending machine at polling station declines to comment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358601
+    m_Localized: "The Don promises every vote counts \u2013 some of them twice"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358602
+    m_Localized: Tired Joey back on the campaign trail after afternoon nap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358603
+    m_Localized: 'Poll workers report: pens on chains still fully accounted for'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358604
+    m_Localized: 'Study: nine out of ten ballots prefer to be folded'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358605
+    m_Localized: Costume rental shop reports 300 percent sales boost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358606
+    m_Localized: 'Weather: partly cloudy, neon lights inside the polling station'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358607
+    m_Localized: Ballot box says it feels unusually full today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358608
+    m_Localized: Election observers observe election observers observing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358609
+    m_Localized: 'Queue at polling station: capsules keep strictly to the left wall'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358610
+    m_Localized: Ministry denies existence of its own management office
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358611
+    m_Localized: Counting centre hiring temps with eraser experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358612
+    m_Localized: 'New poll: polls more popular than elections'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358613
+    m_Localized: Management office mirror shows voters it has never seen before
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358614
+    m_Localized: "The Don ready to accept the result in advance \u2013 as long as
+      it is the right one"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358615
+    m_Localized: "Tired Joey mistakes voting booth for changing room \u2013 campaign
+      calls it tradition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358616
+    m_Localized: 'Ink pad shortage: officials stamp with their thumbs for now'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358617
+    m_Localized: 'Sports: poll workers win relay in competitive ballot folding'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358618
+    m_Localized: 'Projection projected: projection rising'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358619
+    m_Localized: Man wearing suspiciously many hats asks for discretion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358620
+    m_Localized: "Squeaky hammer rental opens next to polling station \u2013 owner
+      calls it a coincidence"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358621
+    m_Localized: 'Voter with bump on head: "I just tripped. Three times."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358622
+    m_Localized: "Postal votes return to sender \u2013 post office celebrates record
+      speed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990004752384
+    m_Localized: ELECTION NIGHT SPECIAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889728
+    m_Localized: CAMPAIGN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889729
+    m_Localized: '{0} WINS IN A ROW'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889730
+    m_Localized: "DAY {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889731
+    m_Localized: FINAL RESULT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889732
+    m_Localized: "PROJECTED WINNER \xB7 YOUR CANDIDATE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889733
+    m_Localized: "FINAL RESULT \xB7 YOUR CANDIDATE LOST"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889734
+    m_Localized: "FINAL RESULT \xB7 DEAD HEAT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889735
+    m_Localized: WINS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889736
+    m_Localized: TOO CLOSE TO CALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889737
+    m_Localized: Your candidate wins by {0} votes. Nobody suspects a thing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889738
+    m_Localized: "Your candidate wins by a single vote. Every ballot counted \u2013
+      some of them twice."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889739
+    m_Localized: '{0} lost by {1} votes.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889740
+    m_Localized: '{0} lost by a single vote.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889741
+    m_Localized: '{0} votes for the opponent cost you {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889742
+    m_Localized: Upgrade your polling station and try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889743
+    m_Localized: "{0} : {1} \u2013 nobody wins, nobody gets a bonus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889744
+    m_Localized: VICTORY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889745
+    m_Localized: DEFEAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889746
+    m_Localized: TIE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889747
+    m_Localized: YOU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889748
+    m_Localized: '{0} invalid ballots (yours, counted for nobody)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889749
+    m_Localized: Majority line 50 %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889750
+    m_Localized: VOTES HOUR BY HOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889752
+    m_Localized: "CAST BY DAY \xB7 {0} : {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889753
+    m_Localized: "COUNTED AT NIGHT \xB7 {0} : {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889754
+    m_Localized: KO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889755
+    m_Localized: YOUR NIGHT IN NUMBERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889756
+    m_Localized: Ballots you cast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889757
+    m_Localized: Opponent votes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889758
+    m_Localized: Voters bonked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889759
+    m_Localized: Knocked out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889760
+    m_Localized: Costumes used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889761
+    m_Localized: Final lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889762
+    m_Localized: "{0}\xD7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889763
+    m_Localized: Start of day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889764
+    m_Localized: "Votes for {0} ({1} \xD7 {2})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889765
+    m_Localized: "Votes for the opponent ({0} \xD7 {1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889766
+    m_Localized: Spent (upgrade PC and vending machine)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889767
+    m_Localized: Victory bonus (+{0} % on votes)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889768
+    m_Localized: Carried into day {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889769
+    m_Localized: YOUR POLLING STATION KEEPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889770
+    m_Localized: "Nothing bought yet \u2013 the upgrade PC is in the management office."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889771
+    m_Localized: NEW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889772
+    m_Localized: +{0} more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889773
+    m_Localized: "NEXT ELECTION \xB7 DAY {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889774
+    m_Localized: MAIN MENU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889775
+    m_Localized: Press any key to skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889776
+    m_Localized: '{0} calls it "the most beautiful election ever"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889777
+    m_Localized: Turnout in district 7 reaches 112 percent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889778
+    m_Localized: 'Observers: "Nothing to see here"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889779
+    m_Localized: "{1} demands a recount \u2013 the recount confirms the recount"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889780
+    m_Localized: Management office suspiciously empty after victory party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889781
+    m_Localized: '{1} wakes up, learns about the win'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889782
+    m_Localized: '{0} demands a recount of the recount'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889783
+    m_Localized: Poll worker seen crying into a cardboard cutout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889784
+    m_Localized: 'Analysts: "More costumes might have helped"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889785
+    m_Localized: Costume rental shop reports wave of returns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889786
+    m_Localized: 'Dead heat: both candidates declare victory'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889787
+    m_Localized: Officials consider a coin toss, cannot find a coin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889788
+    m_Localized: Ballot box refuses to take sides
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159240819412992
+    m_Localized: STAMP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634755821568
+    m_Localized: Put the ballot box back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958912
+    m_Localized: Take ballot box {0} ({1} waiting)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958913
+    m_Localized: Your hands are full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958914
+    m_Localized: No ballot boxes left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958915
+    m_Localized: "Hand in ballot box {0} \u2013 it counts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958916
+    m_Localized: Count the box at your table and sign the record first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958924
+    m_Localized: Count ballot box {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958925
+    m_Localized: Continue counting box {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958926
+    m_Localized: Box {0} is still on the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958927
+    m_Localized: "This box is signed \u2013 hand it in at the collection bin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958928
+    m_Localized: Bring a ballot box from the platforms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958929
+    m_Localized: GUARD ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958930
+    m_Localized: COUNTING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958931
+    m_Localized: SUPERVISOR IN HIS ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958932
+    m_Localized: Sets off again in about {0} s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958933
+    m_Localized: FETCHING BALLOT BOXES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958934
+    m_Localized: "In the voting room \u2013 you have time"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958935
+    m_Localized: HE'S COMING!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958936
+    m_Localized: He is bringing ballot boxes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958937
+    m_Localized: He is coming to have a look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958938
+    m_Localized: HE'S LOOKING IN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958939
+    m_Localized: HE'S IN THE ROOM!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958940
+    m_Localized: "Act normal \u2013 count honestly"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958941
+    m_Localized: GOING BACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958942
+    m_Localized: Back to the guard room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958943
+    m_Localized: SUSPICION {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958944
+    m_Localized: "HE SEES WHAT YOU'RE DOING \u2013 STOP!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958945
+    m_Localized: "Ballot boxes: {0} on the platforms \xB7 {1} in the voting room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958946
+    m_Localized: "RECORD \xB7 BALLOT BOX {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958947
+    m_Localized: Invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958948
+    m_Localized: Counted {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958949
+    m_Localized: '{0} ballots left in the box'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958950
+    m_Localized: "{0} missing \u2013 B adds a blank ballot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958951
+    m_Localized: "{0} too many \u2013 throw some away (Q)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958952
+    m_Localized: "Record matches \u2013 sign with SPACE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958953
+    m_Localized: 'Tool: HAND (1)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958954
+    m_Localized: "Tool: PEN (2) \u2013 a second cross makes it invalid"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958955
+    m_Localized: "Tool: STAMP (2) \u2013 a second cross makes it invalid"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958956
+    m_Localized: Waste basket {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958957
+    m_Localized: 'Blank ballots in your pocket: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958958
+    m_Localized: Counts for {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958959
+    m_Localized: "Invalid \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958961
+    m_Localized: IF THE REST IS COUNTED LIKE THIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958962
+    m_Localized: "Wrong tray \u2013 it counts for {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958963
+    m_Localized: "Wrong tray \u2013 this one is invalid"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958964
+    m_Localized: Into the waste basket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958969
+    m_Localized: Not every ballot is on a pile yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958970
+    m_Localized: '{0} ballot boxes arrived in the counting room'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958971
+    m_Localized: The supervisor is on his way to have a look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958972
+    m_Localized: The supervisor is on his way with ballot boxes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958973
+    m_Localized: Ballot box counted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958974
+    m_Localized: "Ballot box counted \u2013 {0} votes better for you: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958975
+    m_Localized: "A poll worker took box {0} \u2013 he counts it honestly"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958976
+    m_Localized: "Caught faking \u2013 box {0} is counted honestly. Suspicion +{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958978
+    m_Localized: "Caught \u2013 suspicion +{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958979
+    m_Localized: Counting centre reports remarkable swing of {0} votes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958980
+    m_Localized: Poll worker caught with suspiciously creative arithmetic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958981
+    m_Localized: ELECTION FRAUD UNCOVERED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958982
+    m_Localized: "{0} has been arrested \u2013 the election is lost. Every catch
+      raised the suspicion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958983
+    m_Localized: ARRESTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341830463488
+    m_Localized: LEAD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600832
+    m_Localized: "The next ballot is coming out of the box \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600833
+    m_Localized: "A vote for you \u2013 onto YOUR pile [D]. Drag it, click the pile
+      or press the key."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600834
+    m_Localized: "A vote for {0}. Honest: pile [A]. Fake it: scribble on it = invalid
+      (+1) \xB7 rub the cross out slowly and mark {1} (+2)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600835
+    m_Localized: "Still counts for {0} \u2013 finish your cross, or rub it out with
+      the right mouse button."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600837
+    m_Localized: "Faked \u2013 now it's invalid ({0}). Onto the middle pile [S]."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600838
+    m_Localized: "Oops \u2013 that was your own vote, now it's invalid. Right-click
+      rubs it out, Backspace undoes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600843
+    m_Localized: "All sorted \u2013 sign [Space] and take the box to the collection."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600845
+    m_Localized: "HE'S COMING! Hands off pen and eraser \u2013 sorting is fine, he
+      only sees what you draw."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600846
+    m_Localized: YOUR PILE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600847
+    m_Localized: Invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600855
+    m_Localized: "Box {0} \xB7 {1} left"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600859
+    m_Localized: Counted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600860
+    m_Localized: 'Sign  [Space]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600861
+    m_Localized: '{0} ballots still open'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600862
+    m_Localized: "all sorted \u2713"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600865
+    m_Localized: "Scribble = invalid (+1) \xB7 erase and re-cross = +2, but slower."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600866
+    m_Localized: scribble = a vote for {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600867
+    m_Localized: scribble = a vote for {0} (+1)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600868
+    m_Localized: "scribble = second cross \u2192 invalid (+1)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600869
+    m_Localized: "Careful: second cross \u2192 invalid (\u22121 for you)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600870
+    m_Localized: "hold right mouse + rub slowly = erase \xB7 Backspace undoes the
+      last pen stroke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600871
+    m_Localized: "the voter's cross \u2013 it stays"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600872
+    m_Localized: "in the flow \xD7{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600873
+    m_Localized: SIGNED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600874
+    m_Localized: +{0} for you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600875
+    m_Localized: '{0} for you'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600876
+    m_Localized: counted honestly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600877
+    m_Localized: "A S D piles \xB7 Backspace undo \xB7 Space sign (box done) / get
+      up"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600879
+    m_Localized: Last stroke taken back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600880
+    m_Localized: "Nothing to undo \u2013 only your own ink can go."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600881
+    m_Localized: "The voter's cross is indelible \u2013 only your own ink rubs out."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600882
+    m_Localized: "Keep scribbling \u2013 the cross isn't finished yet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600884
+    m_Localized: How to count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600886
+    m_Localized: Sort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600887
+    m_Localized: 'Every ballot onto its candidate''s pile: drag it or press A S D.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600888
+    m_Localized: Fake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600889
+    m_Localized: Scribble on an opponent ballot = invalid (+1). Or rub the cross
+      out slowly and mark {0} (+2).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600890
+    m_Localized: He is coming?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600891
+    m_Localized: Hands off the pen. Sorting is allowed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600896
+    m_Localized: Hold to continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600897
+    m_Localized: The counting night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600899
+    m_Localized: Get a box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600900
+    m_Localized: Left of the door. Be quicker than the poll workers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600901
+    m_Localized: Count it at your table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600902
+    m_Localized: "Front left. Then hand it in right of the door \u2013 only then
+      does it count."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600903
+    m_Localized: The supervisor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600904
+    m_Localized: When he comes to the door, hands off. Caught too often and you are
+      arrested.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600907
+    m_Localized: Hold to continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020249419776
+    m_Localized: "The cross is gone \u2013 mark {0} now ({1}), or put it on the invalid
+      pile [S] ({2})."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557120
+    m_Localized: 'edge: grab and drag onto a pile'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557121
+    m_Localized: scribbling here = invalid (if it's more than a dot)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557122
+    m_Localized: 'hold right mouse, rub calmly = rub the vote out (scrub too fast
+      and it smears: invalid)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557123
+    m_Localized: "rubbing this out takes the vote away \u2013 slowly, or it smears"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557124
+    m_Localized: "erasing cleanly \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557125
+    m_Localized: "careful \u2013 slower!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557126
+    m_Localized: "TOO FAST \u2013 it smears, the ballot turns invalid!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557127
+    m_Localized: "Smeared \u2013 this ballot is invalid now."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207301906432
+    m_Localized: "All postal votes in \u2013 you are {0} votes behind before the
+      count"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207343849472
+    m_Localized: "All postal votes in \u2013 you still lead by {0} before the count"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207343849473
+    m_Localized: "Record number of postal votes \u2013 retirement homes vote as a
+      block"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207343849474
+    m_Localized: "Votes for {0} ({1} by day + {2} at night \xD7 {3})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 559774910914560
+    m_Localized: SPACE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 561543250452481
+    m_Localized: by you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 561543250452482
+    m_Localized: REST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494087
+    m_Localized: "Re-crossed \u2013 it counts for you now ({0}). Onto YOUR pile [D]."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494088
+    m_Localized: "Spoiled ({0}) \u2013 middle pile [S]. Or turn it into a vote for
+      {1} (+1)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494094
+    m_Localized: no cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494095
+    m_Localized: two crosses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494096
+    m_Localized: scribbled on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494097
+    m_Localized: no proper cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494098
+    m_Localized: smeared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715149975064576
+    m_Localized: Next ballot within {0} s = more money!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007616
+    m_Localized: 'Record: {0} votes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007617
+    m_Localized: "No record yet \u2013 set one!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007618
+    m_Localized: "\u2605 New record \u2013 get out in time!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007619
+    m_Localized: CLOSE CALL! +50 %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007620
+    m_Localized: close call +50 %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007621
+    m_Localized: streak up to {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007622
+    m_Localized: NEW RECORD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007623
+    m_Localized: "{0} correct votes in one visit \xB7 before: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007624
+    m_Localized: '{0} correct votes in one visit'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007625
+    m_Localized: 'Booth {0} sets a record: one voter, {1} ballots, zero shame'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720877368479744
+    m_Localized: Ballot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720877410422784
+    m_Localized: Mark one candidate only
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723961977081856
+    m_Localized: "New ballots today: the candidates stand in a different order on
+      every one \u2013 read the names!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723962019024896
+    m_Localized: "Electoral office shuffles ballots \"for fairness\" \u2013 voters
+      confused"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723962019024897
+    m_Localized: "Ballots today are mixed black-and-white copies \u2013 no colours,
+      only the names count!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723962019024898
+    m_Localized: 'Colour printer broken: the election runs in grey'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054284660736
+    m_Localized: NEXT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409472
+    m_Localized: KEEP IT UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409473
+    m_Localized: STREAK OVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409474
+    m_Localized: '{0} votes for {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409475
+    m_Localized: Streak up to {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409476
+    m_Localized: Close call +50 %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409477
+    m_Localized: 'Votes for the opponent: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409478
+    m_Localized: Total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409479
+    m_Localized: 'Click or Space: continue'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406482776064
+    m_Localized: Village Council
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302016
+    m_Localized: Mayor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302017
+    m_Localized: County
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302018
+    m_Localized: State
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302019
+    m_Localized: National
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302020
+    m_Localized: "{0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302021
+    m_Localized: ELECTION {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302022
+    m_Localized: "CAMPAIGN \xB7 DAY {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302023
+    m_Localized: Election prize ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302024
+    m_Localized: "Election prize ({0}, half \u2013 not won)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302025
+    m_Localized: "Election prize ({0}) \u2013 arrested"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302026
+    m_Localized: "Seized \u2013 the day starts over"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302027
+    m_Localized: "NEXT ELECTION \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302028
+    m_Localized: '{0} AGAIN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302029
+    m_Localized: "DAY AGAIN \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302030
+    m_Localized: "PLAY AGAIN \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302031
+    m_Localized: "CAMPAIGN COMPLETE \xB7 EVERY ELECTION WON"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302032
+    m_Localized: CAMPAIGN WON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302033
+    m_Localized: "That was {0} \u2013 the whole ladder is yours. The main menu now
+      lets you play any election again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302034
+    m_Localized: "{0} \u2013 polling day: the whole country is watching the count"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302035
+    m_Localized: "{0} \u2013 polling station open until {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785035927552
+    m_Localized: 'Ballot boxes: {0} on the platforms'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870592
+    m_Localized: cross for the misprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870593
+    m_Localized: "A cross for {0} \u2013 he is not standing at all. Nothing saves
+      this one: invalid pile [S]."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870594
+    m_Localized: '{0} / {1} ballots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870595
+    m_Localized: ALL YOUR VOTES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870596
+    m_Localized: '{0} votes for {1} {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870597
+    m_Localized: "A third name on the ballots: {0} is a misprint \u2013 a cross for
+      him makes the ballot invalid!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870598
+    m_Localized: 'Printer slips in a third candidate: {0} is not standing at all'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870599
+    m_Localized: '{0} = misprint! A cross for him makes the ballot invalid'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870600
+    m_Localized: Break Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870601
+    m_Localized: Corridor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870602
+    m_Localized: AT THE CHECK-IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870603
+    m_Localized: "He is watching the hall \u2013 hands off the hammer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870604
+    m_Localized: ON HIS WAY OUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870605
+    m_Localized: He is leaving the corridor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870606
+    m_Localized: HE'S COMING BACK!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870607
+    m_Localized: Put the hammer away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870608
+    m_Localized: ON HIS BREAK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870609
+    m_Localized: "About {0} s \u2013 the corridor is yours"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870610
+    m_Localized: "The supervisor saw you swing \u2013 suspicion +{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870611
+    m_Localized: DAY SHIFT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870612
+    m_Localized: NIGHT SHIFT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870613
+    m_Localized: Polling station open until {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870614
+    m_Localized: Counting until {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870615
+    m_Localized: "Nothing left to do \u2013 punch out to end the shift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870616
+    m_Localized: "No ballot box left for you \u2013 punch out to end the shift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870617
+    m_Localized: FAST FORWARD {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870618
+    m_Localized: '[Space] back to the polling station'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870619
+    m_Localized: '[B] back to the polling station'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870620
+    m_Localized: THE PUNCH CLOCK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870623
+    m_Localized: Punch out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870624
+    m_Localized: Hold the button on the clock for a second.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870625
+    m_Localized: Then it runs fast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870626
+    m_Localized: The shift plays on without you. Every vote still counts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870627
+    m_Localized: Space brings you back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870628
+    m_Localized: Any time. What you skip stays undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870629
+    m_Localized: Hold to continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1346575175094272
+    m_Localized: "About {0} s \u2013 and the next break comes soon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1363088321814528
+    m_Localized: Click to play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1384215102365696
+    m_Localized: "Punch in at the clock \u2013 then the door opens"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1400198487613440
+    m_Localized: The guard sees you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1617793195188224
+    m_Localized: WATER PISTOL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1617793195188225
+    m_Localized: "Tank empty \u2013 refill at the water cooler"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1617793195188226
+    m_Localized: Tank full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620842697465856
+    m_Localized: FOAM BLASTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620842697465857
+    m_Localized: "Magazine empty \u2013 [R] to reload"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620842697465858
+    m_Localized: "Reloading \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1624380756467712
+    m_Localized: "Blaster taken \u2013 you get it back tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1624380777439232
+    m_Localized: "Foam dart battle breaks out in the polling station \u2013 supervisor
+      collects the toys"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1629345356980224
+    m_Localized: FISTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519070347264
+    m_Localized: LEAD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519116484608
+    m_Localized: SUSPICION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519116484609
+    m_Localized: FUNDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519116484610
+    m_Localized: BOXES OPEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678913
+    m_Localized: "\xB7 W swap in a ballot from your pocket"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678914
+    m_Localized: "Swapped \u2013 this one is a vote for you now."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678915
+    m_Localized: "That one is a vote for you already \u2013 keep the ballot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678916
+    m_Localized: Report poll worker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678917
+    m_Localized: You have already reported him
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678918
+    m_Localized: He is not counting any more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678919
+    m_Localized: 'Your people: {0} of {1} votes ahead'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2010672128430080
+    m_Localized: "The guard tasered you \u2013 you lost an hour, it is now {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2913325540806656
+    m_Localized: "Postal votes start coming in \u2013 {0} ballots go into the projection
+      over the day"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3146463848177664
+    m_Localized: The guard is after you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249370226688
+    m_Localized: Red Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586816
+    m_Localized: Blue Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586817
+    m_Localized: "{0} \u2013 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586818
+    m_Localized: Not enough money for a can
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586819
+    m_Localized: "{0}: {1} \u2013 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586820
+    m_Localized: Speed boost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586821
+    m_Localized: Unnoticed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586822
+    m_Localized: Slow motion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586823
+    m_Localized: Hiccups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586824
+    m_Localized: Sugar crash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586825
+    m_Localized: Spiked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3485914155720704
+    m_Localized: Take the can
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3485914180886528
+    m_Localized: Take the can out first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140645933056
+    m_Localized: WARN YOUR MAN  [{0}]  {1:0.0} s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624832
+    m_Localized: WARNED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624833
+    m_Localized: he waits it out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624834
+    m_Localized: EXPOSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624835
+    m_Localized: '{0} lead taken back'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897152
+    m_Localized: CAUGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897153
+    m_Localized: FALSE ALARM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897154
+    m_Localized: Your man put his pen down in time. The box stays yours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897155
+    m_Localized: The supervisor read your man's record. {0} lead taken back out,
+      and he is off the table. +{1} suspicion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824243089408
+    m_Localized: Your poll worker is faking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198273
+    m_Localized: He does it alone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198274
+    m_Localized: Every box, all night, in your favour. You do not have to help.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198275
+    m_Localized: 'Red ! over him: press [{0}]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198276
+    m_Localized: From anywhere in the room. Miss it and every box of his is counted
+      again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074566651904
+    m_Localized: Report voter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074629566464
+    m_Localized: You have already reported him
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074629566465
+    m_Localized: Caught in the booth with a bundle of ballots. {0} of the opponent's
+      votes never count. +{1} EUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074629566466
+    m_Localized: He was voting honestly. The supervisor noted your accusation. +{0}
+      suspicion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278105407488
+    m_Localized: Somebody is stuffing the box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293569
+    m_Localized: The yellow ? in the booth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293570
+    m_Localized: That is the only way to spot him. Let him finish and the opponent
+      gets a whole bundle of votes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293571
+    m_Localized: '[E] reports him'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293572
+    m_Localized: Report an honest voter and your suspicion rises. So look first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406911819776
+    m_Localized: A GUARD IS CHECKING HIM  [{0}]  {1:0.0} s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317248
+    m_Localized: Warn him
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317249
+    m_Localized: Your People
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317250
+    m_Localized: '{0} - {1} votes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317251
+    m_Localized: Warned in time. He looks busy for a moment and stays. {0} more votes
+      in him.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317252
+    m_Localized: 'The guard got him. He may not vote again today: {0} votes lost.
+      +{1} suspicion'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317253
+    m_Localized: Your people are voting for you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317255
+    m_Localized: They wear your colours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317256
+    m_Localized: They vote for you all day. You do not have to tell them anything.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317257
+    m_Localized: 'The red ! means: run over'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317258
+    m_Localized: Press [{0}] and he is safe. Miss it and he votes no more today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083771363328
+    m_Localized: "DAY {0} \xB7 {1} \xB7 THE DOORS OPEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112064
+    m_Localized: "DAY {0} \xB7 {1} \xB7 THE DOORS ARE SHUT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112065
+    m_Localized: ELECTION {0} OF {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112066
+    m_Localized: POLLS CLOSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112067
+    m_Localized: FIND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112068
+    m_Localized: VOTES TONIGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112069
+    m_Localized: VS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112070
+    m_Localized: '{0}''S HEAD START'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112071
+    m_Localized: postal votes, already counted before you open the first box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306368
+    m_Localized: IF EVERY BOX IS COUNTED HONESTLY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306369
+    m_Localized: majority line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306370
+    m_Localized: "{0} \xB7 {1} by post"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306371
+    m_Localized: SUSPICION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306372
+    m_Localized: HOLD [SPACE] TO OPEN UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306373
+    m_Localized: HOLD [SPACE] TO START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306374
+    m_Localized: prize for a win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306375
+    m_Localized: doors open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306376
+    m_Localized: smugglers expected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306377
+    m_Localized: costumes ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306378
+    m_Localized: on the account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306379
+    m_Localized: ballots by you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306380
+    m_Localized: went to the other side
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306381
+    m_Localized: smugglers turned in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306382
+    m_Localized: voters bonked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4360600343384064
+    m_Localized: ballots by your complices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627680407552
+    m_Localized: "POLLING STATION 7 \u2014 FLOOR PLAN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350592
+    m_Localized: "SCALE 1:100 \xB7 ISSUED BY THE ELECTORAL OFFICE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350593
+    m_Localized: VOTING ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350594
+    m_Localized: COUNTING ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350595
+    m_Localized: MANAGEMENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350596
+    m_Localized: GUARD ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350597
+    m_Localized: CORRIDOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350598
+    m_Localized: ENTRANCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350599
+    m_Localized: you are here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350600
+    m_Localized: 5 m
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350601
+    m_Localized: N
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350602
+    m_Localized: INTAKE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350603
+    m_Localized: YOUR TABLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350604
+    m_Localized: HAND IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350605
+    m_Localized: HELPERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350606
+    m_Localized: CAMERAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350607
+    m_Localized: OUTFITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350608
+    m_Localized: UPGRADE PC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350609
+    m_Localized: PUNCH CLOCK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350610
+    m_Localized: PALLET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350611
+    m_Localized: Cast your votes here, all day.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350612
+    m_Localized: The boxes are counted here at night.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350613
+    m_Localized: Punch in. Change clothes. Buy things.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350614
+    m_Localized: TODAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350615
+    m_Localized: MATCHUP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350616
+    m_Localized: THE DAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350617
+    m_Localized: "TODAY\u2019S BALLOT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350618
+    m_Localized: "DAY {0}   \xB7   ELECTION {1} OF {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350619
+    m_Localized: YOU RIG IT FOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350620
+    m_Localized: AGAINST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350621
+    m_Localized: VS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350622
+    m_Localized: DOORS OPEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350623
+    m_Localized: DOORS SHUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350624
+    m_Localized: LAST BOX SIGNED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350625
+    m_Localized: the booths take votes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350626
+    m_Localized: the counting starts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350627
+    m_Localized: the result is read out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350628
+    m_Localized: "{0} H OPEN   \xB7   {1} H COUNTING"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350629
+    m_Localized: "SAME ORDER \xB7 IN COLOUR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350630
+    m_Localized: NEW ORDER ON EVERY BALLOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350631
+    m_Localized: SHUFFLED BLACK-AND-WHITE COPY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350632
+    m_Localized: Two names, always in the same place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350633
+    m_Localized: Check the order before you cross.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350634
+    m_Localized: No colours. Read the name.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350635
+    m_Localized: '{0} = INVALID'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350636
+    m_Localized: he is not standing at all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259134177280
+    m_Localized: THE BEST CANDIDATE. EVERYBODY SAYS SO.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259167731712
+    m_Localized: MAKE CAPSULIA GRAND AGAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259167731713
+    m_Localized: STEADY. SLEEPY. STILL HERE.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259167731714
+    m_Localized: YES WE CAPSULE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4590546361880576
+    m_Localized: z Z z
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630668492800
+    m_Localized: POLLING STATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435840
+    m_Localized: THANK YOU FOR VOTING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435841
+    m_Localized: CHECK-IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435842
+    m_Localized: PLEASE WAIT HERE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435843
+    m_Localized: VOTING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435844
+    m_Localized: "COUNTING \xB7 STAFF ONLY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435845
+    m_Localized: "MANAGEMENT \xB7 STAFF ONLY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435846
+    m_Localized: "SECURITY \xB7 STAFF ONLY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435847
+    m_Localized: HOW TO VOTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435848
+    m_Localized: NOTICES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435849
+    m_Localized: 'SWING VOTERS:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435850
+    m_Localized: PLEASE SWING RESPONSIBLY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435851
+    m_Localized: ELECTORAL COLLEGE EXPLAINED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435852
+    m_Localized: (CANCELLED)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435853
+    m_Localized: 'NAP ROOM:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435854
+    m_Localized: ASK FOR JOEY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435855
+    m_Localized: THIRSTY FOR CHANGE?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435856
+    m_Localized: "RED COLA \xB7 GREAT AGAIN, NOW WITH EXTRA ICE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435857
+    m_Localized: "BLUE COLA \xB7 C'MON MAN, IT'S JUST SODA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435858
+    m_Localized: "RED COLA \xB7 THE BEST BUBBLES. EVERYBODY KNOWS THAT."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435859
+    m_Localized: "BLUE COLA \xB7 NOW WITH 0% SURPRISES"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435860
+    m_Localized: "\u20AC2.00 \xB7 EITHER WAY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435861
+    m_Localized: PUSH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435862
+    m_Localized: BOTH PROUDLY BOTTLED IN THE SAME FACTORY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435863
+    m_Localized: 'INGREDIENTS: SUGAR, WATER, EMPTY PROMISES'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3496834596610048
+    m_Localized: Put an egg in the microwave ({0} left)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3496834596610049
+    m_Localized: "Not now \u2013 it isn't clean yet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3496834596610050
+    m_Localized: "Not tonight \u2013 the supervisor sits right here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703694102528
+    m_Localized: TONIGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074048
+    m_Localized: GET A BOX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074049
+    m_Localized: left of the door, before the poll workers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074050
+    m_Localized: COUNT AT YOUR TABLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074051
+    m_Localized: sort, fake if you dare, sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074052
+    m_Localized: HAND IT IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074053
+    m_Localized: "right of the door \u2013 only then it counts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074054
+    m_Localized: PUNCH OUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074055
+    m_Localized: when no box is left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074056
+    m_Localized: 'SUPERVISOR AT THE DOOR: HANDS OFF'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074057
+    m_Localized: "YOUR POLL WORKER HAS A RED ! \u2013 PRESS [{0}]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4956092852965376
+    m_Localized: Warned in time. He looks busy for a moment and stays. One more vote
+      in him.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4956092899102720
+    m_Localized: 'The guard got him. He may not vote again today: one vote lost.
+      +{1} suspicion'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797821128704
+    m_Localized: CTV 24 projects a winner before the polls open, apologises, projects
+      him again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071744
+    m_Localized: YOU RIG IT FOR {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071745
+    m_Localized: Black Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071746
+    m_Localized: Yellow Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071747
+    m_Localized: MY BUTTON IS BIGGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071748
+    m_Localized: MAKE THE QUEUE GREAT AGAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071749
+    m_Localized: MY BUTTON IS ON MY DESK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071750
+    m_Localized: ONE NAME. NO QUESTIONS.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071751
+    m_Localized: I DO NOT RECALL THIS POSTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071752
+    m_Localized: RESPECT FOR YOU. WHOEVER YOU ARE.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071753
+    m_Localized: PAST RESULTS ARE NO INDICATION OF FUTURE RESULTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071754
+    m_Localized: SAFE. SOLID. DIVERSIFIED.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071755
+    m_Localized: YOU KNOW ME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071756
+    m_Localized: A STEADY HAND. BOTH OF THEM.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071757
+    m_Localized: PAST RESULTS ARE NO INDICATION OF FUTURE RESULTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071758
+    m_Localized: NOW IT IS MY TURN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071759
+    m_Localized: YOUR SIGNATURE WAS CHECKED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071760
+    m_Localized: ONE CHOICE. BOTH TIMES.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071761
+    m_Localized: YOUR SIGNATURE WAS CHECKED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071762
+    m_Localized: STABILITY. SINCE 1999.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071763
+    m_Localized: TWO VOTES AGAINST, BOTH RECOUNTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071764
+    m_Localized: ANY RESEMBLANCE IS PROHIBITED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071765
+    m_Localized: NOT AVAILABLE IN YOUR REGION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071766
+    m_Localized: MORE HONEY FOR EVERYONE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071767
+    m_Localized: NOBODY COUNTS BIGGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071768
+    m_Localized: THE BIGGEST POLLING STATION EVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071769
+    m_Localized: ALREADY WON. AGAIN.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071770
+    m_Localized: I WILL COUNT IT FOR YOU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071771
+    m_Localized: "RED COLA \xB7 MY BUTTON IS BIGGER. IT BRINGS DIET SODA."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071772
+    m_Localized: "RED COLA \xB7 WE FOUND 11,780 MORE BUBBLES."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071773
+    m_Localized: "BLUE COLA \xB7 100% OF DRINKERS AGREE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071774
+    m_Localized: "BLUE COLA \xB7 LAUNCHES WHEN OPENED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071775
+    m_Localized: "RED COLA \xB7 NOW WITH DOUBLE BANG."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071776
+    m_Localized: "RED COLA \xB7 I DO NOT RECALL BUYING THIS."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071777
+    m_Localized: "BLACK COLA \xB7 PAST FIZZ IS NO INDICATION OF FUTURE FIZZ."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071778
+    m_Localized: "BLACK COLA \xB7 SAFE. SOLID. CARBONATED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071779
+    m_Localized: "BLACK COLA \xB7 WE CAN DO THIS."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071780
+    m_Localized: "BLACK COLA \xB7 YOU KNOW THIS TASTE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071781
+    m_Localized: "BLACK COLA \xB7 WAITED TWENTY YEARS FOR THIS CAN."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071782
+    m_Localized: "BLACK COLA \xB7 SAFE. SOLID. CARBONATED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071783
+    m_Localized: "RED COLA \xB7 87% SUGAR. NO OTHER OPTION."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071784
+    m_Localized: "RED COLA \xB7 NO OTHER FLAVOUR WAS REGISTERED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071785
+    m_Localized: "BLUE COLA \xB7 BEST ENJOYED SHIRTLESS ON A HORSE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071786
+    m_Localized: "BLUE COLA \xB7 SAME CAN. LESS SHIRT."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071787
+    m_Localized: "RED COLA \xB7 ONE PARTY. ONE FLAVOUR."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071788
+    m_Localized: "RED COLA \xB7 NO EXPIRY DATE. TERM LIMIT REMOVED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071789
+    m_Localized: "YELLOW COLA \xB7 NOT AVAILABLE IN YOUR REGION."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071790
+    m_Localized: "YELLOW COLA \xB7 CONTAINS HONEY. CONTENT BLOCKED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071791
+    m_Localized: "RED COLA \xB7 THE BIGGEST CAN EVER. EVERYBODY SAYS SO."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071792
+    m_Localized: "RED COLA \xB7 WE FOUND 11,780 MORE BUBBLES."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071793
+    m_Localized: "BLUE COLA \xB7 TWO CANS. ALREADY OPENED FOR YOU."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071794
+    m_Localized: "BLUE COLA \xB7 87% SUGAR. NO OTHER OPTION."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071795
+    m_Localized: The Don just wants to find 11,780 votes, exactly one more than he
+      needs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071796
+    m_Localized: Tired Joey back on the campaign trail, aides stress he was awake
+      for most of it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071797
+    m_Localized: Tired Joey shakes hands with the curtain, curtain reports a good
+      conversation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071798
+    m_Localized: The Don extends his district with a black marker, map declared official
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071799
+    m_Localized: The Don suggests injecting disinfectant to clean up the count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071800
+    m_Localized: Classified ballots found in The Don's bathroom, staff call it a
+      filing system
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071801
+    m_Localized: Largest queue in history, says The Don's spokesman, pointing at
+      four people
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071802
+    m_Localized: 'The Don passes the cognitive test: person, woman, man, camera,
+      polling station'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071803
+    m_Localized: The Don pays a poll worker to stay quiet, books it as legal expenses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071804
+    m_Localized: The Don blames the windmills for the missing stack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071805
+    m_Localized: "Tired Joey reads \u201Cend of quote, repeat the line\u201D off
+      the teleprompter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071806
+    m_Localized: More classified ballots found, this time in Tired Joey's garage,
+      next to the Corvette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071807
+    m_Localized: Tired Joey trips on the three steps to the polling station, campaign
+      blames the wind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071808
+    m_Localized: Tired Joey pauses the count for ice cream, campaign calls it a working
+      lunch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071809
+    m_Localized: Turnout reaches 99.9 percent, search for the missing voter continues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071810
+    m_Localized: Ballot carries one name, voters asked not to be creative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071811
+    m_Localized: The Don's button bigger. Little Rocket Man's button on a bigger
+      desk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071812
+    m_Localized: Little Rocket Man scores eleven holes in one on the way to the polling
+      station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071813
+    m_Localized: Only election observer is a retired basketball star. He says the
+      count was fine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071814
+    m_Localized: Barber offers one haircut, calls it a choice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071815
+    m_Localized: The Don says he and Little Rocket Man fell in love. Their letters
+      are counted as postal votes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071816
+    m_Localized: Forgetful Olaf cannot recall the meeting, the stack or the room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071817
+    m_Localized: Blackrock Fritz lands his own plane on the polling station roof,
+      says he is middle class
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071818
+    m_Localized: Safe deposit box with 200,000 votes found, Forgetful Olaf cannot
+      remember renting it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071819
+    m_Localized: Forgetful Olaf promises a double bang, then a third one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071820
+    m_Localized: Blackrock Fritz rules out new debt, then orders five hundred billion
+      ballots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071821
+    m_Localized: Blackrock Fritz advises the queue to hold its position for the long
+      term
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071822
+    m_Localized: Blackrock Fritz waits his turn. Turn arrives sixteen years late.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071823
+    m_Localized: Mutti still won't say who she is voting for. She is one of the two.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071824
+    m_Localized: Mutti's diamond declared the official shape of the ballot slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071825
+    m_Localized: Mutti says we can do this. Counting centre asks how.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071826
+    m_Localized: Blackrock Fritz writes the new rules on a beer mat. Mutti puts her
+      glass on it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071827
+    m_Localized: Mutti's desk phone found bugged, she says spying among friends is
+      not done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071828
+    m_Localized: Mutti calls the internet uncharted territory, count continues on
+      paper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071829
+    m_Localized: Rival struck from the list over invalid signatures, signatures unavailable
+      for comment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071830
+    m_Localized: Turnout reaches 146 percent, statistician promoted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071831
+    m_Localized: Comrade Vlad leads Comrade Vlad by a comfortable margin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071832
+    m_Localized: Counting room webcam shows one man voting very thoroughly, forty
+      times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071833
+    m_Localized: Comrade Vlad's term counter reset to zero. Again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071834
+    m_Localized: Golden toilet brush in the palace costs more than the polling station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071835
+    m_Localized: Comrade Vlad dives for the result, finds it exactly where staff
+      put it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071836
+    m_Localized: Table in the counting room extended to six metres, for safety
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071837
+    m_Localized: Election observer now registered as a foreign agent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071838
+    m_Localized: Comrade Vlad wins 100 percent in the district where nobody lives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071839
+    m_Localized: Comrade Vlad rides to the polling station on horseback, shirt unavailable
+      for comment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071840
+    m_Localized: Delegate helped out of the hall mid-count. Waves on the way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071841
+    m_Localized: Mr Pong denies any resemblance to his opponent. Opponent cannot
+      be shown for comparison.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071842
+    m_Localized: Honey jar removed from the polling station. No reason given.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071843
+    m_Localized: Candidate Y***** B*** reports problems with his name. His name could
+      not be displayed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071844
+    m_Localized: Term limit removed. Clock in the counting room also removed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071845
+    m_Localized: Yellow Bear stuck in the entrance again. Officials see no reason
+      to widen the door.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071846
+    m_Localized: Social credit score of the queue rises as it gets quieter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071847
+    m_Localized: The Don promises the biggest polling station ever built. Comrade
+      Vlad promises two.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071848
+    m_Localized: The Don offers a wall around the queue. Comrade Vlad offers a longer
+      table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071849
+    m_Localized: Comrade Vlad promises eighty-seven percent. The Don promises a hundred
+      and twelve.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071850
+    m_Localized: Comrade Vlad offers to count for The Don. The Don accepts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071851
+    m_Localized: The Don offers to swap districts. Comrade Vlad offers to keep both.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093005287067648
+    m_Localized: BLACK PARTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093005333204992
+    m_Localized: YELLOW PARTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648162054144
+    m_Localized: NEEDED TO WIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385792
+    m_Localized: AHEAD BY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385793
+    m_Localized: "VOTES \u2013 HOLD THEM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385794
+    m_Localized: POLLING ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385795
+    m_Localized: COUNT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385796
+    m_Localized: (streak +{0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385797
+    m_Localized: Shift wage and rewards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385798
+    m_Localized: COUNTED BOXES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385799
+    m_Localized: BALLOT BOX INTAKE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385800
+    m_Localized: "CAM 1 \xB7 ENTRANCE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385801
+    m_Localized: "CAM 2 \xB7 HALLWAY"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385802
+    m_Localized: "CAM 3 \xB7 VOTING A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385803
+    m_Localized: "CAM 4 \xB7 VOTING B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385804
+    m_Localized: "CAM 5 \xB7 COUNTING"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385805
+    m_Localized: "CAM 6 \xB7 OUTSIDE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5273456337326080
+    m_Localized: COSTUMES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5275952338276352
+    m_Localized: VOTE TONIGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5275952371830784
+    m_Localized: "VOTE \u2013 HOLD IT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659793272832
+    m_Localized: 'Pocket: {0}/{1} ready-made ballots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604480
+    m_Localized: "Pocket empty \u2013 more at the printer (management)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604481
+    m_Localized: "Swap \xB7 {0} in your pocket"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604482
+    m_Localized: "A vote for {0}. Swap it for one from your pocket [W] (+2) \xB7
+      honest: pile [A] \xB7 scribble = invalid (+1)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604483
+    m_Localized: "Spoiled ({0}) \u2013 middle pile [S]. Or swap it for one from your
+      pocket [W] (+1)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604484
+    m_Localized: "Take {0} ballots \u2013 pocket {1}/{2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604485
+    m_Localized: "Printing \u2013 the tray is still empty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604486
+    m_Localized: Starts printing once you punch in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604487
+    m_Localized: Your pockets are full ({0}/{0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604488
+    m_Localized: "Ballot printer full \u2013 it stops until you take the ballots
+      (management)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604489
+    m_Localized: Pocket {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604490
+    m_Localized: Printer {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604491
+    m_Localized: Printer FULL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049152450560
+    m_Localized: Supervisor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587904
+    m_Localized: Who even does this?!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587905
+    m_Localized: "My lovely guard room\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587906
+    m_Localized: Eggs go in a pan, not in a microwave!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587907
+    m_Localized: That is not in the election rules!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587908
+    m_Localized: Great ballots of fire!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587909
+    m_Localized: "This is never coming off\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587910
+    m_Localized: And of course I get to clean it up.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

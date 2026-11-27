@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4516285377992787400
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5525538674093359757}
+  - component: {fileID: 1331158266457935484}
+  - component: {fileID: 3490955542690582518}
+  m_Layer: 0
+  m_Name: Guard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5525538674093359757
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4516285377992787400}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1331158266457935484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4516285377992787400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05f74f9f85abf0e729b1fa7235884251, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Catalog: {fileID: 11400000, guid: ead2ec380566c4230b2657b302daa19a, type: 2}
+  m_Seed: 7
+  m_RandomSeed: 0
+  m_Blink: 1
+  m_BlinkInterval: {x: 2, y: 6}
+  m_BlinkDuration: 0.14
+--- !u!114 &3490955542690582518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4516285377992787400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ba9653d6b88479ab0d9573a89733c38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Catalog: {fileID: 11400000, guid: ead2ec380566c4230b2657b302daa19a, type: 2}
+  m_Seed: 7
+  m_BuildAvatar: 1
+  m_Cap: {fileID: 5105213328581113846, guid: a1c3ebab61c34f73ae61186a9259bcf6, type: 3}
+  m_Badge: {fileID: 180465179683472835, guid: dfb29cc910b744669d686a5b2e9f6daf, type: 3}
+  m_Radio: {fileID: 647575715375333203, guid: 5604cd56ce844c4fac77bd86ce0cbd86, type: 3}
+  m_Belt: {fileID: 8296559156943765950, guid: d7211eeb6a3f480e9ed3c5d97801ca2e, type: 3}

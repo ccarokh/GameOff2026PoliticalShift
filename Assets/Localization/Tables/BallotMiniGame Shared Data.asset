@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: BallotMiniGame Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: BallotMiniGame
+  m_TableCollectionNameGuidString: 5d201c79f6e87fa4d8c43823f76de3a7
+  m_Entries:
+  - m_Id: 356093952
+    m_Key: valid_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065472
+    m_Key: invalid_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065473
+    m_Key: hint_take_ballot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065474
+    m_Key: hint_mark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065475
+    m_Key: hint_fold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065476
+    m_Key: hint_insert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065477
+    m_Key: result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065478
+    m_Key: result_new_round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377065479
+    m_Key: result_exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4706662883328
+    m_Key: result_caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515468930158592
+    m_Key: hint_stamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515468951130112
+    m_Key: hint_fold_click
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2626797341567090989
+  references:
+    version: 2
+    RefIds:
+    - rid: 2626797341567090989
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794530283146

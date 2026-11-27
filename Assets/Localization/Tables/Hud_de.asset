@@ -1,0 +1,2990 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Hud_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 587769444aaf67e4897f8f32116d3b1d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 704221184
+    m_Localized: LIVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746164224
+    m_Localized: EILMELDUNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358528
+    m_Localized: "Wahllokal schlie\xDFt in einer Stunde \u2013 um {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358529
+    m_Localized: "Wahllokal geschlossen \u2013 die Kabinen nehmen keine Stimmen mehr
+      an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358530
+    m_Localized: "Wahllokal wieder ge\xF6ffnet \u2013 Kabinen offen bis {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358531
+    m_Localized: "Wahllokal hat jetzt bis {0} ge\xF6ffnet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358532
+    m_Localized: "Z\xE4hlzentrum ge\xF6ffnet bis {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358533
+    m_Localized: "Z\xE4hlzentrum ge\xF6ffnet bis {0} \u2013 Wahllokal hat noch offen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358534
+    m_Localized: "Z\xE4hlzentrum hat jetzt bis {0} ge\xF6ffnet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358535
+    m_Localized: "Wahl beendet \u2013 das Endergebnis steht fest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358536
+    m_Localized: "Du wurdest gesehen \u2013 vor der n\xE4chsten Kabine umziehen (Verwaltung)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358537
+    m_Localized: "Du wurdest gesehen \u2013 keine Kost\xFCme mehr \xFCbrig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358538
+    m_Localized: "Erwischt \u2013 Urne beschlagnahmt, keine Stimme z\xE4hlt. Vor
+      der n\xE4chsten Kabine umziehen (Verwaltung)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358539
+    m_Localized: "Erwischt \u2013 Urne beschlagnahmt, keine Stimme z\xE4hlt. Keine
+      Kost\xFCme mehr \xFCbrig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358540
+    m_Localized: "K.o. \u2013 eine Stunde verloren, es ist jetzt {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358541
+    m_Localized: "Wahllokal \xF6ffnet \u2013 die Schlange reicht bis zum Parkplatz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358542
+    m_Localized: "Wahllokal verl\xE4ngert \u2013 Beh\xF6rde verweist auf hohen Andrang"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358543
+    m_Localized: "W\xE4hler in Kabine erwischt \u2013 Beh\xF6rde beschlagnahmt {0}
+      Stimmzettel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358544
+    m_Localized: "Verd\xE4chtige Person verl\xE4sst Kabine {0} \u2013 Beschreibung:
+      auff\xE4llig unauff\xE4llig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358545
+    m_Localized: Unbekannte Person mit Schnurrbart betritt das Wahllokal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358546
+    m_Localized: "Person in der Verwaltung aufgewacht \u2013 erinnert sich an nichts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358547
+    m_Localized: "HOCHRECHNUNG \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358548
+    m_Localized: "WAHLLOKAL ZU \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358549
+    m_Localized: "ENDERGEBNIS \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358550
+    m_Localized: WAHLSTUDIO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358551
+    m_Localized: PARTEI ROT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358552
+    m_Localized: PARTEI BLAU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358553
+    m_Localized: '{0} : {1} Stimmen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358554
+    m_Localized: Gegner vorn +{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358555
+    m_Localized: "Du f\xFChrst +{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358556
+    m_Localized: Gleichstand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358557
+    m_Localized: SPENDENKONTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358558
+    m_Localized: SCHULDEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358559
+    m_Localized: "{0}\_\u20AC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358560
+    m_Localized: UNERKANNT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358561
+    m_Localized: "ERKANNT \u2013 UMZIEHEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358562
+    m_Localized: "ERKANNT \u2013 KEINE KOST\xDCME"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358563
+    m_Localized: JETZT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358564
+    m_Localized: WAHL BEENDET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358565
+    m_Localized: WAHL BIS {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358566
+    m_Localized: WAHL AB {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358567
+    m_Localized: "AUSZ\xC4HLUNG BIS {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358568
+    m_Localized: "AUSZ\xC4HLUNG AB {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358569
+    m_Localized: TICKER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358570
+    m_Localized: HAMMER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358571
+    m_Localized: DEINE KABINE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358572
+    m_Localized: WAHLHELFER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358573
+    m_Localized: SEK. BIS ZUR KONTROLLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358574
+    m_Localized: IN DER URNE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358575
+    m_Localized: "Z\xE4hlt erst, wenn du rechtzeitig rauskommst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358576
+    m_Localized: "f\xFCr {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358577
+    m_Localized: "{0} f\xFCr {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358578
+    m_Localized: "{0} ung\xFCltig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358579
+    m_Localized: ZETTEL NEHMEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358580
+    m_Localized: ANKREUZEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358581
+    m_Localized: FALTEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358582
+    m_Localized: IN DIE URNE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358583
+    m_Localized: "RAUS & Z\xC4HLEN LASSEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358584
+    m_Localized: SOFORT RAUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358585
+    m_Localized: "{0} in der Urne \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358586
+    m_Localized: Urne noch leer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358587
+    m_Localized: JETZT RAUS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358588
+    m_Localized: "{0} \u2013 sonst wird die Urne beschlagnahmt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358589
+    m_Localized: "SO W\xC4HLST DU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358590
+    m_Localized: <color=#C8322A>Eine Partei</color> ankreuzen und den Zettel in die
+      Urne.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358591
+    m_Localized: <color=#C8322A>Mit {0} raus</color>, bevor der Wahlhelfer kommt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358593
+    m_Localized: Linke Maustaste halten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358594
+    m_Localized: "GEZ\xC4HLT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358595
+    m_Localized: ERWISCHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358596
+    m_Localized: "{0} f\xFCr {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358597
+    m_Localized: "Leer raus \u2013 nichts gewonnen, nichts verloren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358598
+    m_Localized: "Urne beschlagnahmt \u2013 {0} Zettel z\xE4hlen nicht \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358599
+    m_Localized: "Wahlbeteiligung bei Kapseln auf Rekordhoch \u2013 Experten r\xE4tseln,
+      ob Kapseln \xFCberhaupt wahlberechtigt sind"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358600
+    m_Localized: "Getr\xE4nkeautomat im Wahllokal verweigert jede Aussage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358601
+    m_Localized: "The Don verspricht: Jede Stimme z\xE4hlt \u2013 manche sogar doppelt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358602
+    m_Localized: Tired Joey nach Mittagsschlaf wieder voll im Wahlkampf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358603
+    m_Localized: "Wahlhelfer melden: Kugelschreiber an der Kette weiterhin vollz\xE4hlig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358604
+    m_Localized: "Studie: Neun von zehn Wahlzetteln m\xF6chten lieber gefaltet werden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358605
+    m_Localized: "Kost\xFCmverleih meldet Umsatzplus von 300 Prozent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358606
+    m_Localized: 'Wetter: heiter bis wolkig, im Wahllokal weiterhin Neonlicht'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358607
+    m_Localized: "Wahlurne f\xFChlt sich nach eigenen Angaben heute ungew\xF6hnlich
+      voll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358608
+    m_Localized: Wahlbeobachter beobachten Wahlbeobachter beim Beobachten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358609
+    m_Localized: 'Schlange am Wahllokal: Kapseln stehen ausnahmslos links an der
+      Wand'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358610
+    m_Localized: Ministerium dementiert Existenz der eigenen Verwaltung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358611
+    m_Localized: "Z\xE4hlzentrum sucht Aushilfen mit Radiergummi-Erfahrung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358612
+    m_Localized: 'Neue Umfrage: Umfragen beliebter als Wahlen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358613
+    m_Localized: "Spiegel in der Verwaltung zeigt W\xE4hler, die er noch nie gesehen
+      hat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358614
+    m_Localized: "The Don will das Ergebnis vorab anerkennen \u2013 sofern es stimmt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358615
+    m_Localized: "Tired Joey verwechselt Wahlkabine mit Umkleide \u2013 Team spricht
+      von Tradition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358616
+    m_Localized: "Stempelkissen-Engpass: Beh\xF6rde stempelt vorerst mit dem Daumen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358617
+    m_Localized: 'Sport: Wahlhelfer gewinnen Staffel im Stimmzettel-Falten'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358618
+    m_Localized: 'Hochrechnung hochgerechnet: Hochrechnung steigt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358619
+    m_Localized: "Mann mit auff\xE4llig vielen H\xFCten bittet um Diskretion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358620
+    m_Localized: "Quietschehammer-Verleih neben dem Wahllokal \u2013 Betreiber spricht
+      von Zufall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358621
+    m_Localized: "W\xE4hler mit Beule am Kopf: \u201EIch bin nur gestolpert, dreimal\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358622
+    m_Localized: "Briefwahl-Unterlagen erreichen Absender \u2013 Post spricht von
+      Rekordtempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990004752384
+    m_Localized: WAHLABEND SPEZIAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889728
+    m_Localized: KAMPAGNE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889729
+    m_Localized: '{0} SIEGE IN FOLGE'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889730
+    m_Localized: "TAG {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889731
+    m_Localized: ENDERGEBNIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889732
+    m_Localized: "WAHLSIEGER \xB7 DEIN KANDIDAT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889733
+    m_Localized: "ENDERGEBNIS \xB7 DEIN KANDIDAT VERLIERT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889734
+    m_Localized: "ENDERGEBNIS \xB7 KOPF-AN-KOPF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889735
+    m_Localized: GEWINNT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889736
+    m_Localized: PATT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889737
+    m_Localized: Dein Kandidat gewinnt mit {0} Stimmen Vorsprung. Niemand ahnt etwas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889738
+    m_Localized: "Dein Kandidat gewinnt mit einer einzigen Stimme. Jede Stimme z\xE4hlt
+      \u2013 manche doppelt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889739
+    m_Localized: "{0} verliert mit {1} Stimmen R\xFCckstand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889740
+    m_Localized: '{0} verliert mit einer einzigen Stimme.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889741
+    m_Localized: "{0} Stimmen f\xFCr den Gegner haben dich {1} gekostet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889742
+    m_Localized: Bau dein Wahllokal aus und versuch es nochmal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889743
+    m_Localized: "{0} : {1} \u2013 niemand gewinnt, niemand bekommt einen Bonus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889744
+    m_Localized: SIEG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889745
+    m_Localized: NIEDERLAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889746
+    m_Localized: PATT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889747
+    m_Localized: DU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889748
+    m_Localized: "{0} ung\xFCltige Stimmen (deine, z\xE4hlen f\xFCr niemanden)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889749
+    m_Localized: Mehrheitslinie 50 %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889750
+    m_Localized: "STIMMEN STUNDE F\xDCR STUNDE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889752
+    m_Localized: "ABGEGEBEN AM TAG \xB7 {0} : {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889753
+    m_Localized: "AUSGEZ\xC4HLT IN DER NACHT \xB7 {0} : {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889754
+    m_Localized: K.O.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889755
+    m_Localized: DEINE NACHT IN ZAHLEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889756
+    m_Localized: Deine Stimmzettel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889757
+    m_Localized: Gegnerstimmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889758
+    m_Localized: "W\xE4hler gebonkt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889759
+    m_Localized: K.o. gegangen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889760
+    m_Localized: "Kost\xFCme genutzt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889761
+    m_Localized: Endvorsprung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889762
+    m_Localized: "{0}\xD7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889763
+    m_Localized: Tagesbeginn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889764
+    m_Localized: "Stimmen f\xFCr {0} ({1} \xD7 {2})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889765
+    m_Localized: "Stimmen f\xFCr den Gegner ({0} \xD7 {1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889766
+    m_Localized: Ausgaben (Upgrade-PC und Automat)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889767
+    m_Localized: Siegbonus (+{0} % auf Stimmen)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889768
+    m_Localized: "\xDCbertrag in Tag {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889769
+    m_Localized: "DEIN WAHLLOKAL BEH\xC4LT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889770
+    m_Localized: "Noch nichts gekauft \u2013 der Upgrade-PC steht in der Verwaltung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889771
+    m_Localized: NEU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889772
+    m_Localized: +{0} weitere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889773
+    m_Localized: "N\xC4CHSTE WAHL \xB7 TAG {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889774
+    m_Localized: "HAUPTMEN\xDC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889775
+    m_Localized: "Beliebige Taste zum \xDCberspringen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889776
+    m_Localized: "{0} spricht von der \u201Esch\xF6nsten Wahl aller Zeiten\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889777
+    m_Localized: Wahlbeteiligung in Bezirk 7 erreicht 112 Prozent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889778
+    m_Localized: "Wahlbeobachter: \u201EHier gibt es nichts zu sehen\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889779
+    m_Localized: "{1} fordert Neuausz\xE4hlung \u2013 Neuausz\xE4hlung best\xE4tigt
+      Neuausz\xE4hlung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889780
+    m_Localized: "Verwaltung nach der Siegesfeier auff\xE4llig leer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889781
+    m_Localized: "{1} wacht auf, erf\xE4hrt vom Wahlsieg"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889782
+    m_Localized: "{0} fordert eine Neuausz\xE4hlung der Neuausz\xE4hlung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889783
+    m_Localized: Wahlhelfer weint in einen Pappaufsteller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889784
+    m_Localized: "Analysten: \u201EMehr Kost\xFCme h\xE4tten geholfen\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889785
+    m_Localized: "Kost\xFCmverleih meldet R\xFCckgabewelle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889786
+    m_Localized: "Patt: Beide Kandidaten erkl\xE4ren sich zum Sieger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889787
+    m_Localized: "Beh\xF6rde erw\xE4gt M\xFCnzwurf, findet keine M\xFCnze"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889788
+    m_Localized: Wahlurne weigert sich, Partei zu ergreifen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159240819412992
+    m_Localized: STEMPELN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634755821568
+    m_Localized: "Urne zur\xFCckstellen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958912
+    m_Localized: Urne {0} nehmen ({1} warten)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958913
+    m_Localized: "Du hast die H\xE4nde voll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958914
+    m_Localized: Keine Urnen mehr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958915
+    m_Localized: "Urne {0} abgeben \u2013 sie z\xE4hlt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958916
+    m_Localized: "Erst am Tisch ausz\xE4hlen und das Protokoll unterschreiben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958924
+    m_Localized: "Urne {0} ausz\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958925
+    m_Localized: "Urne {0} weiter ausz\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958926
+    m_Localized: Urne {0} steht noch auf dem Tisch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958927
+    m_Localized: "Die Urne ist unterschrieben \u2013 ab zur Abgabe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958928
+    m_Localized: Hol eine Urne von den Ablagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958929
+    m_Localized: WACHRAUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958930
+    m_Localized: "Z\xC4HLRAUM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958931
+    m_Localized: AUFSEHER IM WACHRAUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958932
+    m_Localized: Kommt in ca. {0} s wieder raus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958933
+    m_Localized: HOLT URNEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958934
+    m_Localized: "Im Wahlraum \u2013 du hast Zeit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958935
+    m_Localized: ER KOMMT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958936
+    m_Localized: Er bringt Urnen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958937
+    m_Localized: Er kommt nachsehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958938
+    m_Localized: ER SCHAUT REIN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958939
+    m_Localized: ER IST IM RAUM!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958940
+    m_Localized: "Unauff\xE4llig \u2013 ehrlich z\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958941
+    m_Localized: "GEHT ZUR\xDCCK"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958942
+    m_Localized: "Zur\xFCck in den Wachraum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958943
+    m_Localized: MISSTRAUEN {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958944
+    m_Localized: "ER SIEHT, WAS DU TUST \u2013 AUFH\xD6REN!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958945
+    m_Localized: "Urnen: {0} auf den Ablagen \xB7 {1} im Wahlraum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958946
+    m_Localized: "PROTOKOLL \xB7 URNE {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958947
+    m_Localized: "Ung\xFCltig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958948
+    m_Localized: "Gez\xE4hlt {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958949
+    m_Localized: Noch {0} Zettel in der Urne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958950
+    m_Localized: "{0} fehlen \u2013 B legt einen leeren Zettel nach"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958951
+    m_Localized: "{0} zu viel \u2013 wirf welche weg (Q)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958952
+    m_Localized: "Protokoll stimmt \u2013 mit LEERTASTE unterschreiben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958953
+    m_Localized: 'Werkzeug: HAND (1)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958954
+    m_Localized: "Werkzeug: STIFT (2) \u2013 ein zweites Kreuz macht ung\xFCltig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958955
+    m_Localized: "Werkzeug: STEMPEL (2) \u2013 ein zweites Kreuz macht ung\xFCltig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958956
+    m_Localized: Papierkorb {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958957
+    m_Localized: 'Leere Zettel in der Tasche: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958958
+    m_Localized: "Z\xE4hlt f\xFCr {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958959
+    m_Localized: "Ung\xFCltig \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958961
+    m_Localized: "WENN DER REST SO GEZ\xC4HLT WIRD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958962
+    m_Localized: "Falsches Fach \u2013 der z\xE4hlt f\xFCr {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958963
+    m_Localized: "Falsches Fach \u2013 der ist ung\xFCltig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958964
+    m_Localized: Ab in den Papierkorb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958969
+    m_Localized: Noch liegt nicht jeder Zettel auf einem Stapel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958970
+    m_Localized: "{0} Urnen im Z\xE4hlraum angekommen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958971
+    m_Localized: Der Wahlaufseher kommt nachsehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958972
+    m_Localized: Der Wahlaufseher bringt Urnen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958973
+    m_Localized: "Urne gez\xE4hlt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958974
+    m_Localized: "Urne gez\xE4hlt \u2013 {0} Stimmen besser f\xFCr dich: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958975
+    m_Localized: "Ein Wahlhelfer hat Urne {0} genommen \u2013 er z\xE4hlt ehrlich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958976
+    m_Localized: "Beim F\xE4lschen erwischt \u2013 Urne {0} wird ehrlich gez\xE4hlt.
+      Misstrauen +{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958978
+    m_Localized: "Erwischt \u2013 Misstrauen +{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958979
+    m_Localized: "Z\xE4hlzentrum meldet bemerkenswerten Umschwung von {0} Stimmen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958980
+    m_Localized: "Wahlhelfer bei auff\xE4llig kreativer Rechnung ertappt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958981
+    m_Localized: WAHLBETRUG AUFGEFLOGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958982
+    m_Localized: "{0} wurde festgenommen \u2013 die Wahl ist verloren. Jedes Erwischtwerden
+      hat das Misstrauen erh\xF6ht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958983
+    m_Localized: VERHAFTET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341830463488
+    m_Localized: VORSPRUNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600832
+    m_Localized: "Der n\xE4chste Zettel kommt aus der Urne \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600833
+    m_Localized: "Stimme f\xFCr dich \u2013 auf DEINEN Stapel [D]. Ziehen, Stapel
+      anklicken oder Taste."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600834
+    m_Localized: "Stimme f\xFCr {0}. Ehrlich: Stapel [A]. F\xE4lschen: draufkritzeln
+      = ung\xFCltig (+1) \xB7 Kreuz langsam wegradieren und {1} ankreuzen (+2)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600835
+    m_Localized: "Z\xE4hlt noch f\xFCr {0} \u2013 mach dein Kreuz fertig oder radier
+      es mit der rechten Maustaste weg."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600837
+    m_Localized: "Gef\xE4lscht \u2013 jetzt ist er ung\xFCltig ({0}). Ab auf den
+      mittleren Stapel [S]."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600838
+    m_Localized: "Hoppla \u2013 das war deine eigene Stimme, jetzt ist sie ung\xFCltig.
+      Rechtsklick radiert, \u232B macht r\xFCckg\xE4ngig."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600843
+    m_Localized: "Alles sortiert \u2013 unterschreiben [Leertaste] und die Urne zur
+      Abgabe bringen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600845
+    m_Localized: "ER KOMMT! Finger weg von Stift und Radierer \u2013 sortieren ist
+      harmlos, er sieht nur, was du malst."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600846
+    m_Localized: DEIN STAPEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600847
+    m_Localized: "Ung\xFCltig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600855
+    m_Localized: "Urne {0} \xB7 noch {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600859
+    m_Localized: "Gez\xE4hlt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600860
+    m_Localized: 'Unterschreiben  [Leertaste]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600861
+    m_Localized: noch {0} Zettel offen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600862
+    m_Localized: "alles sortiert \u2713"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600865
+    m_Localized: "Kritzeln = ung\xFCltig (+1) \xB7 radieren und umkreuzen = +2, dauert
+      l\xE4nger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600866
+    m_Localized: "kritzeln = Stimme f\xFCr {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600867
+    m_Localized: "kritzeln = Stimme f\xFCr {0} (+1)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600868
+    m_Localized: "kritzeln = zweites Kreuz \u2192 ung\xFCltig (+1)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600869
+    m_Localized: "Vorsicht: zweites Kreuz \u2192 ung\xFCltig (\u22121 f\xFCr dich)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600870
+    m_Localized: "rechte Maus halten + langsam reiben = radieren \xB7 \u232B nimmt
+      den letzten Stiftstrich zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600871
+    m_Localized: "Kreuz des W\xE4hlers \u2013 bleibt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600872
+    m_Localized: "im Fluss \xD7{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600873
+    m_Localized: UNTERSCHRIEBEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600874
+    m_Localized: "+{0} f\xFCr dich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600875
+    m_Localized: "{0} f\xFCr dich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600876
+    m_Localized: "ehrlich gez\xE4hlt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600877
+    m_Localized: "A S D Stapel \xB7 R\xFCcktaste zur\xFCck \xB7 Leertaste unterschreiben
+      (Urne fertig) / aufstehen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600879
+    m_Localized: "Letzten Strich zur\xFCckgenommen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600880
+    m_Localized: "Nichts zum R\xFCckg\xE4ngigmachen \u2013 nur deine eigene Tinte
+      geht weg."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600881
+    m_Localized: "Das Kreuz des W\xE4hlers ist dokumentenecht \u2013 weg geht nur
+      deine eigene Tinte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600882
+    m_Localized: "Weiterkritzeln \u2013 das Kreuz ist noch nicht fertig."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600884
+    m_Localized: "So z\xE4hlst du"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600886
+    m_Localized: Sortieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600887
+    m_Localized: 'Jeden Zettel auf den Stapel seines Kandidaten: ziehen oder A S
+      D.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600888
+    m_Localized: "F\xE4lschen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600889
+    m_Localized: "Gegner-Zettel bekritzeln = ung\xFCltig (+1). Oder das Kreuz langsam
+      wegradieren und {0} ankreuzen (+2)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600890
+    m_Localized: Er kommt?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600891
+    m_Localized: "H\xE4nde weg vom Stift. Sortieren ist erlaubt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600896
+    m_Localized: Halten zum Weitermachen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600897
+    m_Localized: "Die Z\xE4hlnacht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600899
+    m_Localized: Urne holen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600900
+    m_Localized: "Links neben der T\xFCr. Sei schneller als die Wahlhelfer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600901
+    m_Localized: "Am Tisch ausz\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600902
+    m_Localized: "Vorne links. Dann rechts neben der T\xFCr abgeben \u2013 erst dann
+      z\xE4hlt sie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600903
+    m_Localized: Der Wahlaufseher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600904
+    m_Localized: "Kommt er zur T\xFCr, H\xE4nde weg. Zu oft erwischt und du wirst
+      verhaftet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600907
+    m_Localized: Halten zum Weitermachen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020249419776
+    m_Localized: "Das Kreuz ist weg \u2013 jetzt {0} ankreuzen ({1}) oder als ung\xFCltig
+      auf den Stapel [S] ({2})."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557120
+    m_Localized: 'Rand: greifen und auf einen Stapel ziehen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557121
+    m_Localized: "hier kritzeln = ung\xFCltig (wenn's mehr als ein Punkt ist)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557122
+    m_Localized: "rechte Maus halten, ruhig reiben = Stimme wegradieren (zu hektisch
+      verschmiert's: ung\xFCltig)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557123
+    m_Localized: "das wegzuradieren nimmt die Stimme weg \u2013 langsam, sonst verschmiert's"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557124
+    m_Localized: "radiert sauber \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557125
+    m_Localized: "vorsichtig \u2013 langsamer!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557126
+    m_Localized: "ZU SCHNELL \u2013 es verschmiert, der Zettel wird ung\xFCltig!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557127
+    m_Localized: "Verschmiert \u2013 der Zettel ist jetzt ung\xFCltig."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207301906432
+    m_Localized: "Briefwahl vollst\xE4ndig \u2013 vor der Ausz\xE4hlung liegst du
+      {0} Stimmen zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207343849472
+    m_Localized: "Briefwahl vollst\xE4ndig \u2013 vor der Ausz\xE4hlung f\xFChrst
+      du noch mit {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207343849473
+    m_Localized: "Rekord bei der Briefwahl \u2013 Seniorenheime w\xE4hlen geschlossen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207343849474
+    m_Localized: "Stimmen f\xFCr {0} ({1} am Tag + {2} nachts \xD7 {3})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 559774910914560
+    m_Localized: LEERTASTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 561543250452481
+    m_Localized: durch dich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 561543250452482
+    m_Localized: REST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494087
+    m_Localized: "Umgekreuzt \u2013 z\xE4hlt jetzt f\xFCr dich ({0}). Ab auf DEINEN
+      Stapel [D]."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494088
+    m_Localized: "Verdorben ({0}) \u2013 mittlerer Stapel [S]. Oder mach eine Stimme
+      f\xFCr {1} draus (+1)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494094
+    m_Localized: kein Kreuz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494095
+    m_Localized: zwei Kreuze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494096
+    m_Localized: bekritzelt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494097
+    m_Localized: kein richtiges Kreuz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494098
+    m_Localized: verschmiert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715149975064576
+    m_Localized: "N\xE4chster Zettel in {0} s = mehr Geld!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007616
+    m_Localized: 'Rekord: {0} Stimmen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007617
+    m_Localized: "Noch kein Rekord \u2013 stell einen auf!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007618
+    m_Localized: "\u2605 Neuer Rekord \u2013 rechtzeitig raus!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007619
+    m_Localized: HAARSCHARF! +50 %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007620
+    m_Localized: haarscharf +50 %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007621
+    m_Localized: Serie bis {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007622
+    m_Localized: NEUER REKORD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007623
+    m_Localized: "{0} korrekte Stimmen in einem Besuch \xB7 bisher {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007624
+    m_Localized: '{0} korrekte Stimmen in einem Besuch'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007625
+    m_Localized: "Kabine {0} stellt Rekord auf: ein W\xE4hler, {1} Stimmzettel, null
+      Scham"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720877368479744
+    m_Localized: Stimmzettel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720877410422784
+    m_Localized: Nur einen Kandidaten ankreuzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723961977081856
+    m_Localized: "Neue Stimmzettel: Die Kandidaten stehen heute auf jedem Zettel
+      anders \u2013 Namen lesen!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723962019024896
+    m_Localized: "Wahlamt mischt Stimmzettel \u201Eaus Fairness\u201C \u2013 W\xE4hler
+      verwirrt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723962019024897
+    m_Localized: "Stimmzettel heute nur als gemischte Schwarz-Wei\xDF-Kopie \u2013
+      keine Farben, nur die Namen z\xE4hlen!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723962019024898
+    m_Localized: "Farbdrucker kaputt: Die Wahl l\xE4uft heute in Grau"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054284660736
+    m_Localized: "N\xC4CHSTER"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409472
+    m_Localized: HALTEN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409473
+    m_Localized: SERIE VORBEI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409474
+    m_Localized: "{0} Stimmen f\xFCr {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409475
+    m_Localized: Serie bis {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409476
+    m_Localized: Haarscharf +50 %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409477
+    m_Localized: "Stimmen f\xFCr den Gegner: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409478
+    m_Localized: Gesamt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409479
+    m_Localized: 'Klick oder Leertaste: weiter'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406482776064
+    m_Localized: Gemeinderatswahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302016
+    m_Localized: "B\xFCrgermeisterwahl"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302017
+    m_Localized: Landratswahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302018
+    m_Localized: Landtagswahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302019
+    m_Localized: Bundestagswahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302020
+    m_Localized: "{0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302021
+    m_Localized: WAHL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302022
+    m_Localized: "KAMPAGNE \xB7 TAG {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302023
+    m_Localized: Wahlpreis ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302024
+    m_Localized: "Wahlpreis ({0}, halb \u2013 nicht gewonnen)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302025
+    m_Localized: "Wahlpreis ({0}) \u2013 verhaftet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302026
+    m_Localized: "Beschlagnahmt \u2013 der Tag beginnt von vorn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302027
+    m_Localized: "N\xC4CHSTE WAHL \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302028
+    m_Localized: '{0} WIEDERHOLEN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302029
+    m_Localized: "TAG WIEDERHOLEN \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302030
+    m_Localized: "NOCHMAL \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302031
+    m_Localized: "KAMPAGNE ABGESCHLOSSEN \xB7 ALLE WAHLEN GEWONNEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302032
+    m_Localized: KAMPAGNE GEWONNEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302033
+    m_Localized: "Das war die {0} \u2013 die ganze Leiter geh\xF6rt dir. Im Hauptmen\xFC
+      kannst du jetzt jede Wahl erneut spielen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302034
+    m_Localized: "{0} \u2013 Wahltag: das ganze Land schaut auf die Ausz\xE4hlung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302035
+    m_Localized: "{0} \u2013 Wahllokal ge\xF6ffnet bis {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785035927552
+    m_Localized: 'Urnen: {0} auf den Ablagen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870592
+    m_Localized: Kreuz beim Fehldruck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870593
+    m_Localized: "Ein Kreuz bei {0} \u2013 der steht gar nicht zur Wahl. Da ist nichts
+      zu machen: Stapel der Ung\xFCltigen [S]."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870594
+    m_Localized: '{0} / {1} Zettel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870595
+    m_Localized: ALLE DEINE STIMMEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870596
+    m_Localized: "{0} Stimmen f\xFCr {1} {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870597
+    m_Localized: "Ein dritter Name auf den Zetteln: {0} ist ein Fehldruck \u2013
+      ein Kreuz bei ihm macht den Zettel ung\xFCltig!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870598
+    m_Localized: 'Druckerei schmuggelt dritten Kandidaten auf den Zettel: {0} steht
+      gar nicht zur Wahl'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870599
+    m_Localized: "{0} = Fehldruck! Ein Kreuz bei ihm macht den Zettel ung\xFCltig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870600
+    m_Localized: Pausenraum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870601
+    m_Localized: Flur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870602
+    m_Localized: AN DER ANMELDUNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870603
+    m_Localized: "Er beobachtet den Flur \u2013 Finger weg vom Hammer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870604
+    m_Localized: GEHT RAUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870605
+    m_Localized: "Er verl\xE4sst den Flur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870606
+    m_Localized: "ER KOMMT ZUR\xDCCK!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870607
+    m_Localized: Hammer weg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870608
+    m_Localized: MACHT PAUSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870609
+    m_Localized: "Noch ca. {0} s \u2013 der Flur geh\xF6rt dir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870610
+    m_Localized: "Der Wahlaufseher hat den Schlag gesehen \u2013 Misstrauen +{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870611
+    m_Localized: TAGSCHICHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870612
+    m_Localized: NACHTSCHICHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870613
+    m_Localized: "Wahllokal ge\xF6ffnet bis {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870614
+    m_Localized: "Ausz\xE4hlung bis {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870615
+    m_Localized: "Nichts mehr zu tun \u2013 ausstempeln beendet die Schicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870616
+    m_Localized: "Keine Urne mehr f\xFCr dich \u2013 ausstempeln beendet die Schicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870617
+    m_Localized: ZEITRAFFER {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870618
+    m_Localized: "[Leertaste] zur\xFCck ins Wahllokal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870619
+    m_Localized: "[B] zur\xFCck ins Wahllokal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870620
+    m_Localized: DIE STEMPELUHR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870623
+    m_Localized: Ausstempeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870624
+    m_Localized: Halte die Taste an der Uhr eine Sekunde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870625
+    m_Localized: "Dann l\xE4uft es schnell"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870626
+    m_Localized: "Die Schicht l\xE4uft ohne dich weiter. Jede Stimme z\xE4hlt trotzdem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870627
+    m_Localized: "Zur\xFCck mit der Leertaste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870628
+    m_Localized: "Jederzeit. Was du ausl\xE4sst, bleibt liegen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870629
+    m_Localized: Halten zum Weitermachen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1346575175094272
+    m_Localized: "Noch ca. {0} s \u2013 und die n\xE4chste Pause kommt bald"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1363088321814528
+    m_Localized: Klicken zum Spielen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1384215102365696
+    m_Localized: "Stempel an der Uhr ein \u2013 dann geht die T\xFCr auf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1400198487613440
+    m_Localized: Der Wachmann sieht dich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1617793195188224
+    m_Localized: WASSERPISTOLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1617793195188225
+    m_Localized: "Tank leer \u2013 am Wasserspender auff\xFCllen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1617793195188226
+    m_Localized: Tank voll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620842697465856
+    m_Localized: SCHAUMBLASTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620842697465857
+    m_Localized: "Magazin leer \u2013 [R] nachladen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620842697465858
+    m_Localized: "L\xE4dt nach \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1624380756467712
+    m_Localized: "Blaster eingezogen \u2013 morgen gibt es ihn zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1624380777439232
+    m_Localized: "Schaumpfeil-Schlacht im Wahllokal \u2013 Wahlaufseher sammelt das
+      Spielzeug ein"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1629345356980224
+    m_Localized: "F\xC4USTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519070347264
+    m_Localized: VORSPRUNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519116484608
+    m_Localized: MISSTRAUEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519116484609
+    m_Localized: KASSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519116484610
+    m_Localized: URNEN OFFEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678913
+    m_Localized: "\xB7 W Zettel aus der Tasche eintauschen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678914
+    m_Localized: "Getauscht \u2013 der z\xE4hlt jetzt f\xFCr dich."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678915
+    m_Localized: "Der z\xE4hlt schon f\xFCr dich \u2013 spar dir den Zettel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678916
+    m_Localized: Wahlhelfer melden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678917
+    m_Localized: Du hast ihn schon gemeldet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678918
+    m_Localized: "Er z\xE4hlt nicht mehr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678919
+    m_Localized: 'Deine Leute: {0} von {1} Stimmen Vorsprung'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2010672128430080
+    m_Localized: "Der Wachmann hat dich getasert \u2013 eine Stunde verloren, es
+      ist jetzt {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2913325540806656
+    m_Localized: "Briefwahl l\xE4uft ein \u2013 {0} Stimmzettel gehen den Tag \xFCber
+      in die Hochrechnung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3146463848177664
+    m_Localized: Der Wachmann ist hinter dir her
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249370226688
+    m_Localized: Rote Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586816
+    m_Localized: Blaue Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586817
+    m_Localized: "{0} \u2013 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586818
+    m_Localized: "Zu wenig Geld f\xFCr eine Dose"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586819
+    m_Localized: "{0}: {1} \u2013 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586820
+    m_Localized: Tempo-Schub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586821
+    m_Localized: "Unauff\xE4llig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586822
+    m_Localized: Zeitlupe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586823
+    m_Localized: Schluckauf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586824
+    m_Localized: Zuckercrash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586825
+    m_Localized: Mit Schuss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3485914155720704
+    m_Localized: Dose herausnehmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3485914180886528
+    m_Localized: Erst die Dose herausnehmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140645933056
+    m_Localized: DEINEN MANN WARNEN  [{0}]  {1:0.0} s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624832
+    m_Localized: GEWARNT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624833
+    m_Localized: er wartet ab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624834
+    m_Localized: AUFGEFLOGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624835
+    m_Localized: "{0} Vorsprung zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897152
+    m_Localized: ERWISCHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897153
+    m_Localized: FEHLALARM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897154
+    m_Localized: Dein Mann hat rechtzeitig den Stift hingelegt. Die Urne bleibt deine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897155
+    m_Localized: "Der Aufseher hat das Protokoll deines Mannes gelesen. {0} Vorsprung
+      zur\xFCckgenommen, und er ist vom Tisch. +{1} Misstrauen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824243089408
+    m_Localized: "Dein Wahlhelfer f\xE4lscht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198273
+    m_Localized: Er macht das allein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198274
+    m_Localized: Jede Urne, die ganze Nacht, zu deinen Gunsten. Du musst nicht helfen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198275
+    m_Localized: "Rotes ! \xFCber ihm: [{0}] dr\xFCcken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198276
+    m_Localized: "Das geht von \xFCberall im Raum. Verpasst du es, wird jede seiner
+      Urnen neu gez\xE4hlt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074566651904
+    m_Localized: "W\xE4hler melden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074629566464
+    m_Localized: Du hast ihn schon gemeldet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074629566465
+    m_Localized: "In der Kabine mit einem B\xFCndel Zettel erwischt. {0} Stimmen
+      des Gegners z\xE4hlen nie. +{1} EUR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074629566466
+    m_Localized: "Er hat ehrlich gew\xE4hlt. Der Aufseher hat deine Anschuldigung
+      notiert. +{0} Misstrauen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278105407488
+    m_Localized: Jemand stopft die Urne voll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293569
+    m_Localized: Das gelbe ? in der Kabine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293570
+    m_Localized: "Nur daran erkennst du ihn. L\xE4sst du ihn fertig werden, bekommt
+      der Gegner ein ganzes B\xFCndel Stimmen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293571
+    m_Localized: '[E] meldet ihn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293572
+    m_Localized: Meldest du einen Ehrlichen, steigt dein Misstrauen. Also erst hinsehen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406911819776
+    m_Localized: EINE WACHE KONTROLLIERT IHN  [{0}]  {1:0.0} s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317248
+    m_Localized: Ihn warnen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317249
+    m_Localized: Deine Leute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317250
+    m_Localized: '{0} - {1} Stimmen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317251
+    m_Localized: "Rechtzeitig gewarnt. Er tut einen Moment besch\xE4ftigt und bleibt.
+      {0} Stimmen hat er noch in sich."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317252
+    m_Localized: "Die Wache hat ihn. Er darf heute nicht mehr w\xE4hlen: {0} Stimmen
+      verloren. +{1} Misstrauen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317253
+    m_Localized: "Deine Leute w\xE4hlen f\xFCr dich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317255
+    m_Localized: Sie tragen deine Farben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317256
+    m_Localized: "Sie w\xE4hlen den ganzen Tag f\xFCr dich. Du musst ihnen nichts
+      sagen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317257
+    m_Localized: "Das rote ! hei\xDFt: hinlaufen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317258
+    m_Localized: "Dr\xFCcke [{0}], dann ist er sicher. Verpasst du es, w\xE4hlt er
+      heute nicht mehr."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083771363328
+    m_Localized: "TAG {0} \xB7 {1} \xB7 DIE T\xDCREN \xD6FFNEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112064
+    m_Localized: "TAG {0} \xB7 {1} \xB7 DIE T\xDCREN SIND ZU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112065
+    m_Localized: WAHL {0} VON {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112066
+    m_Localized: WAHLLOKAL GESCHLOSSEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112067
+    m_Localized: FINDE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112068
+    m_Localized: STIMMEN HEUTE NACHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112069
+    m_Localized: GEGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112070
+    m_Localized: STARTVORTEIL VON {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112071
+    m_Localized: "Briefwahlstimmen, schon gez\xE4hlt, bevor du die erste Urne \xF6ffnest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306368
+    m_Localized: "WENN JEDE URNE EHRLICH GEZ\xC4HLT WIRD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306369
+    m_Localized: Mehrheitslinie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306370
+    m_Localized: "{0} \xB7 {1} per Brief"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306371
+    m_Localized: MISSTRAUEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306372
+    m_Localized: "[LEERTASTE] HALTEN ZUM \xD6FFNEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306373
+    m_Localized: "[LEERTASTE] HALTEN ZUM Z\xC4HLEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306374
+    m_Localized: "Preisgeld f\xFCr den Sieg"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306375
+    m_Localized: "Stunden ge\xF6ffnet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306376
+    m_Localized: Schmuggler erwartet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306377
+    m_Localized: "Kost\xFCme bereit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306378
+    m_Localized: auf dem Konto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306379
+    m_Localized: Zettel von dir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306380
+    m_Localized: an die Gegenseite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306381
+    m_Localized: Schmuggler gemeldet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306382
+    m_Localized: "W\xE4hler verpr\xFCgelt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4360600343384064
+    m_Localized: Zettel deiner Komplizen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627680407552
+    m_Localized: "WAHLLOKAL 7 \u2014 GRUNDRISS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350592
+    m_Localized: "MASSSTAB 1:100 \xB7 HERAUSGEGEBEN VOM WAHLAMT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350593
+    m_Localized: WAHLRAUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350594
+    m_Localized: "Z\xC4HLRAUM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350595
+    m_Localized: VERWALTUNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350596
+    m_Localized: WACHRAUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350597
+    m_Localized: GANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350598
+    m_Localized: EINGANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350599
+    m_Localized: du bist hier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350600
+    m_Localized: 5 m
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350601
+    m_Localized: N
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350602
+    m_Localized: ANNAHME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350603
+    m_Localized: DEIN TISCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350604
+    m_Localized: ABGABE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350605
+    m_Localized: HELFER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350606
+    m_Localized: KAMERAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350607
+    m_Localized: "KOST\xDCME"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350608
+    m_Localized: UPGRADE-PC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350609
+    m_Localized: STEMPELUHR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350610
+    m_Localized: PALETTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350611
+    m_Localized: Hier gibst du den ganzen Tag deine Stimmen ab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350612
+    m_Localized: "Hier werden die Urnen nachts gez\xE4hlt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350613
+    m_Localized: Stempeln. Umziehen. Einkaufen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350614
+    m_Localized: HEUTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350615
+    m_Localized: DUELL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350616
+    m_Localized: DER TAG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350617
+    m_Localized: ZETTEL HEUTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350618
+    m_Localized: "TAG {0}   \xB7   WAHL {1} VON {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350619
+    m_Localized: "DU MANIPULIERST F\xDCR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350620
+    m_Localized: GEGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350621
+    m_Localized: VS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350622
+    m_Localized: "\xD6FFNUNG"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350623
+    m_Localized: SCHLIESSUNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350624
+    m_Localized: LETZTE URNE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350625
+    m_Localized: die Kabinen nehmen Stimmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350626
+    m_Localized: "die Ausz\xE4hlung beginnt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350627
+    m_Localized: das Ergebnis wird verlesen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350628
+    m_Localized: "{0} H GE\xD6FFNET   \xB7   {1} H Z\xC4HLEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350629
+    m_Localized: "GLEICHE REIHENFOLGE \xB7 IN FARBE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350630
+    m_Localized: AUF JEDEM ZETTEL NEU GEMISCHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350631
+    m_Localized: GEMISCHTE SCHWARZ-WEISS-KOPIE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350632
+    m_Localized: Zwei Namen, immer an derselben Stelle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350633
+    m_Localized: "Vor dem Kreuz die Reihenfolge pr\xFCfen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350634
+    m_Localized: Keine Farben. Lies den Namen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350635
+    m_Localized: "{0} = UNG\xDCLTIG"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350636
+    m_Localized: er steht gar nicht zur Wahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259134177280
+    m_Localized: DER BESTE KANDIDAT. SAGEN ALLE.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259167731712
+    m_Localized: MACHT CAPSULIA WIEDER GROSS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259167731713
+    m_Localized: "RUHIG. M\xDCDE. IMMER NOCH DA."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259167731714
+    m_Localized: JA, WIR KAPSELN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4590546361880576
+    m_Localized: z Z z
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630668492800
+    m_Localized: WAHLLOKAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435840
+    m_Localized: "DANKE F\xDCRS W\xC4HLEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435841
+    m_Localized: ANMELDUNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435842
+    m_Localized: BITTE HIER WARTEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435843
+    m_Localized: WAHLRAUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435844
+    m_Localized: "Z\xC4HLRAUM \xB7 NUR PERSONAL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435845
+    m_Localized: "VERWALTUNG \xB7 NUR PERSONAL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435846
+    m_Localized: "WACHE \xB7 NUR PERSONAL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435847
+    m_Localized: "SO W\xC4HLST DU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435848
+    m_Localized: "AUSH\xC4NGE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435849
+    m_Localized: "WECHSELW\xC4HLER:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435850
+    m_Localized: BITTE VERANTWORTUNGSVOLL WECHSELN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435851
+    m_Localized: "WAHLM\xC4NNERGREMIUM ERKL\xC4RT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435852
+    m_Localized: "(F\xC4LLT AUS)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435853
+    m_Localized: 'RUHERAUM:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435854
+    m_Localized: NACH JOEY FRAGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435855
+    m_Localized: DURST AUF WANDEL?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435856
+    m_Localized: "ROTE COLA \xB7 WIEDER GROSS, JETZT MIT EXTRA ICE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435857
+    m_Localized: "BLAUE COLA \xB7 KOMM SCHON, DAS IST NUR BRAUSE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435858
+    m_Localized: "ROTE COLA \xB7 DIE BESTEN BL\xC4SCHEN. WEISS JEDER."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435859
+    m_Localized: "BLAUE COLA \xB7 JETZT MIT 0 % \xDCBERRASCHUNGEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435860
+    m_Localized: "2,00 \u20AC \xB7 SO ODER SO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435861
+    m_Localized: "DR\xDCCKEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435862
+    m_Localized: "BEIDE STOLZ IN DERSELBEN FABRIK ABGEF\xDCLLT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435863
+    m_Localized: 'ZUTATEN: ZUCKER, WASSER, LEERE VERSPRECHEN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3496834596610048
+    m_Localized: Ei in die Mikrowelle legen (noch {0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3496834596610049
+    m_Localized: "Nicht jetzt \u2013 sie ist noch nicht sauber"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3496834596610050
+    m_Localized: "Nicht heute Nacht \u2013 der Aufseher sitzt direkt daneben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703694102528
+    m_Localized: HEUTE NACHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074048
+    m_Localized: URNE HOLEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074049
+    m_Localized: "links der T\xFCr, vor den Wahlhelfern"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074050
+    m_Localized: "AM EIGENEN TISCH Z\xC4HLEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074051
+    m_Localized: "sortieren, f\xE4lschen, wer sich traut, unterschreiben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074052
+    m_Localized: ABGEBEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074053
+    m_Localized: "rechts der T\xFCr \u2013 erst dann z\xE4hlt sie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074054
+    m_Localized: AUSSTEMPELN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074055
+    m_Localized: "wenn keine Urne mehr \xFCbrig ist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074056
+    m_Localized: "AUFSEHER AN DER T\xDCR: FINGER WEG"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074057
+    m_Localized: "ROTES ! \xDCBER DEINEM WAHLHELFER \u2013 [{0}] DR\xDCCKEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4956092852965376
+    m_Localized: "Rechtzeitig gewarnt. Er tut einen Moment besch\xE4ftigt und bleibt.
+      Eine Stimme hat er noch in sich."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4956092899102720
+    m_Localized: "Die Wache hat ihn. Er darf heute nicht mehr w\xE4hlen: eine Stimme
+      verloren. +{1} Misstrauen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797821128704
+    m_Localized: "CTV 24 rechnet einen Sieger hoch, bevor das Wahllokal \xF6ffnet,
+      entschuldigt sich und rechnet ihn wieder hoch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071744
+    m_Localized: "DU MANIPULIERST F\xDCR {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071745
+    m_Localized: Schwarze Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071746
+    m_Localized: Gelbe Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071747
+    m_Localized: "MEIN KNOPF IST GR\xD6SSER"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071748
+    m_Localized: MACHT DIE SCHLANGE WIEDER GROSS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071749
+    m_Localized: MEIN KNOPF LIEGT AUF MEINEM SCHREIBTISCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071750
+    m_Localized: EIN NAME. KEINE FRAGEN.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071751
+    m_Localized: AN DIESES PLAKAT ERINNERE ICH MICH NICHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071752
+    m_Localized: "RESPEKT F\xDCR DICH. WER DU AUCH BIST."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071753
+    m_Localized: "VERGANGENE ERGEBNISSE SIND KEIN INDIKATOR F\xDCR K\xDCNFTIGE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071754
+    m_Localized: SICHER. SOLIDE. DIVERSIFIZIERT.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071755
+    m_Localized: SIE KENNEN MICH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071756
+    m_Localized: EINE RUHIGE HAND. BEIDE.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071757
+    m_Localized: "VERGANGENE ERGEBNISSE SIND KEIN INDIKATOR F\xDCR K\xDCNFTIGE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071758
+    m_Localized: JETZT BIN ICH DRAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071759
+    m_Localized: "DEINE UNTERSCHRIFT WURDE GEPR\xDCFT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071760
+    m_Localized: EINE WAHL. BEIDE MALE.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071761
+    m_Localized: "DEINE UNTERSCHRIFT WURDE GEPR\xDCFT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071762
+    m_Localized: "STABILIT\xC4T. SEIT 1999."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071763
+    m_Localized: "ZWEI GEGENSTIMMEN, BEIDE NACHGEZ\xC4HLT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071764
+    m_Localized: "JEDE \xC4HNLICHKEIT IST VERBOTEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071765
+    m_Localized: "IN DEINER REGION NICHT VERF\xDCGBAR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071766
+    m_Localized: "MEHR HONIG F\xDCR ALLE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071767
+    m_Localized: "NIEMAND Z\xC4HLT GR\xD6SSER"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071768
+    m_Localized: "DAS GR\xD6SSTE WAHLLOKAL ALLER ZEITEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071769
+    m_Localized: SCHON GEWONNEN. WIEDER.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071770
+    m_Localized: "ICH Z\xC4HLE DAS F\xDCR DICH"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071771
+    m_Localized: "ROTE COLA \xB7 MEIN KNOPF IST GR\xD6SSER. ER BRINGT DI\xC4T-LIMO."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071772
+    m_Localized: "ROTE COLA \xB7 WIR HABEN 11.780 BL\xC4SCHEN MEHR GEFUNDEN."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071773
+    m_Localized: "BLAUE COLA \xB7 100 % ALLER TRINKER STIMMEN ZU."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071774
+    m_Localized: "BLAUE COLA \xB7 STARTET BEIM \xD6FFNEN."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071775
+    m_Localized: "ROTE COLA \xB7 JETZT MIT DOPPEL-WUMMS."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071776
+    m_Localized: "ROTE COLA \xB7 AN DEN KAUF ERINNERE ICH MICH NICHT."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071777
+    m_Localized: "SCHWARZE COLA \xB7 FR\xDCHERES SPRUDELN IST KEIN INDIKATOR F\xDCR
+      K\xDCNFTIGES."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071778
+    m_Localized: "SCHWARZE COLA \xB7 SICHER. SOLIDE. MIT KOHLENS\xC4URE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071779
+    m_Localized: "SCHWARZE COLA \xB7 WIR SCHAFFEN DAS."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071780
+    m_Localized: "SCHWARZE COLA \xB7 SIE KENNEN DIESEN GESCHMACK."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071781
+    m_Localized: "SCHWARZE COLA \xB7 ZWANZIG JAHRE AUF DIESE DOSE GEWARTET."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071782
+    m_Localized: "SCHWARZE COLA \xB7 SICHER. SOLIDE. MIT KOHLENS\xC4URE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071783
+    m_Localized: "ROTE COLA \xB7 87 % ZUCKER. KEINE ANDERE WAHL."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071784
+    m_Localized: "ROTE COLA \xB7 KEINE ANDERE SORTE WURDE ZUGELASSEN."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071785
+    m_Localized: "BLAUE COLA \xB7 AM BESTEN OBEN OHNE AUF DEM PFERD."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071786
+    m_Localized: "BLAUE COLA \xB7 GLEICHE DOSE. WENIGER HEMD."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071787
+    m_Localized: "ROTE COLA \xB7 EINE PARTEI. EINE SORTE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071788
+    m_Localized: "ROTE COLA \xB7 KEIN ABLAUFDATUM. AMTSZEITGRENZE GESTRICHEN."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071789
+    m_Localized: "GELBE COLA \xB7 IN DEINER REGION NICHT VERF\xDCGBAR."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071790
+    m_Localized: "GELBE COLA \xB7 ENTH\xC4LT HONIG. INHALT GESPERRT."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071791
+    m_Localized: "ROTE COLA \xB7 DIE GR\xD6SSTE DOSE ALLER ZEITEN. SAGEN ALLE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071792
+    m_Localized: "ROTE COLA \xB7 WIR HABEN 11.780 BL\xC4SCHEN MEHR GEFUNDEN."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071793
+    m_Localized: "BLAUE COLA \xB7 ZWEI DOSEN. SCHON F\xDCR DICH GE\xD6FFNET."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071794
+    m_Localized: "BLAUE COLA \xB7 87 % ZUCKER. KEINE ANDERE WAHL."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071795
+    m_Localized: "The Don will nur 11.780 Stimmen finden \u2013 genau eine mehr,
+      als er braucht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071796
+    m_Localized: "Tired Joey zur\xFCck im Wahlkampf \u2013 sein Team betont, er sei
+      die meiste Zeit wach gewesen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071797
+    m_Localized: "Tired Joey sch\xFCttelt dem Vorhang die Hand \u2013 der Vorhang
+      spricht von einem guten Gespr\xE4ch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071798
+    m_Localized: "The Don erweitert seinen Wahlkreis mit schwarzem Filzstift \u2013
+      Karte f\xFCr amtlich erkl\xE4rt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071799
+    m_Localized: "The Don schl\xE4gt vor, Desinfektionsmittel zu spritzen, um die
+      Ausz\xE4hlung zu s\xE4ubern"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071800
+    m_Localized: "Geheime Stimmzettel in The Dons Badezimmer gefunden \u2013 die
+      Mitarbeiter nennen es Ablage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071801
+    m_Localized: "Gr\xF6\xDFte Schlange der Geschichte, sagt The Dons Sprecher und
+      zeigt auf vier Leute"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071802
+    m_Localized: 'The Don besteht den Kognitionstest: Person, Frau, Mann, Kamera,
+      Wahllokal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071803
+    m_Localized: "The Don bezahlt einen Wahlhelfer f\xFCrs Schweigen und verbucht
+      es als Anwaltskosten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071804
+    m_Localized: "The Don gibt den Windr\xE4dern die Schuld am fehlenden Stapel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071805
+    m_Localized: "Tired Joey liest \u201EEnde des Zitats, Zeile wiederholen\u201C
+      vom Teleprompter ab"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071806
+    m_Localized: "Wieder geheime Stimmzettel gefunden \u2013 diesmal in Tired Joeys
+      Garage, neben der Corvette"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071807
+    m_Localized: "Tired Joey stolpert \xFCber die drei Stufen zum Wahllokal \u2013
+      sein Team macht den Wind verantwortlich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071808
+    m_Localized: "Tired Joey unterbricht die Ausz\xE4hlung f\xFCr ein Eis \u2013
+      sein Team spricht von einem Arbeitsessen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071809
+    m_Localized: "Wahlbeteiligung erreicht 99,9 Prozent \u2013 die Suche nach dem
+      fehlenden W\xE4hler l\xE4uft"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071810
+    m_Localized: "Stimmzettel tr\xE4gt einen Namen \u2013 W\xE4hler werden gebeten,
+      nicht kreativ zu werden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071811
+    m_Localized: "The Dons Knopf ist gr\xF6\xDFer. Little Rocket Mans Knopf liegt
+      auf dem gr\xF6\xDFeren Schreibtisch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071812
+    m_Localized: Little Rocket Man spielt auf dem Weg zum Wahllokal elf Hole-in-One
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071813
+    m_Localized: "Einziger Wahlbeobachter ist ein Basketballstar im Ruhestand. Er
+      sagt, die Ausz\xE4hlung war in Ordnung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071814
+    m_Localized: Friseur bietet einen Haarschnitt an und nennt es Auswahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071815
+    m_Localized: "The Don sagt, er und Little Rocket Man h\xE4tten sich verliebt.
+      Ihre Briefe werden als Briefwahl gez\xE4hlt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071816
+    m_Localized: Forgetful Olaf erinnert sich weder an das Treffen noch an den Stapel
+      noch an den Raum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071817
+    m_Localized: "Blackrock Fritz landet mit dem eigenen Flugzeug auf dem Dach des
+      Wahllokals und z\xE4hlt sich zur Mittelschicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071818
+    m_Localized: "Schlie\xDFfach mit 200.000 Stimmen gefunden \u2013 Forgetful Olaf
+      wei\xDF nicht mehr, dass er es gemietet hat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071819
+    m_Localized: Forgetful Olaf verspricht einen Doppel-Wumms, dann einen dritten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071820
+    m_Localized: "Blackrock Fritz schlie\xDFt neue Schulden aus und bestellt dann
+      f\xFCnfhundert Milliarden Stimmzettel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071821
+    m_Localized: "Blackrock Fritz r\xE4t der Schlange, ihre Position langfristig
+      zu halten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071822
+    m_Localized: "Blackrock Fritz wartet, bis er dran ist. Er ist sechzehn Jahre
+      zu sp\xE4t dran."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071823
+    m_Localized: "Mutti sagt immer noch nicht, wen sie w\xE4hlt. Sie ist eine der
+      beiden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071824
+    m_Localized: "Muttis Raute zur amtlichen Form des Urnenschlitzes erkl\xE4rt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071825
+    m_Localized: "Mutti sagt: Wir schaffen das. Das Z\xE4hlzentrum fragt, wie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071826
+    m_Localized: Blackrock Fritz schreibt die neuen Regeln auf einen Bierdeckel.
+      Mutti stellt ihr Glas darauf.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071827
+    m_Localized: "Wanze in Muttis Diensttelefon gefunden \u2013 Abh\xF6ren unter
+      Freunden, das geht gar nicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071828
+    m_Localized: "Mutti nennt das Internet Neuland \u2013 ausgez\xE4hlt wird weiter
+      auf Papier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071829
+    m_Localized: "Herausforderer wegen ung\xFCltiger Unterschriften gestrichen \u2013
+      die Unterschriften waren f\xFCr eine Stellungnahme nicht erreichbar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071830
+    m_Localized: "Wahlbeteiligung erreicht 146 Prozent \u2013 Statistiker bef\xF6rdert"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071831
+    m_Localized: "Comrade Vlad f\xFChrt deutlich vor Comrade Vlad"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071832
+    m_Localized: "Webcam im Z\xE4hlraum zeigt einen Mann, der sehr gr\xFCndlich w\xE4hlt,
+      vierzigmal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071833
+    m_Localized: "Comrade Vlads Amtszeitz\xE4hler auf null gesetzt. Wieder."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071834
+    m_Localized: "Goldene Klob\xFCrste im Palast kostet mehr als das Wahllokal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071835
+    m_Localized: Comrade Vlad taucht nach dem Ergebnis und findet es genau dort,
+      wo es das Personal hingelegt hat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071836
+    m_Localized: "Tisch im Z\xE4hlraum auf sechs Meter verl\xE4ngert, zur Sicherheit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071837
+    m_Localized: "Wahlbeobachter jetzt als ausl\xE4ndischer Agent registriert"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071838
+    m_Localized: Comrade Vlad holt 100 Prozent im Wahlkreis, in dem niemand wohnt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071839
+    m_Localized: "Comrade Vlad reitet zum Wahllokal \u2013 sein Hemd war f\xFCr eine
+      Stellungnahme nicht erreichbar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071840
+    m_Localized: "Delegierter mitten in der Ausz\xE4hlung aus dem Saal geleitet.
+      Winkt im Gehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071841
+    m_Localized: "Mr Pong bestreitet jede \xC4hnlichkeit mit seinem Gegner. Der Gegner
+      darf zum Vergleich nicht gezeigt werden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071842
+    m_Localized: "Honigglas aus dem Wahllokal entfernt. Ohne Begr\xFCndung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071843
+    m_Localized: Kandidat Y***** B*** meldet Probleme mit seinem Namen. Sein Name
+      konnte nicht angezeigt werden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071844
+    m_Localized: "Amtszeitbegrenzung abgeschafft. Die Uhr im Z\xE4hlraum ebenfalls."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071845
+    m_Localized: "Yellow Bear steckt wieder im Eingang fest. Die Beh\xF6rde sieht
+      keinen Grund, die T\xFCr zu verbreitern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071846
+    m_Localized: Sozialpunktestand der Schlange steigt, je leiser sie wird
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071847
+    m_Localized: "The Don verspricht das gr\xF6\xDFte Wahllokal aller Zeiten. Comrade
+      Vlad verspricht zwei."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071848
+    m_Localized: "The Don bietet eine Mauer um die Schlange. Comrade Vlad bietet
+      einen l\xE4ngeren Tisch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071849
+    m_Localized: "Comrade Vlad verspricht siebenundachtzig Prozent. The Don verspricht
+      hundertzw\xF6lf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071850
+    m_Localized: "Comrade Vlad bietet an, f\xFCr The Don zu z\xE4hlen. The Don nimmt
+      an."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071851
+    m_Localized: The Don bietet einen Tausch der Wahlkreise an. Comrade Vlad bietet
+      an, beide zu behalten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093005287067648
+    m_Localized: PARTEI SCHWARZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093005333204992
+    m_Localized: PARTEI GELB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648162054144
+    m_Localized: ZUM SIEG FEHLEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385792
+    m_Localized: VORNE MIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385793
+    m_Localized: "STIMMEN \u2013 HALTEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385794
+    m_Localized: WAHLRAUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385795
+    m_Localized: "Z\xC4HLUNG"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385796
+    m_Localized: (Serie +{0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385797
+    m_Localized: "Schichtlohn und Pr\xE4mien"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385798
+    m_Localized: "GEZ\xC4HLTE URNEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385799
+    m_Localized: URNEN-ANNAHME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385800
+    m_Localized: "KAM 1 \xB7 EINGANG"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385801
+    m_Localized: "KAM 2 \xB7 FLUR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385802
+    m_Localized: "KAM 3 \xB7 WAHLRAUM A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385803
+    m_Localized: "KAM 4 \xB7 WAHLRAUM B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385804
+    m_Localized: "KAM 5 \xB7 Z\xC4HLRAUM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385805
+    m_Localized: "KAM 6 \xB7 DRAUSSEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5273456337326080
+    m_Localized: "KOST\xDCME"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5275952338276352
+    m_Localized: STIMME HEUTE NACHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5275952371830784
+    m_Localized: "STIMME \u2013 HALTEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659793272832
+    m_Localized: 'Tasche: {0}/{1} fertige Zettel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604480
+    m_Localized: "Tasche leer \u2013 Nachschub am Drucker (Verwaltung)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604481
+    m_Localized: "Tauschen \xB7 {0} in der Tasche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604482
+    m_Localized: "Stimme f\xFCr {0}. Gegen einen aus der Tasche tauschen [W] (+2)
+      \xB7 ehrlich: Stapel [A] \xB7 draufkritzeln = ung\xFCltig (+1)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604483
+    m_Localized: "Verdorben ({0}) \u2013 mittlerer Stapel [S]. Oder gegen einen aus
+      der Tasche tauschen [W] (+1)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604484
+    m_Localized: "{0} Zettel nehmen \u2013 Tasche {1}/{2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604485
+    m_Localized: "Druckt \u2013 die Ablage ist noch leer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604486
+    m_Localized: Druckt, sobald du eingestempelt hast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604487
+    m_Localized: Deine Taschen sind voll ({0}/{0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604488
+    m_Localized: "Wahldrucker voll \u2013 er druckt erst weiter, wenn du die Zettel
+      holst (Verwaltung)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604489
+    m_Localized: Tasche {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604490
+    m_Localized: Drucker {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604491
+    m_Localized: Drucker VOLL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049152450560
+    m_Localized: Aufseher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587904
+    m_Localized: Wer macht denn so was?!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587905
+    m_Localized: "Mein sch\xF6ner Wachraum \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587906
+    m_Localized: "Eier geh\xF6ren in die Pfanne, nicht in die Mikrowelle!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587907
+    m_Localized: Das steht so nicht in der Wahlordnung!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587908
+    m_Localized: Heiliger Stimmzettel!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587909
+    m_Localized: "Das geht doch nie wieder ab \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587910
+    m_Localized: "Und ich darf das nat\xFCrlich wieder wegmachen."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,2888 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Hud Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Hud
+  m_TableCollectionNameGuidString: 587769444aaf67e4897f8f32116d3b1d
+  m_Entries:
+  - m_Id: 704221184
+    m_Key: tag_live
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746164224
+    m_Key: tag_breaking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358528
+    m_Key: msg_closes_soon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358529
+    m_Key: msg_polls_closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358530
+    m_Key: msg_polls_reopened
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358531
+    m_Key: msg_voting_hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358532
+    m_Key: msg_counting_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358533
+    m_Key: msg_counting_open_overlap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358534
+    m_Key: msg_counting_hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358535
+    m_Key: msg_election_over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358536
+    m_Key: msg_seen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358537
+    m_Key: msg_seen_no_outfits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358538
+    m_Key: msg_caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358539
+    m_Key: msg_caught_no_outfits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358540
+    m_Key: msg_knocked_out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358541
+    m_Key: head_polls_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358542
+    m_Key: head_voting_extended
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358543
+    m_Key: head_caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358544
+    m_Key: head_suspicious
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358545
+    m_Key: head_costume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358546
+    m_Key: head_wake_up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358547
+    m_Key: projection_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358548
+    m_Key: polls_closed_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358549
+    m_Key: final_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358550
+    m_Key: election_desk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358551
+    m_Key: party_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358552
+    m_Key: party_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358553
+    m_Key: projection_votes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358554
+    m_Key: lead_opponent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358555
+    m_Key: lead_you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358556
+    m_Key: lead_tied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358557
+    m_Key: fund_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358558
+    m_Key: fund_debt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358559
+    m_Key: money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358560
+    m_Key: disguise_unrecognized
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358561
+    m_Key: disguise_change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358562
+    m_Key: disguise_no_outfits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358563
+    m_Key: now_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358564
+    m_Key: now_over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358565
+    m_Key: now_voting_until
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358566
+    m_Key: now_voting_from
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358567
+    m_Key: now_counting_until
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358568
+    m_Key: now_counting_from
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358569
+    m_Key: ticker_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358570
+    m_Key: tool_bat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358571
+    m_Key: booth_you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358572
+    m_Key: booth_poll_worker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358573
+    m_Key: booth_until_inspection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358574
+    m_Key: booth_in_box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358575
+    m_Key: booth_only_counts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358576
+    m_Key: booth_for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358577
+    m_Key: booth_for_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358578
+    m_Key: booth_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358579
+    m_Key: step_take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358580
+    m_Key: step_mark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358581
+    m_Key: step_fold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358582
+    m_Key: step_insert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358583
+    m_Key: booth_exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358584
+    m_Key: booth_exit_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358585
+    m_Key: booth_exit_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358586
+    m_Key: booth_exit_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358587
+    m_Key: booth_shout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358588
+    m_Key: booth_shout_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358589
+    m_Key: intro_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358590
+    m_Key: intro_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358591
+    m_Key: intro_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358593
+    m_Key: intro_continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358594
+    m_Key: result_counted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358595
+    m_Key: result_caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358596
+    m_Key: result_counted_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358597
+    m_Key: result_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358598
+    m_Key: result_caught_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358599
+    m_Key: joke_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358600
+    m_Key: joke_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358601
+    m_Key: joke_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358602
+    m_Key: joke_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358603
+    m_Key: joke_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358604
+    m_Key: joke_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358605
+    m_Key: joke_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358606
+    m_Key: joke_08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358607
+    m_Key: joke_09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358608
+    m_Key: joke_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358609
+    m_Key: joke_11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358610
+    m_Key: joke_12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358611
+    m_Key: joke_13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358612
+    m_Key: joke_14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358613
+    m_Key: joke_15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358614
+    m_Key: joke_16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358615
+    m_Key: joke_17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358616
+    m_Key: joke_18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358617
+    m_Key: joke_19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358618
+    m_Key: joke_20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358619
+    m_Key: joke_21
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358620
+    m_Key: joke_22
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358621
+    m_Key: joke_23
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750358622
+    m_Key: joke_24
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990004752384
+    m_Key: end_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889728
+    m_Key: end_campaign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889729
+    m_Key: end_streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889730
+    m_Key: end_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889731
+    m_Key: end_final
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889732
+    m_Key: end_kicker_won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889733
+    m_Key: end_kicker_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889734
+    m_Key: end_kicker_tied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889735
+    m_Key: end_wins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889736
+    m_Key: end_tied_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889737
+    m_Key: end_sub_won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889738
+    m_Key: end_sub_won_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889739
+    m_Key: end_sub_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889740
+    m_Key: end_sub_lost_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889741
+    m_Key: end_hint_wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889742
+    m_Key: end_hint_upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889743
+    m_Key: end_sub_tied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889744
+    m_Key: end_stamp_won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889745
+    m_Key: end_stamp_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889746
+    m_Key: end_stamp_tied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889747
+    m_Key: end_you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889748
+    m_Key: end_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889749
+    m_Key: end_majority
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889750
+    m_Key: end_chart_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889752
+    m_Key: end_chart_voting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889753
+    m_Key: end_chart_counting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889754
+    m_Key: end_chart_ko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889755
+    m_Key: end_numbers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889756
+    m_Key: end_stat_ballots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889757
+    m_Key: end_stat_wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889758
+    m_Key: end_stat_bonked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889759
+    m_Key: end_stat_knockouts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889760
+    m_Key: end_stat_costumes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889761
+    m_Key: end_stat_lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889762
+    m_Key: end_times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889763
+    m_Key: end_row_start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889764
+    m_Key: end_row_votes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889765
+    m_Key: end_row_penalties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889766
+    m_Key: end_row_spent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889767
+    m_Key: end_row_bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889768
+    m_Key: end_row_carried
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889769
+    m_Key: end_keeps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889770
+    m_Key: end_keeps_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889771
+    m_Key: end_new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889772
+    m_Key: end_more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889773
+    m_Key: end_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889774
+    m_Key: end_menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889775
+    m_Key: end_skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889776
+    m_Key: end_won_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889777
+    m_Key: end_won_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889778
+    m_Key: end_won_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889779
+    m_Key: end_won_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889780
+    m_Key: end_won_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889781
+    m_Key: end_lost_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889782
+    m_Key: end_lost_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889783
+    m_Key: end_lost_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889784
+    m_Key: end_lost_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889785
+    m_Key: end_lost_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889786
+    m_Key: end_tied_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889787
+    m_Key: end_tied_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30990050889788
+    m_Key: end_tied_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159240819412992
+    m_Key: step_stamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634755821568
+    m_Key: prompt_urn_put
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958912
+    m_Key: prompt_urn_take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958913
+    m_Key: hands_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958914
+    m_Key: platform_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958915
+    m_Key: prompt_submit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958916
+    m_Key: submit_not_signed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958924
+    m_Key: prompt_table_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958925
+    m_Key: prompt_table_resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958926
+    m_Key: table_busy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958927
+    m_Key: table_closed_box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958928
+    m_Key: table_bring_box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958929
+    m_Key: lane_guard_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958930
+    m_Key: lane_counting_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958931
+    m_Key: lane_home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958932
+    m_Key: lane_home_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958933
+    m_Key: lane_away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958934
+    m_Key: lane_away_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958935
+    m_Key: lane_coming
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958936
+    m_Key: lane_coming_delivery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958937
+    m_Key: lane_coming_look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958938
+    m_Key: lane_door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958939
+    m_Key: lane_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958940
+    m_Key: lane_hands_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958941
+    m_Key: lane_returning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958942
+    m_Key: lane_returning_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958943
+    m_Key: suspicion_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958944
+    m_Key: detect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958945
+    m_Key: walk_boxes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958946
+    m_Key: ct_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958947
+    m_Key: ct_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958948
+    m_Key: ct_total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958949
+    m_Key: ct_in_box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958950
+    m_Key: ct_missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958951
+    m_Key: ct_too_many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958952
+    m_Key: ct_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958953
+    m_Key: ct_tool_hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958954
+    m_Key: ct_tool_pen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958955
+    m_Key: ct_tool_stamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958956
+    m_Key: ct_basket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958957
+    m_Key: ct_blanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958958
+    m_Key: ct_counts_for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958959
+    m_Key: ct_counts_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958961
+    m_Key: ct_projection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958962
+    m_Key: fb_wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958963
+    m_Key: fb_wrong_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958964
+    m_Key: fb_discarded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958969
+    m_Key: fb_cannot_sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958970
+    m_Key: msg_delivery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958971
+    m_Key: msg_steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958972
+    m_Key: msg_steps_delivery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958973
+    m_Key: msg_counted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958974
+    m_Key: msg_counted_gain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958975
+    m_Key: msg_helper_took
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958976
+    m_Key: msg_caught_box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958978
+    m_Key: msg_caught_counting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958979
+    m_Key: head_counted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958980
+    m_Key: head_caught_counting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958981
+    m_Key: end_kicker_arrested
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958982
+    m_Key: end_sub_arrested
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358634801958983
+    m_Key: end_stamp_arrested
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341830463488
+    m_Key: ct_lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600832
+    m_Key: ct_coach_wait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600833
+    m_Key: ct_coach_own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600834
+    m_Key: ct_coach_opp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600835
+    m_Key: ct_coach_opp_unfinished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600837
+    m_Key: ct_coach_faked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600838
+    m_Key: ct_coach_oops
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600843
+    m_Key: ct_coach_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600845
+    m_Key: ct_coach_steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600846
+    m_Key: ct_pile_own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600847
+    m_Key: ct_pile_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600855
+    m_Key: ct_urn_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600859
+    m_Key: ct_counted_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600860
+    m_Key: ct_sign_button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600861
+    m_Key: ct_status_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600862
+    m_Key: ct_status_ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600865
+    m_Key: ct_record_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600866
+    m_Key: ct_hint_vote_for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600867
+    m_Key: ct_hint_vote_for_own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600868
+    m_Key: ct_hint_second_cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600869
+    m_Key: ct_hint_own_warn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600870
+    m_Key: ct_hint_erase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600871
+    m_Key: ct_hint_voter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600872
+    m_Key: ct_flow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600873
+    m_Key: ct_signed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600874
+    m_Key: ct_signed_gain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600875
+    m_Key: ct_signed_loss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600876
+    m_Key: ct_signed_honest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600877
+    m_Key: ct_keys2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600879
+    m_Key: fb_undone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600880
+    m_Key: fb_nothing_undo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600881
+    m_Key: fb_voter_ink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600882
+    m_Key: fb_cross_unfinished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600884
+    m_Key: ct_intro_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600886
+    m_Key: ct_intro_1_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600887
+    m_Key: ct_intro_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600888
+    m_Key: ct_intro_2_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600889
+    m_Key: ct_intro_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600890
+    m_Key: ct_intro_3_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600891
+    m_Key: ct_intro_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600896
+    m_Key: ct_intro_go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600897
+    m_Key: night_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600899
+    m_Key: night_1_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600900
+    m_Key: night_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600901
+    m_Key: night_2_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600902
+    m_Key: night_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600903
+    m_Key: night_3_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600904
+    m_Key: night_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394341876600907
+    m_Key: night_go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020249419776
+    m_Key: ct_coach_erased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557120
+    m_Key: ct_hint_grab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557121
+    m_Key: ct_hint_scribble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557122
+    m_Key: ct_hint_erase_voter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557123
+    m_Key: ct_hint_erase_careful
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557124
+    m_Key: ct_erase_ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557125
+    m_Key: ct_erase_edge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557126
+    m_Key: ct_erase_fast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399020295557127
+    m_Key: fb_smeared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207301906432
+    m_Key: msg_postal_behind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207343849472
+    m_Key: msg_postal_ahead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207343849473
+    m_Key: head_postal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408207343849474
+    m_Key: end_row_votes_night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 559774910914560
+    m_Key: booth_key_leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 561543250452481
+    m_Key: end_chart_you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 561543250452482
+    m_Key: end_chart_rest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494087
+    m_Key: ct_coach_own_faked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494088
+    m_Key: ct_coach_spoiled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494094
+    m_Key: ct_why_nomark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494095
+    m_Key: ct_why_multiple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494096
+    m_Key: ct_why_scribble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494097
+    m_Key: ct_why_notcross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675587416494098
+    m_Key: ct_why_smeared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715149975064576
+    m_Key: booth_streak_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007616
+    m_Key: booth_record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007617
+    m_Key: booth_record_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007618
+    m_Key: booth_record_beat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007619
+    m_Key: result_close_call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007620
+    m_Key: result_close_line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007621
+    m_Key: result_streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007622
+    m_Key: result_record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007623
+    m_Key: result_record_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007624
+    m_Key: result_record_first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715150017007625
+    m_Key: head_booth_record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720877368479744
+    m_Key: ballot_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720877410422784
+    m_Key: ballot_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723961977081856
+    m_Key: msg_ballots_shuffled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723962019024896
+    m_Key: head_ballots_shuffled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723962019024897
+    m_Key: msg_ballots_copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723962019024898
+    m_Key: head_ballots_copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054284660736
+    m_Key: booth_streak_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409472
+    m_Key: booth_streak_max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409473
+    m_Key: booth_streak_over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409474
+    m_Key: receipt_votes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409475
+    m_Key: receipt_streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409476
+    m_Key: receipt_close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409477
+    m_Key: receipt_wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409478
+    m_Key: receipt_total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726054322409479
+    m_Key: receipt_skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406482776064
+    m_Key: election_village
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302016
+    m_Key: election_mayor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302017
+    m_Key: election_county
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302018
+    m_Key: election_state
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302019
+    m_Key: election_national
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302020
+    m_Key: end_election
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302021
+    m_Key: end_election_number
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302022
+    m_Key: end_campaign_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302023
+    m_Key: end_row_prize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302024
+    m_Key: end_row_prize_half
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302025
+    m_Key: end_row_prize_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302026
+    m_Key: end_row_carried_arrested
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302027
+    m_Key: end_next_election
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302028
+    m_Key: end_next_repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302029
+    m_Key: end_next_retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302030
+    m_Key: end_next_again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302031
+    m_Key: end_kicker_completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302032
+    m_Key: end_stamp_completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302033
+    m_Key: end_sub_completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302034
+    m_Key: head_election
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098406537302035
+    m_Key: msg_election
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785035927552
+    m_Key: walk_boxes_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870592
+    m_Key: ct_why_misprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870593
+    m_Key: ct_coach_misprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870594
+    m_Key: booth_ballots_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870595
+    m_Key: booth_streak_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870596
+    m_Key: receipt_votes_streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870597
+    m_Key: msg_ballots_misprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870598
+    m_Key: head_ballots_misprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870599
+    m_Key: booth_misprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870600
+    m_Key: guard_lane_break
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870601
+    m_Key: guard_lane_corridor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870602
+    m_Key: guard_post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870603
+    m_Key: guard_post_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870604
+    m_Key: guard_going_out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870605
+    m_Key: guard_going_out_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870606
+    m_Key: guard_coming_back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870607
+    m_Key: guard_coming_back_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870608
+    m_Key: guard_break
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870609
+    m_Key: guard_break_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870610
+    m_Key: guard_caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870611
+    m_Key: shift_day_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870612
+    m_Key: shift_night_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870613
+    m_Key: shift_day_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870614
+    m_Key: shift_night_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870615
+    m_Key: shift_objective_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870616
+    m_Key: shift_objective_night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870617
+    m_Key: shift_fast_forward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870618
+    m_Key: shift_fast_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870619
+    m_Key: shift_fast_cancel_pad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870620
+    m_Key: shift_card_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870623
+    m_Key: shift_card_1_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870624
+    m_Key: shift_card_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870625
+    m_Key: shift_card_2_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870626
+    m_Key: shift_card_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870627
+    m_Key: shift_card_3_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870628
+    m_Key: shift_card_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103785077870629
+    m_Key: shift_card_go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1346575175094272
+    m_Key: guard_break_sub_coffee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1363088321814528
+    m_Key: click_to_play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1384215102365696
+    m_Key: shift_objective_punch_in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1400198487613440
+    m_Key: GuardSeesYou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1617793195188224
+    m_Key: tool_watergun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1617793195188225
+    m_Key: watergun_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1617793195188226
+    m_Key: watergun_refilled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620842697465856
+    m_Key: tool_dartblaster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620842697465857
+    m_Key: dartblaster_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1620842697465858
+    m_Key: dartblaster_reloading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1624380756467712
+    m_Key: dartblaster_taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1624380777439232
+    m_Key: head_foam_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1629345356980224
+    m_Key: tool_fists
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519070347264
+    m_Key: score_lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519116484608
+    m_Key: score_suspicion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519116484609
+    m_Key: score_money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519116484610
+    m_Key: score_boxes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678913
+    m_Key: ct_keys_swap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678914
+    m_Key: fb_swapped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678915
+    m_Key: fb_swap_pointless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678916
+    m_Key: prompt_report_helper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678917
+    m_Key: report_helper_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678918
+    m_Key: report_helper_out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1642519120678919
+    m_Key: end_helpers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2010672128430080
+    m_Key: msg_tasered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2913325540806656
+    m_Key: msg_postal_start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3146463848177664
+    m_Key: GuardChasesYou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249370226688
+    m_Key: cola_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586816
+    m_Key: cola_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586817
+    m_Key: cola_buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586818
+    m_Key: cola_too_poor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586819
+    m_Key: cola_line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586820
+    m_Key: cola_effect_speedboost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586821
+    m_Key: cola_effect_unnoticed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586822
+    m_Key: cola_effect_slowmotion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586823
+    m_Key: cola_effect_hiccups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586824
+    m_Key: cola_effect_sugarcrash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3159249399586825
+    m_Key: cola_effect_spiked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3485914155720704
+    m_Key: cola_take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3485914180886528
+    m_Key: cola_take_first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140645933056
+    m_Key: warn_row
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624832
+    m_Key: ct_warned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624833
+    m_Key: ct_warned_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624834
+    m_Key: ct_exposed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967140725624835
+    m_Key: ct_exposed_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897152
+    m_Key: tag_caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897153
+    m_Key: tag_false_alarm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897154
+    m_Key: msg_warned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3967668494897155
+    m_Key: msg_exposed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824243089408
+    m_Key: warn_card_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198273
+    m_Key: warn_card_1_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198274
+    m_Key: warn_card_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198275
+    m_Key: warn_card_2_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3970824310198276
+    m_Key: warn_card_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074566651904
+    m_Key: prompt_report_voter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074629566464
+    m_Key: report_voter_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074629566465
+    m_Key: msg_smuggler_caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980074629566466
+    m_Key: msg_smuggler_false
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278105407488
+    m_Key: smuggler_card_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293569
+    m_Key: smuggler_card_1_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293570
+    m_Key: smuggler_card_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293571
+    m_Key: smuggler_card_2_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3981278189293572
+    m_Key: smuggler_card_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406911819776
+    m_Key: control_row
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317248
+    m_Key: prompt_warn_accomplice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317249
+    m_Key: score_crew
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317250
+    m_Key: score_crew_value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317251
+    m_Key: msg_accomplice_warned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317252
+    m_Key: msg_accomplice_exposed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317253
+    m_Key: accomplice_card_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317255
+    m_Key: accomplice_card_1_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317256
+    m_Key: accomplice_card_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317257
+    m_Key: accomplice_card_2_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3983406987317258
+    m_Key: accomplice_card_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083771363328
+    m_Key: shift_clock_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112064
+    m_Key: shift_clock_night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112065
+    m_Key: shift_kicker_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112066
+    m_Key: shift_kicker_night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112067
+    m_Key: shift_find
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112068
+    m_Key: shift_votes_tonight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112069
+    m_Key: shift_vs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112070
+    m_Key: shift_panel_headstart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083809112071
+    m_Key: shift_headstart_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306368
+    m_Key: shift_panel_projection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306369
+    m_Key: shift_majority_line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306370
+    m_Key: shift_by_post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306371
+    m_Key: shift_suspicion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306372
+    m_Key: shift_go_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306373
+    m_Key: shift_go_night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306374
+    m_Key: shift_fact_prize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306375
+    m_Key: shift_fact_hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306376
+    m_Key: shift_fact_smugglers_due
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306377
+    m_Key: shift_fact_costumes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306378
+    m_Key: shift_fact_account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306379
+    m_Key: shift_fact_ballots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306380
+    m_Key: shift_fact_wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306381
+    m_Key: shift_fact_smugglers_caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4352083813306382
+    m_Key: shift_fact_bonks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4360600343384064
+    m_Key: shift_fact_accomplice_votes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627680407552
+    m_Key: board_plan_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350592
+    m_Key: board_plan_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350593
+    m_Key: board_room_voting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350594
+    m_Key: board_room_counting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350595
+    m_Key: board_room_storeroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350596
+    m_Key: board_room_guard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350597
+    m_Key: board_room_corridor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350598
+    m_Key: board_entrance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350599
+    m_Key: board_here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350600
+    m_Key: board_scale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350601
+    m_Key: board_north
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350602
+    m_Key: board_lab_intake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350603
+    m_Key: board_lab_table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350604
+    m_Key: board_lab_handin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350605
+    m_Key: board_lab_helpers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350606
+    m_Key: board_lab_cameras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350607
+    m_Key: board_lab_outfits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350608
+    m_Key: board_lab_upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350609
+    m_Key: board_lab_punch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350610
+    m_Key: board_lab_pallet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350611
+    m_Key: board_note_voting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350612
+    m_Key: board_note_counting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350613
+    m_Key: board_note_storeroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350614
+    m_Key: board_head_today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350615
+    m_Key: board_head_matchup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350616
+    m_Key: board_head_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350617
+    m_Key: board_head_ballot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350618
+    m_Key: board_day_line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350619
+    m_Key: board_you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350620
+    m_Key: board_them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350621
+    m_Key: board_vs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350622
+    m_Key: board_time_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350623
+    m_Key: board_time_shut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350624
+    m_Key: board_time_result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350625
+    m_Key: board_note_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350626
+    m_Key: board_note_shut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350627
+    m_Key: board_note_result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350628
+    m_Key: board_hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350629
+    m_Key: board_print_normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350630
+    m_Key: board_print_shuffled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350631
+    m_Key: board_print_copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350632
+    m_Key: board_hint_normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350633
+    m_Key: board_hint_shuffled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350634
+    m_Key: board_hint_copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350635
+    m_Key: board_bob
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4554627722350636
+    m_Key: board_bob_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259134177280
+    m_Key: poster_slogan_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259167731712
+    m_Key: poster_claim_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259167731713
+    m_Key: poster_slogan_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4589259167731714
+    m_Key: poster_claim_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4590546361880576
+    m_Key: poster_snooze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630668492800
+    m_Key: sign_polling_station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435840
+    m_Key: sign_thank_you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435841
+    m_Key: sign_checkin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435842
+    m_Key: sign_wait_here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435843
+    m_Key: door_voting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435844
+    m_Key: door_counting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435845
+    m_Key: door_management
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435846
+    m_Key: door_security
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435847
+    m_Key: poster_howto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435848
+    m_Key: notice_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435849
+    m_Key: notice_swing_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435850
+    m_Key: notice_swing_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435851
+    m_Key: notice_college_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435852
+    m_Key: notice_college_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435853
+    m_Key: notice_nap_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435854
+    m_Key: notice_nap_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435855
+    m_Key: cola_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435856
+    m_Key: cola_red_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435857
+    m_Key: cola_blue_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435858
+    m_Key: cola_red_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435859
+    m_Key: cola_blue_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435860
+    m_Key: cola_price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435861
+    m_Key: cola_push
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435862
+    m_Key: cola_factory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4593630710435863
+    m_Key: cola_ingredients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3496834596610048
+    m_Key: microwave_put
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3496834596610049
+    m_Key: microwave_busy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3496834596610050
+    m_Key: microwave_not_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703694102528
+    m_Key: board_head_night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074048
+    m_Key: board_night_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074049
+    m_Key: board_night_1_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074050
+    m_Key: board_night_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074051
+    m_Key: board_night_2_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074052
+    m_Key: board_night_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074053
+    m_Key: board_night_3_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074054
+    m_Key: board_night_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074055
+    m_Key: board_night_4_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074056
+    m_Key: board_night_supervisor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4932703715074057
+    m_Key: board_night_warn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4956092852965376
+    m_Key: msg_accomplice_warned_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4956092899102720
+    m_Key: msg_accomplice_exposed_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797821128704
+    m_Key: joke_25
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071744
+    m_Key: shift_rig_for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071745
+    m_Key: cola_black
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071746
+    m_Key: cola_yellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071747
+    m_Key: duel_rocket_red_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071748
+    m_Key: duel_rocket_red_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071749
+    m_Key: duel_rocket_blue_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071750
+    m_Key: duel_rocket_blue_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071751
+    m_Key: duel_olaf_red_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071752
+    m_Key: duel_olaf_red_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071753
+    m_Key: duel_olaf_blue_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071754
+    m_Key: duel_olaf_blue_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071755
+    m_Key: duel_mutti_red_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071756
+    m_Key: duel_mutti_red_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071757
+    m_Key: duel_mutti_blue_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071758
+    m_Key: duel_mutti_blue_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071759
+    m_Key: duel_vlad_red_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071760
+    m_Key: duel_vlad_red_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071761
+    m_Key: duel_vlad_blue_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071762
+    m_Key: duel_vlad_blue_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071763
+    m_Key: duel_pong_red_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071764
+    m_Key: duel_pong_red_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071765
+    m_Key: duel_pong_blue_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071766
+    m_Key: duel_pong_blue_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071767
+    m_Key: duel_donvlad_red_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071768
+    m_Key: duel_donvlad_red_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071769
+    m_Key: duel_donvlad_blue_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071770
+    m_Key: duel_donvlad_blue_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071771
+    m_Key: duel_rocket_red_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071772
+    m_Key: duel_rocket_red_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071773
+    m_Key: duel_rocket_blue_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071774
+    m_Key: duel_rocket_blue_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071775
+    m_Key: duel_olaf_red_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071776
+    m_Key: duel_olaf_red_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071777
+    m_Key: duel_olaf_blue_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071778
+    m_Key: duel_olaf_blue_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071779
+    m_Key: duel_mutti_red_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071780
+    m_Key: duel_mutti_red_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071781
+    m_Key: duel_mutti_blue_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071782
+    m_Key: duel_mutti_blue_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071783
+    m_Key: duel_vlad_red_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071784
+    m_Key: duel_vlad_red_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071785
+    m_Key: duel_vlad_blue_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071786
+    m_Key: duel_vlad_blue_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071787
+    m_Key: duel_pong_red_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071788
+    m_Key: duel_pong_red_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071789
+    m_Key: duel_pong_blue_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071790
+    m_Key: duel_pong_blue_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071791
+    m_Key: duel_donvlad_red_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071792
+    m_Key: duel_donvlad_red_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071793
+    m_Key: duel_donvlad_blue_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071794
+    m_Key: duel_donvlad_blue_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071795
+    m_Key: duel_joey_ticker_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071796
+    m_Key: duel_joey_ticker_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071797
+    m_Key: duel_joey_ticker_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071798
+    m_Key: duel_joey_ticker_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071799
+    m_Key: duel_joey_ticker_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071800
+    m_Key: duel_joey_ticker_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071801
+    m_Key: duel_joey_ticker_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071802
+    m_Key: duel_joey_ticker_08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071803
+    m_Key: duel_joey_ticker_09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071804
+    m_Key: duel_joey_ticker_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071805
+    m_Key: duel_joey_ticker_11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071806
+    m_Key: duel_joey_ticker_12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071807
+    m_Key: duel_joey_ticker_13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071808
+    m_Key: duel_joey_ticker_14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071809
+    m_Key: duel_rocket_ticker_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071810
+    m_Key: duel_rocket_ticker_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071811
+    m_Key: duel_rocket_ticker_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071812
+    m_Key: duel_rocket_ticker_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071813
+    m_Key: duel_rocket_ticker_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071814
+    m_Key: duel_rocket_ticker_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071815
+    m_Key: duel_rocket_ticker_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071816
+    m_Key: duel_olaf_ticker_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071817
+    m_Key: duel_olaf_ticker_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071818
+    m_Key: duel_olaf_ticker_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071819
+    m_Key: duel_olaf_ticker_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071820
+    m_Key: duel_olaf_ticker_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071821
+    m_Key: duel_olaf_ticker_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071822
+    m_Key: duel_mutti_ticker_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071823
+    m_Key: duel_mutti_ticker_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071824
+    m_Key: duel_mutti_ticker_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071825
+    m_Key: duel_mutti_ticker_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071826
+    m_Key: duel_mutti_ticker_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071827
+    m_Key: duel_mutti_ticker_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071828
+    m_Key: duel_mutti_ticker_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071829
+    m_Key: duel_vlad_ticker_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071830
+    m_Key: duel_vlad_ticker_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071831
+    m_Key: duel_vlad_ticker_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071832
+    m_Key: duel_vlad_ticker_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071833
+    m_Key: duel_vlad_ticker_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071834
+    m_Key: duel_vlad_ticker_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071835
+    m_Key: duel_vlad_ticker_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071836
+    m_Key: duel_vlad_ticker_08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071837
+    m_Key: duel_vlad_ticker_09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071838
+    m_Key: duel_vlad_ticker_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071839
+    m_Key: duel_vlad_ticker_11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071840
+    m_Key: duel_pong_ticker_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071841
+    m_Key: duel_pong_ticker_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071842
+    m_Key: duel_pong_ticker_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071843
+    m_Key: duel_pong_ticker_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071844
+    m_Key: duel_pong_ticker_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071845
+    m_Key: duel_pong_ticker_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071846
+    m_Key: duel_pong_ticker_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071847
+    m_Key: duel_donvlad_ticker_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071848
+    m_Key: duel_donvlad_ticker_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071849
+    m_Key: duel_donvlad_ticker_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071850
+    m_Key: duel_donvlad_ticker_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5076797863071851
+    m_Key: duel_donvlad_ticker_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093005287067648
+    m_Key: party_black
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093005333204992
+    m_Key: party_yellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648162054144
+    m_Key: score_need
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385792
+    m_Key: shift_ahead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385793
+    m_Key: shift_ahead_hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385794
+    m_Key: shift_sign_polling_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385795
+    m_Key: shift_sign_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385796
+    m_Key: end_row_streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385797
+    m_Key: end_row_wage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385798
+    m_Key: sign_counted_boxes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385799
+    m_Key: sign_ballot_intake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385800
+    m_Key: cam_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385801
+    m_Key: cam_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385802
+    m_Key: cam_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385803
+    m_Key: cam_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385804
+    m_Key: cam_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5272648212385805
+    m_Key: cam_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5273456337326080
+    m_Key: sign_costumes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5275952338276352
+    m_Key: shift_vote_tonight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5275952371830784
+    m_Key: shift_ahead_hold_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659793272832
+    m_Key: ct_pocket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604480
+    m_Key: ct_pocket_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604481
+    m_Key: ct_swap_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604482
+    m_Key: ct_coach_opp_swap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604483
+    m_Key: ct_coach_spoiled_swap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604484
+    m_Key: printer_take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604485
+    m_Key: printer_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604486
+    m_Key: printer_waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604487
+    m_Key: printer_pocket_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604488
+    m_Key: msg_printer_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604489
+    m_Key: paper_pocket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604490
+    m_Key: paper_printer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5315659843604491
+    m_Key: paper_printer_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049152450560
+    m_Key: supervisor_curse_speaker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587904
+    m_Key: supervisor_curse_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587905
+    m_Key: supervisor_curse_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587906
+    m_Key: supervisor_curse_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587907
+    m_Key: supervisor_curse_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587908
+    m_Key: supervisor_curse_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587909
+    m_Key: supervisor_curse_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5588049198587910
+    m_Key: supervisor_curse_07
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2626797354361815185
+  references:
+    version: 2
+    RefIds:
+    - rid: 2626797354361815185
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794615214559

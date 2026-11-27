@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+#if SHOW_DIAGNOSTICS
+    <link rel="stylesheet" href="<<<TemplateData/diagnostics.css>>>">
+    <script src="<<<TemplateData/diagnostics.js>>>"></script>
+#endif
+#if DEVELOPMENT_PLAYER
+    <script src="<<<TemplateData/profiler.js>>>"></script>
+#endif
+  </head>
+  <body>
+    <!--
+      Political Shift (#3490): the game fills the whole page - on itch.io the embed
+      frame - in any size and aspect ratio; the UI scales itself (UiScale, Expand).
+      A small fullscreen button sits in the top right corner and fades out while the
+      mouse rests.
+    -->
+    <div id="unity-container">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="unity-loading">
+        <div id="unity-loading-title">{{{ PRODUCT_NAME }}}</div>
+        <div id="unity-progress"><div id="unity-progress-full"></div></div>
+      </div>
+      <div id="unity-warning"></div>
+      <button id="unity-fullscreen-button" type="button" title="Fullscreen" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <script>
+      var container = document.querySelector("#unity-container");
+      var canvas = document.querySelector("#unity-canvas");
+      var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+        }
+        var div = document.createElement("div");
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == "error") div.style = "background: #c03030; padding: 10px;";
+        else {
+          if (type == "warning") div.style = "background: #d8b030; color: #000; padding: 10px;";
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+        frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+        workerUrl: buildUrl + "/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+        codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        showBanner: unityShowBanner,
+        // The canvas follows the page (CSS 100% x 100%); Unity keeps its render
+        // target in step with that size times devicePixelRatio, also on resize.
+      };
+
+      // The fullscreen button hides while the mouse rests, so it never sits on the UI for long.
+      var hideTimer = null;
+      function showFullscreenButton() {
+        fullscreenButton.classList.add("visible");
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function() { fullscreenButton.classList.remove("visible"); }, 2500);
+      }
+      container.addEventListener("mousemove", showFullscreenButton);
+      container.addEventListener("touchstart", showFullscreenButton);
+      showFullscreenButton();
+
+#if BACKGROUND_FILENAME
+      canvas.style.background = "url('" + buildUrl + "/{{{ BACKGROUND_FILENAME.replace(/'/g, '%27') }}}') center / cover";
+#endif
+      document.querySelector("#unity-loading").style.display = "flex";
+
+      // #3544: a page opened from the browser cache (new tab, link) can be the index.html
+      // of an earlier upload whose Build files are gone, so the start fails. Reload once -
+      // a reload always asks the server for index.html - and only show the error if the
+      // fresh page fails as well. Without sessionStorage there is no reload, so no loop.
+      var reloadKey = "political-shift-reloaded";
+      function storage(action) {
+        try { return action(window.sessionStorage); } catch (e) { return undefined; }
+      }
+      function failOrReloadOnce(message) {
+        if (storage((s) => s.getItem(reloadKey)) === null && storage((s) => { s.setItem(reloadKey, "1"); return true; })) {
+          location.reload();
+          return;
+        }
+        storage((s) => s.removeItem(reloadKey));
+        alert(message);
+      }
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onerror = () => failOrReloadOnce("Could not load " + loaderUrl);
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          document.querySelector("#unity-progress-full").style.width = 100 * progress + "%";
+        }).then((unityInstance) => {
+          storage((s) => s.removeItem(reloadKey));
+          document.querySelector("#unity-loading").style.display = "none";
+          fullscreenButton.onclick = () => {
+            unityInstance.SetFullscreen(1);
+          };
+#if SHOW_DIAGNOSTICS
+          var diagnostics = document.createElement("button");
+          diagnostics.id = "unity-diagnostics-button";
+          diagnostics.textContent = "Diagnostics";
+          diagnostics.onclick = () => unityDiagnostics.openDiagnosticsDiv(unityInstance.GetMetricsInfo);
+          container.appendChild(diagnostics);
+#endif
+#if DEVELOPMENT_PLAYER
+          var profile = unityProfiler.createButton(unityInstance);
+          profile.id = "unity-profiler-button";
+          container.appendChild(profile);
+#endif
+        }).catch((message) => {
+          failOrReloadOnce(message);
+        });
+      };
+
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

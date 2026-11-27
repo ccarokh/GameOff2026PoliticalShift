@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1450ad367d787e81abc98af08b80832e, type: 3}
+  m_Name: ColaSettings
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Cola.ColaSettings
+  m_CanPrice: 2
+  m_DrinkDelay: 1.2
+  m_EffectSeconds: 60
+  m_EffectSecondsOverride:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  m_RedWeights:
+  - 3
+  - 1
+  - 2
+  - 2
+  - 1
+  - 3
+  m_BlueWeights:
+  - 1
+  - 3
+  - 2
+  - 1
+  - 3
+  - 2
+  m_BoostSpeed: 1.35
+  m_BoostCooldown: 0.6
+  m_UnnoticedView: 0.7
+  m_UnnoticedSuspicion: 0.5
+  m_SlowClock: 0.5
+  m_HiccupView: 1.3
+  m_HiccupSuspicion: 1.5
+  m_HiccupEvery: {x: 2.5, y: 5}
+  m_CrashSpeed: 0.6
+  m_SpikedSway: 3
+  m_SpikedScramble: 0.8

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 415e4d7329d6ae8449722079fe774aff, type: 3}
+  m_Name: CountingSettings
+  m_EditorClassIdentifier: Assembly-CSharp::PoliticalShift.Counting.CountingSettings
+  m_BallotsPerUrn: 10
+  m_NumberFont: {fileID: 11400000, guid: 5c58248353e24aaed89c0924ff25f828, type: 2}
+  m_SpoiledShare: 0.08
+  m_SeenSuspicion: 10
+  m_SeenCooldownSeconds: 10
+  m_HelperPatience: 13
+  m_HelperCountSeconds: 29
+  m_HelperWalkSpeed: 2
+  m_BoughtHelperLead: 5
+  m_BoughtHelperInvalid: 2
+  m_ExposureSuspicion: 15
+  m_WarnSeconds: 3
+  m_WarnRange: 18
+  m_ForgerTellShare: 0.4
+  m_PatrolPerElection: 0.1
+  m_FirstForgerElection: 2
+  m_ForgerReportReward: 25
+  m_ForgerReportSuspicion: 15
+  m_FalseReportSuspicion: 10
+  m_PatrolInterval: {x: 34, y: 55}
+  m_DoorLookSeconds: {x: 4, y: 7}
+  m_SupervisorWalkSpeed: 2.3
+  m_ViewHalfAngle: 60
+  m_ViewRange: 13
+  m_DetectSeconds: 0.7
+  m_DetectDecay: 0.6
+  m_SuspicionPerCatch: 35
+  m_PostalVotes: 50
+  m_PostalEveryMinutes: 30
+  m_PostalGrowthPerElection: 10
+  m_PostalOpponentShare: 0.72
