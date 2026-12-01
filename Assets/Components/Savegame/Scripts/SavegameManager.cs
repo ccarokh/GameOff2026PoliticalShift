@@ -45,7 +45,11 @@ namespace Savegames
             }
             else if (UnityEngine.Application.platform == UnityEngine.RuntimePlatform.WebGLPlayer)
             {
-                m_Service = new PlayerPrefsSavegameService();
+                // The browser's localStorage, not the PlayerPrefs alone: those hang on the page's URL,
+                // and every itch.io upload has a new one (#3702). Without it, as before.
+                m_Service = LocalStorage.IsAvailable
+                    ? new PlayerPrefsSavegameService(new BrowserPrefsBackend(new LocalStorage(), new PlayerPrefsBackend()))
+                    : new PlayerPrefsSavegameService();
             }
             else
             {

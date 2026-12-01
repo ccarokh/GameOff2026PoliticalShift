@@ -35,6 +35,26 @@
       </button>
     </div>
     <script>
+      // #3700: a browser refuses the pointer lock outside a user input - Esc, for one, does not
+      // count - and the promise of requestPointerLock() is rejected. Unity's own cursor lock
+      // leaves that rejection unhandled, and the loader showed it as "An error occurred running
+      // the Unity content" (an alert). It is no error: the game shows "click to play" and a click
+      // takes the pointer. Registered before the loader's handler, this one swallows only
+      // pointer lock refusals and lets every other error through.
+      function isPointerLockRefusal(reason) {
+        if (!reason || typeof reason !== "object") return false;
+        var name = String(reason.name || "");
+        var message = String(reason.message || "");
+        return (name === "NotAllowedError" || name === "SecurityError" || name === "WrongDocumentError")
+          && /lock/i.test(message);
+      }
+      window.addEventListener("unhandledrejection", function (event) {
+        if (isPointerLockRefusal(event.reason)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      });
+
       var container = document.querySelector("#unity-container");
       var canvas = document.querySelector("#unity-canvas");
       var fullscreenButton = document.querySelector("#unity-fullscreen-button");

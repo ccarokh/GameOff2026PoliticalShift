@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using Player;
 using PoliticalShift.BallotMiniGame;
 using PoliticalShift.Shop;
@@ -31,6 +32,10 @@ namespace PoliticalShift.Counting
      * business any more (#3574): the box may be handed in however it was filled. Signing shows
      * a short stamp with what the box brought. The counting HUD (CountingHud) lies over the
      * session.
+     *
+     * While the player sits at the table the figure has no collision (#3703, PlayerPassThrough):
+     * helpers and supervisor walk through it instead of bumping into it. From sitting down until
+     * the camera is back - however the session ends, also when the table goes away meanwhile.
      */
     public class CountingTable : CountingStation
     {
@@ -51,6 +56,9 @@ namespace PoliticalShift.Counting
         /// <summary>Ready-made ballots handed from the pocket to the running session (#3631).</summary>
         private bool m_HoldsPocket;
 
+        /// <summary>The player's figure without collision while sitting here (#3703).</summary>
+        private readonly PlayerPassThrough m_PassThrough = new();
+
         public CountingMiniGameController MiniGame => m_MiniGame;
 
         /// <summary>
@@ -68,6 +76,9 @@ namespace PoliticalShift.Counting
 
         /// <summary>The counting mini game runs right now.</summary>
         public bool IsInSession => m_MiniGame != null && m_MiniGame.IsSessionActive;
+
+        /// <summary>The player's figure has no collision right now (#3703, for tests and probes).</summary>
+        public bool PlayerPassesThrough => m_PassThrough.IsActive;
 
         protected override bool CanUse(UrnCarrier carrier)
         {
@@ -158,6 +169,7 @@ namespace PoliticalShift.Counting
         {
             m_Player = player;
             m_SessionEnded = false;
+            m_PassThrough.Begin(player, Walkers());
 
             yield return player.FocusCamera(m_MiniGame.cameraPoint, m_MiniGame.cameraFieldOfView, m_CameraTransitionDuration);
 
@@ -166,6 +178,7 @@ namespace PoliticalShift.Counting
             {
                 // Seized (or the election ended) while the camera was on the way.
                 yield return player.ReleaseCamera(m_CameraTransitionDuration);
+                m_PassThrough.End();
                 m_Player = null;
                 yield break;
             }
@@ -229,7 +242,35 @@ namespace PoliticalShift.Counting
             }
 
             yield return player.ReleaseCamera(m_CameraTransitionDuration);
+            m_PassThrough.End();
             m_Player = null;
+        }
+
+        /// <summary>The figures walking through the counting room: the helpers and the supervisor (#3703).</summary>
+        private static IEnumerable<Component> Walkers()
+        {
+            CountingCentre centre = Centre;
+            if (centre == null)
+            {
+                yield break;
+            }
+
+            if (centre.Helpers != null)
+            {
+                foreach (CountingHelper helper in centre.Helpers)
+                {
+                    yield return helper;
+                }
+            }
+
+            yield return centre.Supervisor;
+        }
+
+        /// <summary>The session coroutine stops with the table: the figure gets its collision back all the same (#3703).</summary>
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            m_PassThrough.End();
         }
 
         /// <summary>Brightness of the trays against the party colour: the built red and blue trays are this much darker.</summary>

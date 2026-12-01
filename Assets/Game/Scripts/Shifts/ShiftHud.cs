@@ -209,7 +209,7 @@ namespace PoliticalShift.Shifts
             // now, not only the clock's - the overlay only draws the crosshair. The clock writes its
             // own (PromptLine, with the hold bar); for everything else the interactor's line is read.
             string prompt = PromptLine.Length > 0 ? PromptLine : InteractorPrompt(manager);
-            bool busy = quiet || m_CardOpen || ShowFastForward;
+            bool busy = quiet || m_CardOpen || ShowFastForward || PoliticalShift.Shop.ShopScreen.IsAnyOpen; // no line over the shop (#3699)
             ShiftLine kind = busy ? ShiftLine.None
                 : ShiftRules.LineKind(prompt.Length > 0, ShowPunchIn, Guide != DayGuideStep.None, ShowObjective);
             m_LineGroup.alpha = Mathf.MoveTowards(m_LineGroup.alpha, kind != ShiftLine.None ? 1f : 0f, fade);

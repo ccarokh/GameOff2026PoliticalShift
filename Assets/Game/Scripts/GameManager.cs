@@ -200,6 +200,9 @@ public class GameManager : MonoBehaviour
     private bool m_InputEnabledBeforePause = true;
     private bool m_CursorFreeBeforePause;
 
+    /// <summary>On the way to the main menu (#3701): resuming from the pause must not take the pointer again.</summary>
+    private bool m_LeavingForMenu;
+
     /// <summary>The player spawned for this level, null in the main menu.</summary>
     public PlayerController Player { get; private set; }
 
@@ -984,6 +987,13 @@ public class GameManager : MonoBehaviour
 
         Player = Instantiate(m_PlayerPrefab, position, Quaternion.Euler(0f, yaw, 0f));
         Player.name = m_PlayerPrefab.name;
+
+        // The eyes of the figure chosen in the editor (#3698), not the prefab's: the camera has read
+        // its home in Awake, crouching reads it in Start - after this. The capsule stays as it is.
+        if (Player.Camera != null && m_CharacterCatalog != null && Player.TryGetComponent(out CharacterController capsule))
+        {
+            Player.Camera.SetHomeEyeHeight(PlayerCharacter.EyeHeight(m_CharacterCatalog, CharacterFor(m_CharacterCatalog), capsule.height));
+        }
         Player.PauseRequested += OnPlayerPauseRequested;
 
         // The tool slots (the bat in slot 1) belong to this game, not to the generic player of Components.
@@ -1145,9 +1155,11 @@ public class GameManager : MonoBehaviour
             // No election in the menu: the clock waits for the next level.
             Clock.StopClock();
 
-            // The player locked the cursor; the menu needs it back.
+            // The player locked the cursor; the menu needs it back - in the browser too, even
+            // if a lock asked for on the way out only arrives now (#3701).
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            BrowserPointerLock.Release();
             return;
         }
 
@@ -1402,9 +1414,17 @@ public class GameManager : MonoBehaviour
     private void LoadNow(string sceneName)
     {
         // A scene loaded while paused would start with the time still stopped - and one
-        // loaded while sitting still sped up (#3503).
+        // loaded while sitting still sped up (#3503). Bound for the menu, the pointer is let
+        // go instead of taken again (#3701): in the browser the lock the game asks for comes
+        // a moment later, and the menu would then hold it.
+        m_LeavingForMenu = sceneName == m_MainMenuSceneName;
         SetPaused(false);
+        m_LeavingForMenu = false;
         Speed.Reset();
+        if (sceneName == m_MainMenuSceneName)
+        {
+            BrowserPointerLock.Release();
+        }
 
         // Another level: the cursor stays captured on the way, so the browser keeps the
         // pointer lock the click on the button took (#3527). The menu frees it itself.
@@ -1472,7 +1492,7 @@ public class GameManager : MonoBehaviour
             else
             {
                 Player.InputEnabled = m_InputEnabledBeforePause;
-                Player.SetCursorLocked(!m_CursorFreeBeforePause);
+                Player.SetCursorLocked(!m_CursorFreeBeforePause && !m_LeavingForMenu);
             }
         }
 

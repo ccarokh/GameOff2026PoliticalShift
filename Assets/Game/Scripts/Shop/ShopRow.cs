@@ -168,6 +168,7 @@ namespace PoliticalShift.Shop
             Style(m_Description, MenuLook.Body, 22, MenuLook.TextSoft);
             Style(m_Price, MenuLook.Heavy, 30, HudColors.Paper);
             Style(m_BuyLabel, MenuLook.Heavy, 24, HudColors.Ink);
+            FitToLook();
 
             if (m_Buy != null && m_Buy.targetGraphic is Image button)
             {
@@ -236,6 +237,49 @@ namespace PoliticalShift.Shop
                 PurchaseResult.ComingSoon or PurchaseResult.Locked => MenuLook.LockInk,
                 _ => HudColors.RedText,
             };
+        }
+
+        /// <summary>
+        /// The row as the look's fonts need it (#3699): the prefab was laid out for smaller ones, so with
+        /// a two-line description the name got less than its line and UI.Text (Truncate) drew nothing.
+        /// The name keeps one full line and never vanishes, the row grows to the name plus two
+        /// description lines at full size; a longer description still shrinks (best fit).
+        /// </summary>
+        public void FitToLook()
+        {
+            if (m_Title == null || m_Description == null)
+            {
+                return;
+            }
+
+            float nameLine = LineHeight(m_Title, m_Title.fontSize);
+            m_Title.verticalOverflow = VerticalWrapMode.Overflow;
+            LayoutElement name = m_Title.GetComponent<LayoutElement>();
+            if (name == null)
+            {
+                name = m_Title.gameObject.AddComponent<LayoutElement>();
+            }
+
+            name.minHeight = Mathf.Max(name.minHeight, nameLine);
+
+            m_Description.resizeTextMaxSize = Mathf.Max(m_Description.resizeTextMaxSize, m_Description.fontSize);
+            float descriptionLines = 2f * LineHeight(m_Description, m_Description.resizeTextMaxSize);
+
+            if (TryGetComponent(out LayoutElement row) && TryGetComponent(out HorizontalLayoutGroup layout))
+            {
+                row.preferredHeight = Mathf.Max(row.preferredHeight, Mathf.Ceil(layout.padding.vertical + name.minHeight + descriptionLines));
+            }
+        }
+
+        /// <summary>The height of one line of <paramref name="text"/> at <paramref name="size"/>, in canvas units.</summary>
+        public static float LineHeight(Text text, int size)
+        {
+            TextGenerationSettings settings = text.GetGenerationSettings(new Vector2(10000f, 0f));
+            settings.fontSize = size;
+            settings.resizeTextForBestFit = false;
+            settings.scaleFactor = 1f;
+            settings.verticalOverflow = VerticalWrapMode.Overflow;
+            return Mathf.Ceil(text.cachedTextGeneratorForLayout.GetPreferredHeight("\u00C4g", settings));
         }
 
         private static void Style(Text text, Font font, int size, Color color)

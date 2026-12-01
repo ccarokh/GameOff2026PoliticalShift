@@ -919,6 +919,12 @@ namespace PoliticalShift.Hud
                 return false;
             }
 
+            // The shop fills the view with its own header (balance) - the bug would lie on it (#3699).
+            if (PoliticalShift.Shop.ShopScreen.IsAnyOpen)
+            {
+                return false;
+            }
+
             PlayerCamera playerCamera = m_Player.Camera;
             return playerCamera == null || playerCamera.FadeAlpha < 0.5f;
         }

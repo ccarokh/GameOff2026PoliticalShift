@@ -68,7 +68,11 @@ namespace Settings
         {
             if (Application.platform == RuntimePlatform.WebGLPlayer && FolderOverride == null)
             {
-                return new PlayerPrefsSettingsStore();
+                // The browser's localStorage, which does not hang on the page's URL like the
+                // PlayerPrefs do (#3702); without it, as before.
+                return Savegames.LocalStorage.IsAvailable
+                    ? new BrowserSettingsStore(new Savegames.LocalStorage(), new PlayerPrefsSettingsStore())
+                    : new PlayerPrefsSettingsStore();
             }
 
             var store = new FileSettingsStore(Path.Combine(FolderOverride ?? Application.persistentDataPath, FileNameFor(Application.isEditor)));
@@ -134,6 +138,107 @@ namespace Settings
         public override void DeleteKey(string key) => PlayerPrefs.DeleteKey(key);
 
         public override void Save() => PlayerPrefs.Save();
+    }
+
+    /// <summary>
+    /// The settings in the browser's storage under "Settings.&lt;key&gt;" as invariant text (#3702).
+    /// A key it does not have is read from <paramref name="fallback"/> (the PlayerPrefs this page
+    /// wrote before), and a write it refuses goes there - then it behaves as before.
+    /// </summary>
+    public class BrowserSettingsStore : SettingsStore
+    {
+        private const string KeyPrefix = "Settings.";
+        private readonly Savegames.IBrowserStorage m_Storage;
+        private readonly SettingsStore m_Fallback;
+        private bool m_FallbackChanged;
+
+        public BrowserSettingsStore(Savegames.IBrowserStorage storage, SettingsStore fallback)
+        {
+            m_Storage = storage ?? throw new ArgumentNullException(nameof(storage));
+            m_Fallback = fallback ?? new PlayerPrefsSettingsStore();
+        }
+
+        public override bool HasKey(string key) => m_Storage.TryGet(KeyPrefix + key, out _) || m_Fallback.HasKey(key);
+
+        public override int GetInt(string key, int fallback)
+        {
+            if (m_Storage.TryGet(KeyPrefix + key, out string text))
+            {
+                return int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : fallback;
+            }
+
+            return m_Fallback.GetInt(key, fallback);
+        }
+
+        public override float GetFloat(string key, float fallback)
+        {
+            if (m_Storage.TryGet(KeyPrefix + key, out string text))
+            {
+                return float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) ? value : fallback;
+            }
+
+            return m_Fallback.GetFloat(key, fallback);
+        }
+
+        public override string GetString(string key, string fallback)
+        {
+            return m_Storage.TryGet(KeyPrefix + key, out string text) ? text : m_Fallback.GetString(key, fallback);
+        }
+
+        public override void SetInt(string key, int value)
+        {
+            if (!Store(key, value.ToString(CultureInfo.InvariantCulture)))
+            {
+                m_Fallback.SetInt(key, value);
+            }
+        }
+
+        public override void SetFloat(string key, float value)
+        {
+            if (!Store(key, value.ToString("R", CultureInfo.InvariantCulture)))
+            {
+                m_Fallback.SetFloat(key, value);
+            }
+        }
+
+        public override void SetString(string key, string value)
+        {
+            if (!Store(key, value ?? string.Empty))
+            {
+                m_Fallback.SetString(key, value);
+            }
+        }
+
+        public override void DeleteKey(string key)
+        {
+            m_Storage.Delete(KeyPrefix + key);
+            if (m_Fallback.HasKey(key))
+            {
+                m_Fallback.DeleteKey(key);
+                m_FallbackChanged = true;
+            }
+        }
+
+        public override void Save()
+        {
+            if (m_FallbackChanged)
+            {
+                m_FallbackChanged = false;
+                m_Fallback.Save();
+            }
+        }
+
+        /// <summary>True if the browser took it; false = the caller writes it to the fallback.</summary>
+        private bool Store(string key, string text)
+        {
+            if (m_Storage.TrySet(KeyPrefix + key, text))
+            {
+                return true;
+            }
+
+            m_FallbackChanged = true;
+            return false;
+        }
     }
 
     /// <summary>

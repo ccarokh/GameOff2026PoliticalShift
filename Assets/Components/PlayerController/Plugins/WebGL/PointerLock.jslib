@@ -10,7 +10,10 @@ var BrowserPointerLockPlugin = {
         installed: false,
         armedPointer: false,
         armedKey: false,
-        requested: false
+        requested: false,
+        // Counts the game's direct requests and its exits (#3701): a direct request the game
+        // gave up on before the browser answered must not hold the pointer afterwards.
+        directToken: 0
     },
 
     BrowserPointerLock_Install: function () {
@@ -78,16 +81,40 @@ var BrowserPointerLockPlugin = {
             return;
         }
 
+        // The browser answers later. If the game let go in the meantime (Exit, e.g. on the way
+        // to the main menu), a lock that still comes is given back at once (#3701).
+        var state = BrowserPointerLockState;
+        var token = ++state.directToken;
+        var settled = false;
+        var settle = function () {
+            if (settled) {
+                return;
+            }
+
+            settled = true;
+            document.removeEventListener('pointerlockchange', settle);
+            document.removeEventListener('pointerlockerror', settle);
+            if (state.directToken !== token && document.pointerLockElement === canvas && document.exitPointerLock) {
+                document.exitPointerLock();
+            }
+        };
+
         try {
             var result = canvas.requestPointerLock();
-            if (result && typeof result.catch === 'function') {
-                result.catch(function () {});
+            if (result && typeof result.then === 'function') {
+                result.then(settle, function () { settle(); });
+            } else {
+                // Browsers without the promise answer with one of these events.
+                document.addEventListener('pointerlockchange', settle);
+                document.addEventListener('pointerlockerror', settle);
             }
         } catch (e) {
         }
     },
 
     BrowserPointerLock_Exit: function () {
+        // Also cancels a direct request still waiting for the browser's answer (#3701).
+        BrowserPointerLockState.directToken++;
         if (document.pointerLockElement && document.exitPointerLock) {
             document.exitPointerLock();
         }

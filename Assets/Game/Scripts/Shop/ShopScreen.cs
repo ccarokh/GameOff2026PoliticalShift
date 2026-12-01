@@ -151,6 +151,14 @@ namespace PoliticalShift.Shop
 
         public bool IsOpen => gameObject.activeSelf;
 
+        /// <summary>
+        /// Whether a shop screen is up right now (#3699): the HUD's score bug and the line at the
+        /// bottom step aside for it instead of lying over its header and its rows.
+        /// </summary>
+        public static bool IsAnyOpen => s_OpenScreens > 0;
+
+        private static int s_OpenScreens;
+
         /// <summary>The category of the open tab.</summary>
         public ShopCategory ActiveCategory => m_Tabs.Length > 0 ? m_Tabs[m_ActiveTab].Category : ShopCategory.Upgrade;
 
@@ -171,8 +179,15 @@ namespace PoliticalShift.Shop
             }
         }
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetOpenScreens()
+        {
+            s_OpenScreens = 0;
+        }
+
         private void OnEnable()
         {
+            s_OpenScreens++;
             m_HudTexts = new HudTexts();
             m_HudTexts.Changed += Refresh;
             m_BalanceMoneyFormat.StringChanged += OnBalanceFormatChanged;
@@ -203,6 +218,7 @@ namespace PoliticalShift.Shop
 
         private void OnDisable()
         {
+            s_OpenScreens = Mathf.Max(0, s_OpenScreens - 1);
             m_BalanceMoneyFormat.StringChanged -= OnBalanceFormatChanged;
             m_BuyText.StringChanged -= OnBuyTextChanged;
             m_OwnedText.StringChanged -= OnOwnedTextChanged;
@@ -572,8 +588,19 @@ namespace PoliticalShift.Shop
 
             if (m_RowTemplate != null)
             {
+                float before = RowHeight(m_RowTemplate);
                 m_RowTemplate.ApplyLook();
+
+                // The rows grew to the look's fonts (#3699): show as many as fit where the
+                // prefab's VisibleRows did, the rest scrolls - they must not run into the back button.
+                float spacing = m_List != null && m_List.TryGetComponent(out VerticalLayoutGroup list) ? list.spacing : 0f;
+                m_VisibleRows = ShopAvailability.RowsThatFit(m_VisibleRows, before, RowHeight(m_RowTemplate), spacing);
             }
+        }
+
+        private static float RowHeight(ShopRow row)
+        {
+            return row.TryGetComponent(out LayoutElement layout) ? layout.preferredHeight : 0f;
         }
 
         private void OnBuy(ShopItem item)

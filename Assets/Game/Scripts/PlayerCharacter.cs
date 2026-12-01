@@ -600,6 +600,46 @@ public class PlayerCharacter
         return first;
     }
 
+    /// <summary>How far the eye stays under the top of the capsule (#3698): the head must not stick out.</summary>
+    public const float EyeBelowCapsuleTop = 0.03f;
+
+    /// <summary>
+    /// The eye height over the floor of the smallest size the editor offers (#3698), in metres:
+    /// a person of about 1.50 m. The player's origin is at his feet and the camera sits exactly
+    /// this high (measured; the doors are 2.10 m) - tune it here.
+    /// </summary>
+    public const float SmallestEyeHeight = 1.40f;
+
+    /// <summary>
+    /// The eye height of the tallest size (#3698): a person of about 1.95 m - tune it here. The
+    /// capsule still caps it (EyeBelowCapsuleTop under its top).
+    /// </summary>
+    public const float TallestEyeHeight = 1.83f;
+
+    /// <summary>
+    /// The height of the eyes of <paramref name="character"/> (#3698): from SmallestEyeHeight to
+    /// TallestEyeHeight in a straight line over the height chosen in the editor - the player
+    /// camera's home, so a small figure looks from lower down and a tall one from higher up.
+    /// Only the size counts, not where a face's eyes sit (a hat pushes them down by up to some
+    /// 13 cm): the view should not drop with a cap. The mirror fits its figure to the camera
+    /// anyway. Kept inside a capsule of <paramref name="capsuleHeight"/>.
+    /// </summary>
+    public static float EyeHeight(CharacterPartCatalog catalog, PlayerCharacter character, float capsuleHeight)
+    {
+        return EyeHeightOf(character.Build(catalog).BodyScale.y, catalog.HeightRange, capsuleHeight);
+    }
+
+    /// <summary>
+    /// The eye height of a figure of <paramref name="heightScale"/> within the editor's
+    /// <paramref name="heightRange"/>, inside the capsule (#3698, pure rule).
+    /// </summary>
+    public static float EyeHeightOf(float heightScale, Vector2 heightRange, float capsuleHeight)
+    {
+        float size = Mathf.InverseLerp(heightRange.x, heightRange.y, heightScale);
+        float eye = Mathf.Lerp(SmallestEyeHeight, TallestEyeHeight, size);
+        return Mathf.Clamp(eye, capsuleHeight * 0.5f, capsuleHeight - EyeBelowCapsuleTop);
+    }
+
     /// <summary>The look the player wears right now (LookOf the current outfit).</summary>
     public static CharacterGenome CurrentLook(CharacterPartCatalog catalog)
     {

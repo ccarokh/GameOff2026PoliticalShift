@@ -104,5 +104,22 @@ namespace PoliticalShift.Shop
             int last = System.Math.Max(0, count - System.Math.Max(1, visible));
             return System.Math.Min(System.Math.Max(0, first), last);
         }
+
+        /// <summary>
+        /// How many rows of <paramref name="newHeight"/> fit where <paramref name="visible"/> rows of
+        /// <paramref name="oldHeight"/> stood, <paramref name="spacing"/> between them (#3699) - at least one,
+        /// never more than before.
+        /// </summary>
+        public static int RowsThatFit(int visible, float oldHeight, float newHeight, float spacing)
+        {
+            if (visible < 1 || oldHeight <= 0f || newHeight <= oldHeight)
+            {
+                return visible;
+            }
+
+            float room = visible * oldHeight + (visible - 1) * spacing;
+            int fit = (int)System.Math.Floor((room + spacing) / (newHeight + spacing) + 0.0001f);
+            return System.Math.Max(1, System.Math.Min(visible, fit));
+        }
     }
 }

@@ -214,4 +214,62 @@ public class PlayerCharacterTests
             Assert.IsTrue(choice >= 0 && choice < PlayerCharacter.OptionCount(m_Catalog, feature), $"{feature}: {choice}");
         }
     }
+
+    // ---- The camera's eye height follows the chosen size (#3698) ----
+
+    private const float CapsuleHeight = 1.8f;
+    private static readonly Vector2 Sizes = new(0.95f, 1.15f);
+
+    private float EyeHeightWithSize(int seed, int size)
+    {
+        PlayerCharacter character = PlayerCharacter.Random(seed, m_Catalog);
+        character.Choices[(int)PlayerFeature.Height] = size;
+        return PlayerCharacter.EyeHeight(m_Catalog, character, CapsuleHeight);
+    }
+
+    [Test]
+    public void TheEyeHeight_RunsFromTheSmallestToTheTallestSize()
+    {
+        const float roomy = 2.5f; // a capsule that caps nothing
+        Assert.AreEqual(PlayerCharacter.SmallestEyeHeight, PlayerCharacter.EyeHeightOf(0.95f, Sizes, roomy), 1e-5f);
+        Assert.AreEqual(PlayerCharacter.TallestEyeHeight, PlayerCharacter.EyeHeightOf(1.15f, Sizes, roomy), 1e-5f);
+        float half = (PlayerCharacter.SmallestEyeHeight + PlayerCharacter.TallestEyeHeight) * 0.5f;
+        Assert.AreEqual(half, PlayerCharacter.EyeHeightOf(1.05f, Sizes, roomy), 1e-5f, "a straight line");
+        Assert.AreEqual(PlayerCharacter.TallestEyeHeight, PlayerCharacter.EyeHeightOf(1.3f, Sizes, roomy), 1e-5f, "never past the tallest");
+    }
+
+    [Test]
+    public void TheEyeHeight_StaysInsideTheCapsule()
+    {
+        Assert.AreEqual(1.5f - PlayerCharacter.EyeBelowCapsuleTop, PlayerCharacter.EyeHeightOf(1.15f, Sizes, 1.5f), 1e-5f, "under the top");
+        Assert.AreEqual(3f * 0.5f, PlayerCharacter.EyeHeightOf(0.95f, Sizes, 3f), 1e-5f, "not below the middle");
+    }
+
+    [Test]
+    public void TheMiddleSize_LooksFromHalfwayBetweenTheSmallestAndTheTallest()
+    {
+        int middle = PlayerCharacter.SizeSteps / 2;
+        float half = Mathf.Min((PlayerCharacter.SmallestEyeHeight + PlayerCharacter.TallestEyeHeight) * 0.5f, CapsuleHeight - PlayerCharacter.EyeBelowCapsuleTop);
+        for (int seed = 1; seed <= 20; seed++)
+        {
+            Assert.AreEqual(half, EyeHeightWithSize(seed, middle), 0.01f, $"seed {seed}");
+        }
+    }
+
+    [Test]
+    public void ASmallFigure_LooksFromLowerDown_ATallOneFromHigherUp()
+    {
+        for (int seed = 1; seed <= 20; seed++)
+        {
+            float low = EyeHeightWithSize(seed, 0);
+            float middle = EyeHeightWithSize(seed, PlayerCharacter.SizeSteps / 2);
+            float high = EyeHeightWithSize(seed, PlayerCharacter.SizeSteps - 1);
+            Assert.Less(low, middle, $"seed {seed}");
+            Assert.Less(middle, high, $"seed {seed}");
+            Assert.Greater(high - low, 0.2f, $"seed {seed}: {low:F3} .. {high:F3}");
+            Assert.AreEqual(PlayerCharacter.SmallestEyeHeight, low, 0.01f, $"seed {seed}");
+            Assert.AreEqual(Mathf.Min(PlayerCharacter.TallestEyeHeight, CapsuleHeight - PlayerCharacter.EyeBelowCapsuleTop), high, 0.01f, $"seed {seed}");
+            Assert.LessOrEqual(high, CapsuleHeight - PlayerCharacter.EyeBelowCapsuleTop + 1e-5f, $"seed {seed}");
+        }
+    }
 }

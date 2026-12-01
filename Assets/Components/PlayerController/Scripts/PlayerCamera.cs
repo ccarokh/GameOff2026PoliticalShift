@@ -164,6 +164,20 @@ namespace Player
             transform.localRotation = Quaternion.Euler(m_Pitch, 0f, 0f);
         }
 
+        /// <summary>
+        /// Moves the eye's home height (m above the player's origin), e.g. to the eyes of the
+        /// figure the player chose (#3698). Applied at once unless the view belongs to something
+        /// else (FocusOn) - then on the way back, like EyeDrop.
+        /// </summary>
+        public void SetHomeEyeHeight(float eyeHeight)
+        {
+            m_HomeLocalPosition.y = eyeHeight;
+            if (!IsFocused && m_FocusRoutine == null)
+            {
+                transform.localPosition = HomeLocalPosition;
+            }
+        }
+
         /// <summary>Sets the view tilt directly, e.g. to look straight ahead after a teleport.</summary>
         public void SetPitch(float pitch)
         {
