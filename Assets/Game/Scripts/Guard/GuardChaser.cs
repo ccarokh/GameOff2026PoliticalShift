@@ -37,6 +37,12 @@ namespace PoliticalShift.Guard
         private static readonly List<GuardChaser> s_Chasing = new();
 
         private readonly List<Vector3> m_Path = new();
+
+        /// <summary>The way found reaches its target; else it only comes near (#3687).</summary>
+        private bool m_PathReaches;
+
+        /// <summary>Seconds without any way to walk (#3687).</summary>
+        private float m_Stuck;
         private GuardChaseSettings m_Settings;
         private GuardSight m_Sight;
         private GuardChase m_Chase;
@@ -254,6 +260,44 @@ namespace PoliticalShift.Guard
 
             Vector3 next = Move(m_Home, m_ReturnSpeed);
             Face(next);
+
+            // No way back over the NavMesh for a while (#3687): back at his post once the player
+            // doesn't see him - he must not stand about forever, and never walk through a wall.
+            if (GuardPathRules.SetsHome(m_Stuck, SeenByPlayer()))
+            {
+                transform.position = m_Home;
+                transform.rotation = m_HomeFacing;
+                m_Path.Clear();
+                m_Stuck = 0f;
+            }
+        }
+
+        /// <summary>Whether the player could see him now: in the view, nothing in between.</summary>
+        private bool SeenByPlayer()
+        {
+            GameManager manager = GameManager.Instance;
+            Camera view = manager != null && manager.Player != null && manager.Player.Camera != null ? manager.Player.Camera.ViewCamera : null;
+            if (view == null)
+            {
+                return false;
+            }
+
+            Vector3 head = transform.position + Vector3.up * 1.6f;
+            Vector3 seen = view.WorldToViewportPoint(head);
+            if (seen.z <= 0f || seen.x < -0.1f || seen.x > 1.1f || seen.y < -0.1f || seen.y > 1.1f)
+            {
+                return false;
+            }
+
+            foreach (RaycastHit hit in Physics.RaycastAll(view.transform.position, head - view.transform.position, Vector3.Distance(view.transform.position, head), ~0, QueryTriggerInteraction.Ignore))
+            {
+                if (!hit.collider.transform.IsChildOf(transform) && hit.collider.GetComponentInParent<Player.PlayerController>() == null && hit.collider.attachedRigidbody == null)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         private void Finish(ChaseEnd end)
@@ -274,13 +318,22 @@ namespace PoliticalShift.Guard
         private Vector3 Move(Vector3 target, float speed)
         {
             m_RepathIn -= Time.deltaTime;
-            if (m_Path.Count == 0 || m_RepathIn <= 0f || Flat(target - m_PathTarget).sqrMagnitude > 0.25f)
+            // Without any way he tries again in the usual rhythm, not every frame (#3687).
+            if ((m_Path.Count == 0 && m_PathReaches) || m_RepathIn <= 0f || Flat(target - m_PathTarget).sqrMagnitude > 0.25f)
             {
                 m_RepathIn = RepathSeconds;
                 m_PathTarget = target;
                 FindPath(target);
             }
 
+            if (m_Path.Count == 0)
+            {
+                // No way over the NavMesh (#3687): he stands - never straight through a wall.
+                m_Stuck += Time.deltaTime;
+                return target;
+            }
+
+            m_Stuck = 0f;
             Vector3 next = m_Path[0];
             next.y = transform.position.y;
             Vector3 to = next - transform.position;
@@ -289,7 +342,9 @@ namespace PoliticalShift.Guard
             {
                 transform.position = next;
                 m_Path.RemoveAt(0);
-                if (m_Path.Count == 0)
+
+                // At the end of the way: the last bit to the target only if the way reached it.
+                if (m_Path.Count == 0 && m_PathReaches && GuardPathRules.TakesLastStep(true, Flat(target - next).magnitude))
                 {
                     m_Path.Add(target);
                 }
@@ -302,34 +357,46 @@ namespace PoliticalShift.Guard
             return next;
         }
 
-        /// <summary>The way to <paramref name="target"/> over the NavMesh; straight at it if there is none.</summary>
+        /// <summary>The way to <paramref name="target"/> over the NavMesh (#3687: never straight through a wall).</summary>
         private void FindPath(Vector3 target)
         {
-            m_Path.Clear();
-            Vector3 from = transform.position;
+            m_PathReaches = PlanPath(transform.position, target, m_Path);
+        }
+
+        /// <summary>
+        /// The way from <paramref name="from"/> to <paramref name="target"/> over the NavMesh, its
+        /// corners into <paramref name="corners"/> (#3687). True if it reaches the target. A way that
+        /// only gets close (the NavMesh doesn't connect) ends at its nearest point; without any way
+        /// the list stays empty and he stands. Before, he walked straight at the target then - and
+        /// after any way the last bit - through whatever wall was in between.
+        /// </summary>
+        public static bool PlanPath(Vector3 from, Vector3 target, List<Vector3> corners)
+        {
+            corners.Clear();
             if (NavMesh.SamplePosition(from, out NavMeshHit fromHit, 1.5f, NavMesh.AllAreas))
             {
                 from = fromHit.position;
             }
 
             Vector3 to = target;
-            if (NavMesh.SamplePosition(to, out NavMeshHit toHit, 1.5f, NavMesh.AllAreas))
+            bool onMesh = NavMesh.SamplePosition(to, out NavMeshHit toHit, 1.5f, NavMesh.AllAreas);
+            if (onMesh)
             {
                 to = toHit.position;
             }
 
             var path = new NavMeshPath();
-            if (NavMesh.CalculatePath(from, to, NavMesh.AllAreas, path) && path.corners.Length > 1)
+            if (onMesh && NavMesh.CalculatePath(from, to, NavMesh.AllAreas, path) && path.status != NavMeshPathStatus.PathInvalid && path.corners.Length > 1)
             {
                 for (int i = 1; i < path.corners.Length; i++)
                 {
-                    m_Path.Add(path.corners[i]);
+                    corners.Add(path.corners[i]);
                 }
 
-                return;
+                return path.status == NavMeshPathStatus.PathComplete;
             }
 
-            m_Path.Add(target);
+            return false;
         }
 
         private void Face(Vector3 point)
@@ -350,5 +417,21 @@ namespace PoliticalShift.Guard
         }
 
         private static Vector3 Flat(Vector3 v) => new(v.x, 0f, v.z);
+    }
+
+    /// <summary>When a guard may take a straight step off the NavMesh's way, and when he is set back at his post (#3687). Pure C#: GuardPathTests.</summary>
+    public static class GuardPathRules
+    {
+        /// <summary>The most the target may lie beyond the end of a way that reaches it (m): what NavMesh.SamplePosition moved it, never through a wall.</summary>
+        public const float LastStep = 0.6f;
+
+        /// <summary>Seconds without any way back before he is set at his post - unseen.</summary>
+        public const float StuckSeconds = 2f;
+
+        /// <summary>Whether he walks the last bit straight to the target after the way: only after a way that reaches it, and only a short bit.</summary>
+        public static bool TakesLastStep(bool reaches, float gap) => reaches && gap <= LastStep;
+
+        /// <summary>Whether he is set at his post: no way back for a while, and the player doesn't see it.</summary>
+        public static bool SetsHome(float stuckSeconds, bool seenByPlayer) => stuckSeconds >= StuckSeconds && !seenByPlayer;
     }
 }

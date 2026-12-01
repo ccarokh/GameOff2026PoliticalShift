@@ -57,6 +57,9 @@ namespace PoliticalShift.Guard
 
         private GuardSight m_View;
         private GuardChaser m_Chaser;
+
+        /// <summary>What the player attacked with when the chase began (#3677): he takes it when he grabs them.</summary>
+        private PoliticalShift.Tools.PlayerAttack m_ChaseWeapon;
         private GuardHearing m_Hearing;
         private float m_BaseYaw;
         private float m_Seconds;
@@ -199,17 +202,21 @@ namespace PoliticalShift.Guard
 
         #region Private Methods
 
-        /// <summary>The player hit somebody with a weapon (PlayerWeapons.VoterAttacked, hammer or water pistol): in his view he goes after them (#3539).</summary>
-        private void OnPlayerAttack(PoliticalShift.Voters.VoterNpc victim, PoliticalShift.Voters.HitReaction reaction, Vector3 playerEye)
+        /// <summary>
+        /// The player hit somebody with a weapon (PlayerWeapons.VoterAttacked): in his view he goes
+        /// after them (#3539) - whatever the hit did to the voter (#3658, GuardChaseRules.ChasesSeenAttack).
+        /// </summary>
+        private void OnPlayerAttack(PoliticalShift.Voters.VoterNpc victim, PoliticalShift.Voters.HitReaction reaction, Vector3 playerEye,
+            PoliticalShift.Tools.PlayerAttack attack)
         {
             GameManager manager = GameManager.Instance;
-            if (!IsWatching || reaction == PoliticalShift.Voters.HitReaction.Ignored || manager.Player == null
-                || manager.IsArrested || !m_View.Contains(manager.Player.transform.position))
+            if (manager == null || manager.Player == null
+                || !GuardChaseRules.ChasesSeenAttack(IsWatching, manager.IsArrested, m_View.Contains(manager.Player.transform.position)))
             {
                 return;
             }
 
-            ChaseAttacker(manager);
+            ChaseAttacker(manager, attack);
         }
 
         /// <summary>
@@ -226,20 +233,23 @@ namespace PoliticalShift.Guard
             }
 
             // Hit himself, he stumbles and is startled before he can grab the one next to him (#3612).
-            ChaseAttacker(manager, GuardChaseRules.HoldAfterAttack(attack, m_Chaser != null ? m_Chaser.Settings : null));
+            ChaseAttacker(manager, attack, GuardChaseRules.HoldAfterAttack(attack, m_Chaser != null ? m_Chaser.Settings : null));
         }
 
         /// <summary>
         /// He saw an attack (or was hit himself): he calls out and runs after the player (#3539).
         /// The taser comes when he grabs them; if they get away he walks back to his post. Already
         /// after them: nothing more. On his night round he can't leave it: the taser at once, as before.
+        /// He keeps <paramref name="weapon"/> in mind: when the taser lands he takes it (#3677).
         /// </summary>
-        private void ChaseAttacker(GameManager manager, float holdSeconds = 0f)
+        private void ChaseAttacker(GameManager manager, PoliticalShift.Tools.PlayerAttack weapon, float holdSeconds = 0f)
         {
             if (m_Chaser != null && m_Chaser.IsChasing)
             {
                 return;
             }
+
+            m_ChaseWeapon = weapon;
 
             // The chase has him now, not the noise (#3577).
             if (m_Hearing != null)
@@ -252,7 +262,7 @@ namespace PoliticalShift.Guard
                 return;
             }
 
-            if (GuardPenalty.Taser(manager))
+            if (GuardPenalty.Taser(manager, weapon))
             {
                 Catches++;
             }
@@ -261,7 +271,7 @@ namespace PoliticalShift.Guard
         /// <summary>He grabbed the player: the taser, then back to his post.</summary>
         private void OnChaseCaught()
         {
-            if (GuardPenalty.Taser(GameManager.Instance))
+            if (GuardPenalty.Taser(GameManager.Instance, m_ChaseWeapon))
             {
                 Catches++;
             }

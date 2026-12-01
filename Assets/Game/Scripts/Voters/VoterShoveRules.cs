@@ -16,9 +16,17 @@ namespace PoliticalShift.Voters
         [Min(0.1f)]
         public float BlockWindowSeconds = 5f;
 
-        [Tooltip("Shove after the player stood in the way this long without a break. 0 = only the count rule.")]
+        [Tooltip("Shove after the player was in the way this long without a break, also walking about. 0 = only the count rule.")]
         [Min(0f)]
         public float BlockedSecondsToShove = 1f;
+
+        [Tooltip("Shove a player who stays in the way - standing, or walking along or into the voter's way, not across it - after this long (s) without a break (#3642). 0 = only the rules above.")]
+        [Min(0f)]
+        public float InWaySecondsToShove = 0.35f;
+
+        [Tooltip("The player crosses the voter's way - and is not shoved that quickly - while he really moves across it faster than this (m/s) (#3642).")]
+        [Min(0f)]
+        public float CrossingSpeed = 0.8f;
 
         [Tooltip("A block only counts after it lasted this long (s) - brushing past is no block.")]
         [Min(0f)]
@@ -52,9 +60,9 @@ namespace PoliticalShift.Voters
         [Min(0f)]
         public float ShoveDistance = 1f;
 
-        [Tooltip("Seconds the shove takes.")]
+        [Tooltip("Seconds the shove takes - eased out, so it starts with a jolt.")]
         [Min(0.01f)]
-        public float ShoveSeconds = 0.25f;
+        public float ShoveSeconds = 0.18f;
 
         [Tooltip("Seconds after a shove before the same voter counts blocks again.")]
         [Min(0f)]
@@ -67,6 +75,10 @@ namespace PoliticalShift.Voters
      * the way BlocksToShove times within BlockWindowSeconds, or BlockedSecondsToShove in one
      * go. A block counts once it lasted MinBlockSeconds, and gaps shorter than GapSeconds
      * don't end it - so the jitter of the crowd avoidance neither inflates nor resets it.
+     *
+     * A player who stays in the way - standing, or walking along or into the voter's way while
+     * he blocks it - is shoved much sooner, after InWaySecondsToShove (#3642). Crossing the
+     * voter's way, he keeps to the rules above. Short gaps don't end staying in the way either.
      * Pure C#, no Unity objects: tested in VoterShoveRulesTests.
      */
     public sealed class PlayerBlockTracker
@@ -76,13 +88,42 @@ namespace PoliticalShift.Voters
         private bool m_Counted;
         private float m_BlockStart;
         private float m_LastBlocked;
+        private bool m_InWay;
+        private float m_InWayStart;
+        private float m_LastInWay;
 
         /// <summary>Number of blocks currently in the window.</summary>
         public int Blocks => m_CountedAt.Count;
 
-        /// <summary>Feeds one frame: <paramref name="blocked"/> at time <paramref name="now"/> (s). True = shove now.</summary>
-        public bool Update(bool blocked, float now, VoterShoveSettings settings)
+        /// <summary>Feeds one frame: <paramref name="blocked"/> at time <paramref name="now"/> (s), the player moving. True = shove now.</summary>
+        public bool Update(bool blocked, float now, VoterShoveSettings settings) => Update(blocked, false, now, settings);
+
+        /// <summary>
+        /// Feeds one frame: <paramref name="blocked"/>, and whether the player stays in the way
+        /// rather than crossing it (<paramref name="playerInWay"/>), at time <paramref name="now"/> (s). True = shove now.
+        /// </summary>
+        public bool Update(bool blocked, bool playerInWay, float now, VoterShoveSettings settings)
         {
+            // Staying in the way (#3642): its own, much shorter clock.
+            bool inWay = blocked && playerInWay;
+            if (inWay)
+            {
+                if (!m_InWay)
+                {
+                    m_InWay = true;
+                    m_InWayStart = now;
+                }
+
+                m_LastInWay = now;
+            }
+            else if (m_InWay && now - m_LastInWay >= settings.GapSeconds)
+            {
+                m_InWay = false;
+            }
+
+            bool inWayTooLong = settings.InWaySecondsToShove > 0f && m_InWay && inWay
+                                && now - m_InWayStart >= settings.InWaySecondsToShove;
+
             if (blocked)
             {
                 if (!m_InBlock)
@@ -113,7 +154,7 @@ namespace PoliticalShift.Voters
             bool tooOften = settings.BlocksToShove > 0 && m_CountedAt.Count >= settings.BlocksToShove;
             bool tooLong = settings.BlockedSecondsToShove > 0f && m_InBlock && blocked
                            && now - m_BlockStart >= settings.BlockedSecondsToShove;
-            return tooOften || tooLong;
+            return tooOften || tooLong || inWayTooLong;
         }
 
         /// <summary>Forgets all blocks, e.g. after a shove.</summary>
@@ -122,12 +163,31 @@ namespace PoliticalShift.Voters
             m_CountedAt.Clear();
             m_InBlock = false;
             m_Counted = false;
+            m_InWay = false;
         }
     }
 
     /// <summary>The geometry and the conditions of a shove (#3499).</summary>
     public static class VoterShoveRules
     {
+        /// <summary>
+        /// Whether the player stays in the voter's way rather than crossing it (#3642): his real
+        /// speed across the voter's walking direction is below <paramref name="crossingSpeed"/> -
+        /// standing, or walking along the way or into the voter, stays in the way.
+        /// </summary>
+        public static bool StaysInTheWay(Vector3 playerVelocity, Vector3 walkDirection, float crossingSpeed)
+        {
+            Vector3 walk = Flat(walkDirection);
+            Vector3 velocity = Flat(playerVelocity);
+            if (walk.sqrMagnitude < 1e-6f)
+            {
+                return velocity.magnitude < crossingSpeed;
+            }
+
+            Vector3 right = new Vector3(walk.z, 0f, -walk.x).normalized;
+            return Mathf.Abs(Vector3.Dot(velocity, right)) < crossingSpeed;
+        }
+
         /// <summary>
         /// Whether a voter may shove the player at all: not while knocked out, not in focus
         /// mode (booth, shop, counting table), not in the pause and not while the player has
@@ -249,6 +309,17 @@ namespace PoliticalShift.Voters
             Vector3 right = new Vector3(walk.z, 0f, -walk.x);
             float side = Vector3.Dot(Flat(voterToPlayer), right);
             return side < 0f ? -right : right;
+        }
+
+        /// <summary>
+        /// Which way the shove goes (#3642): <paramref name="ownSide"/> - the player's side, as far
+        /// as the floor reaches - unless that leaves less than half of <paramref name="distance"/>
+        /// and <paramref name="otherSide"/> reaches further. A shove that doesn't move the
+        /// player is no shove.
+        /// </summary>
+        public static Vector3 PickShove(Vector3 ownSide, Vector3 otherSide, float distance)
+        {
+            return ownSide.magnitude < distance * 0.5f && otherSide.magnitude > ownSide.magnitude ? otherSide : ownSide;
         }
 
         private static Vector3 Flat(Vector3 v)

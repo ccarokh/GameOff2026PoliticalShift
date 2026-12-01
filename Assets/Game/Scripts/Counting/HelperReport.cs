@@ -1,4 +1,5 @@
 using Player;
+using PoliticalShift.Hud;
 
 namespace PoliticalShift.Counting
 {
@@ -16,7 +17,8 @@ namespace PoliticalShift.Counting
     }
 
     /**
-     * Reporting a poll worker (#3543): E while standing at his table. Added by the
+     * Reporting a poll worker (#3543): E while standing at his table - only while he sits
+     * there (#3682), not once he is up, walking, waiting in the middle or chatting. Added by the
      * CountingHelper itself, so it sits on the same object as the figure and uses the figure's
      * own collider - the station behaves like every other one in the room (CountingStation:
      * night only, a prompt that is read every frame, a reason instead of the prompt when
@@ -55,7 +57,8 @@ namespace PoliticalShift.Counting
         /// </summary>
         protected override string ReasonText(UrnCarrier carrier)
         {
-            if (m_Helper == null)
+            // Away from his table there is no station at all (#3682): no prompt, no highlight.
+            if (m_Helper == null || !m_Helper.IsSeatedAtTable)
             {
                 return string.Empty;
             }
@@ -68,11 +71,28 @@ namespace PoliticalShift.Counting
             return m_Helper.IsOut ? T("report_helper_out") : string.Empty;
         }
 
+        /// <summary>
+        /// Reports him and answers with the stamp (#3641): CAUGHT with the reward and what came
+        /// off the suspicion, or INNOCENT with what it added - and then he is annoyed, like a
+        /// voter accused for nothing. Nothing at all when the report did not happen (None).
+        /// </summary>
         protected override void OnInteractionStarted(PlayerController player)
         {
-            if (Centre != null)
+            if (Centre == null || m_Helper == null)
             {
-                Centre.ReportHelper(m_Helper);
+                return;
+            }
+
+            HelperReportResult result = Centre.ReportHelper(m_Helper);
+            if (!ReportVerdict.ForHelper(result, Centre.Settings, out ReportVerdict verdict))
+            {
+                return;
+            }
+
+            ElectionHud.Instance?.ReportStamp(verdict);
+            if (!verdict.Hit)
+            {
+                m_Helper.Annoy();
             }
         }
     }

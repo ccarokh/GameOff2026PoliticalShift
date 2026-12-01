@@ -4,7 +4,7 @@ namespace PoliticalShift.Shop
 {
     /**
      * One thing owning a shop item can do (#3560): an asset per id of ShopEffect, under
-     * Assets/Game/Shop/Effects. A ShopItem points to its effect by reference, the game asks
+     * Assets/Config/Shop/Effects. A ShopItem points to its effect by reference, the game asks
      * for the id (UpgradeEffects.Has(shop, ShopEffect.Bat)). Neither is a number, so no merge
      * can make an item silently do something else.
      */

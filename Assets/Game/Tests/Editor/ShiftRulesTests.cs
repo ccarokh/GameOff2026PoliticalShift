@@ -286,11 +286,21 @@ public class ShiftRulesTests
         // bottom centre (box at y = 200, hint at y = 220, 46 and 60 px tall), so looking at the
         // clock wrote the animated hint "[E] Punch in  [==....]" right across the box. There is
         // one box now and one text in it: the hint takes the place of the objective text.
-        Assert.AreEqual(ShiftLine.Prompt, ShiftRules.LineKind(true, true, true));
-        Assert.AreEqual(ShiftLine.Prompt, ShiftRules.LineKind(true, false, false));
-        Assert.AreEqual(ShiftLine.PunchIn, ShiftRules.LineKind(false, true, true));
-        Assert.AreEqual(ShiftLine.Objective, ShiftRules.LineKind(false, false, true));
-        Assert.AreEqual(ShiftLine.None, ShiftRules.LineKind(false, false, false));
+        Assert.AreEqual(ShiftLine.Prompt, ShiftRules.LineKind(true, true, true, true));
+        Assert.AreEqual(ShiftLine.Prompt, ShiftRules.LineKind(true, false, false, false));
+        Assert.AreEqual(ShiftLine.PunchIn, ShiftRules.LineKind(false, true, false, true));
+        Assert.AreEqual(ShiftLine.Objective, ShiftRules.LineKind(false, false, false, true));
+        Assert.AreEqual(ShiftLine.None, ShiftRules.LineKind(false, false, false, false));
+    }
+
+    [Test]
+    public void TheDayGuide_StandsBehindThePromptAndThePunchIn()
+    {
+        // #3692: what the player looks at still wins the box, the punch in before the shift too.
+        Assert.AreEqual(ShiftLine.Prompt, ShiftRules.LineKind(true, false, true, false));
+        Assert.AreEqual(ShiftLine.PunchIn, ShiftRules.LineKind(false, true, true, false));
+        Assert.AreEqual(ShiftLine.Guide, ShiftRules.LineKind(false, false, true, false));
+        Assert.AreEqual(ShiftLine.Guide, ShiftRules.LineKind(false, false, true, true));
     }
 
     [Test]
@@ -310,6 +320,82 @@ public class ShiftRulesTests
         Assert.IsFalse(ShiftRules.DoorLocked(PunchState.OnShift));
         Assert.IsFalse(ShiftRules.DoorLocked(PunchState.FastForward));
         Assert.IsFalse(ShiftRules.DoorLocked(ShiftRules.AfterPunchIn(PunchState.BeforeShift)));
+    }
+
+    #endregion
+
+    #region Time card (#3669)
+
+    [Test]
+    public void TimeCard_OnlyDayOne_UntilTaken()
+    {
+        Assert.IsTrue(ShiftRules.NeedsTimeCard(1, false), "day 1: the card still hangs on the whiteboard");
+        Assert.IsFalse(ShiftRules.NeedsTimeCard(1, true), "taken - the clock takes the player");
+        Assert.IsFalse(ShiftRules.NeedsTimeCard(2, false), "from day 2 on the step is gone");
+        Assert.IsTrue(ShiftRules.NeedsTimeCard(0, false), "a level started on its own is day 1 too");
+    }
+
+    [Test]
+    public void TimeCard_NewCampaignHangsItUp_RestartKeepsIt_SaveHasIt()
+    {
+        var campaign = new PoliticalShift.EndScreen.CampaignState();
+        campaign.Begin();
+        Assert.IsFalse(campaign.HasTimeCard);
+        campaign.TakeTimeCard();
+        Assert.IsTrue(campaign.HasTimeCard);
+        campaign.RetryDay();
+        Assert.IsTrue(campaign.HasTimeCard, "a restart of the day keeps the card");
+        campaign.Begin();
+        Assert.IsFalse(campaign.HasTimeCard, "a new campaign hangs it up again");
+        campaign.Restore(new[] { PoliticalShift.EndScreen.ElectionOutcome.Won }, 2, 2, 0, false);
+        Assert.IsTrue(campaign.HasTimeCard, "a saved campaign is past its first day");
+    }
+
+    #endregion
+
+    #region Camera cuts of the fast forward (#3667)
+
+    [Test]
+    public void NextShot_NeverTheSameView_AndReachesEveryOther()
+    {
+        for (int count = 2; count <= 5; count++)
+        {
+            for (int current = 0; current < count; current++)
+            {
+                var seen = new System.Collections.Generic.HashSet<int>();
+                for (float roll = 0f; roll <= 1f; roll += 0.01f)
+                {
+                    int next = ShiftRules.NextShot(current, count, roll);
+                    Assert.AreNotEqual(current, next, $"{count} views, from {current}");
+                    Assert.That(next, Is.InRange(0, count - 1));
+                    seen.Add(next);
+                }
+
+                Assert.AreEqual(count - 1, seen.Count, "every other view comes up");
+            }
+        }
+
+        Assert.AreEqual(0, ShiftRules.NextShot(0, 1, 0.5f), "one view: stays");
+    }
+
+    [Test]
+    public void NextCut_EveryTwoToThreeHours()
+    {
+        Assert.AreEqual(120f, ShiftRules.NextCutIn(0f, 120f, 180f), 1e-4f);
+        Assert.AreEqual(180f, ShiftRules.NextCutIn(1f, 120f, 180f), 1e-4f);
+        Assert.AreEqual(150f, ShiftRules.NextCutIn(0.5f, 120f, 180f), 1e-4f);
+    }
+
+    [Test]
+    public void CutCover_DownToBlack_ThenUpAgain()
+    {
+        const float fade = 0.3f;
+        Assert.AreEqual(0f, ShiftRules.CutCover(0f, fade));
+        Assert.AreEqual(0.5f, ShiftRules.CutCover(0.15f, fade), 1e-4f);
+        Assert.AreEqual(1f, ShiftRules.CutCover(0.3f, fade), 1e-4f, "black where the view changes");
+        Assert.AreEqual(0.5f, ShiftRules.CutCover(0.45f, fade), 1e-4f);
+        Assert.AreEqual(0f, ShiftRules.CutCover(0.6f, fade));
+        Assert.AreEqual(0f, ShiftRules.CutCover(5f, fade));
     }
 
     #endregion

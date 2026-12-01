@@ -670,7 +670,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958912
-    m_Localized: Urne {0} nehmen ({1} warten)
+    m_Localized: Urne nehmen ({0} warten)
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958913
@@ -682,7 +682,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958915
-    m_Localized: "Urne {0} abgeben \u2013 sie z\xE4hlt"
+    m_Localized: "Urne abgeben \u2013 sie z\xE4hlt"
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958916
@@ -690,15 +690,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958924
-    m_Localized: "Urne {0} ausz\xE4hlen"
+    m_Localized: "Urne ausz\xE4hlen"
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958925
-    m_Localized: "Urne {0} weiter ausz\xE4hlen"
+    m_Localized: "Urne weiter ausz\xE4hlen"
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958926
-    m_Localized: Urne {0} steht noch auf dem Tisch
+    m_Localized: Es steht noch eine Urne auf dem Tisch
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958927
@@ -778,7 +778,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958946
-    m_Localized: "PROTOKOLL \xB7 URNE {0}"
+    m_Localized: "PROTOKOLL \xB7 URNE"
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958947
@@ -874,12 +874,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958975
-    m_Localized: "Ein Wahlhelfer hat Urne {0} genommen \u2013 er z\xE4hlt ehrlich"
+    m_Localized: "Ein Wahlhelfer hat eine Urne genommen \u2013 er z\xE4hlt ehrlich"
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958976
-    m_Localized: "Beim F\xE4lschen erwischt \u2013 Urne {0} wird ehrlich gez\xE4hlt.
-      Misstrauen +{1}"
+    m_Localized: "Beim F\xE4lschen erwischt \u2013 die Urne wird ehrlich gez\xE4hlt.
+      Misstrauen +{0}"
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958978
@@ -959,7 +959,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 394341876600855
-    m_Localized: "Urne {0} \xB7 noch {1}"
+    m_Localized: "Urne \xB7 noch {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 394341876600859
@@ -1790,16 +1790,6 @@ MonoBehaviour:
     m_Localized: Du hast ihn schon gemeldet
     m_Metadata:
       m_Items: []
-  - m_Id: 3980074629566465
-    m_Localized: "In der Kabine mit einem B\xFCndel Zettel erwischt. {0} Stimmen
-      des Gegners z\xE4hlen nie. +{1} EUR"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3980074629566466
-    m_Localized: "Er hat ehrlich gew\xE4hlt. Der Aufseher hat deine Anschuldigung
-      notiert. +{0} Misstrauen"
-    m_Metadata:
-      m_Items: []
   - m_Id: 3981278105407488
     m_Localized: Jemand stopft die Urne voll
     m_Metadata:
@@ -2274,7 +2264,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3496834596610048
-    m_Localized: Ei in die Mikrowelle legen (noch {0})
+    m_Localized: Ei in die Mikrowelle legen
     m_Metadata:
       m_Items: []
   - m_Id: 3496834596610049
@@ -2723,7 +2713,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5076797863071831
-    m_Localized: "Comrade Vlad f\xFChrt deutlich vor Comrade Vlad"
+    m_Localized: "Tsar Vlad f\xFChrt deutlich vor Comrade Vlad"
     m_Metadata:
       m_Items: []
   - m_Id: 5076797863071832
@@ -2732,7 +2722,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5076797863071833
-    m_Localized: "Comrade Vlads Amtszeitz\xE4hler auf null gesetzt. Wieder."
+    m_Localized: "Tsar Vlads Amtszeitz\xE4hler auf null gesetzt. Wieder."
     m_Metadata:
       m_Items: []
   - m_Id: 5076797863071834
@@ -2983,6 +2973,313 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5588049198587910
     m_Localized: "Und ich darf das nat\xFCrlich wieder wegmachen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220099837952
+    m_Localized: "The Don nennt es den gr\xF6\xDFten Sieg der Geschichte. Das Ergebnis
+      stimmt zu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220125003776
+    m_Localized: "Tired Joey gewinnt und wird geweckt, damit man es ihm sagen kann.
+      The Don verlangt eine Nachz\xE4hlung der Nachz\xE4hlung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220125003777
+    m_Localized: "Gleichstand. The Don erkl\xE4rt sich trotzdem zum Sieger. Tired
+      Joey schl\xE4ft und widerspricht nicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392384
+    m_Localized: "The Don gewinnt. Sein Knopf ist jetzt amtlich gr\xF6\xDFer, sagt
+      der Knopf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392385
+    m_Localized: "Little Rocket Man gewinnt mit 99,9 Prozent. Der fehlende W\xE4hler
+      wurde gefunden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392386
+    m_Localized: "Gleichstand. Beide dr\xFCcken gleichzeitig ihren Knopf. Nichts
+      passiert. Beide nennen es historisch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392387
+    m_Localized: Forgetful Olaf gewinnt und verspricht einen Doppel-Wumms. Er wird
+      sich nicht daran erinnern.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392388
+    m_Localized: "Blackrock Fritz gewinnt. Forgetful Olaf r\xE4umt mit einem Doppel-Wumms
+      ein und vergisst es gleich wieder."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392389
+    m_Localized: "Gleichstand. Blackrock Fritz will die entscheidende Stimme kaufen.
+      Forgetful Olaf wei\xDF nicht mehr, wo er sie hingelegt hat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392390
+    m_Localized: "Mutti gewinnt und sagt immer noch nicht, wen sie gew\xE4hlt hat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392391
+    m_Localized: Blackrock Fritz gewinnt endlich. Mutti nickt und macht die Raute.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392392
+    m_Localized: Gleichstand. Mutti sitzt es aus. Blackrock Fritz wartet weitere
+      sechzehn Jahre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392393
+    m_Localized: "Tsar Vlad schl\xE4gt Comrade Vlad. Tsar Vlad gratuliert sich in
+      Uniform."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392394
+    m_Localized: "Comrade Vlad schl\xE4gt Tsar Vlad und zieht zur Feier das Hemd
+      aus. Es war schon aus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392395
+    m_Localized: "Gleichstand. Tsar Vlad teilt sich die Macht mit Comrade Vlad. Beobachter
+      melden keine Ver\xE4nderung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392396
+    m_Localized: "Mr Pong gewinnt mit allen Stimmen bis auf zwei. Beide werden nachgez\xE4hlt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392397
+    m_Localized: "Yellow Bear gewinnt. Das Ergebnis ist in deiner Region nicht verf\xFCgbar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392398
+    m_Localized: "Gleichstand. Mr Pong l\xE4sst das Honigglas entfernen und die Uhr
+      gleich mit. Die Ausz\xE4hlung ist beendet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392399
+    m_Localized: "The Don gewinnt mit hundertzw\xF6lf Prozent. Comrade Vlad fragt,
+      wer f\xFCr ihn gez\xE4hlt hat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392400
+    m_Localized: "Comrade Vlad gewinnt. The Dons Stimmen hat er gleich mitgez\xE4hlt,
+      um Zeit zu sparen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392401
+    m_Localized: "Gleichstand. Beide versprechen eine gr\xF6\xDFere Revanche. Comrade
+      Vlad hat sie schon ausgez\xE4hlt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087616950272
+    m_Localized: ERWISCHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116096
+    m_Localized: UNSCHULDIG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116097
+    m_Localized: "{0} Stimmen verhindert \xB7 +{1}\_\u20AC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116098
+    m_Localized: "Box ehrlich nachgez\xE4hlt \xB7 +{0}\_\u20AC \xB7 \u2212{1} Misstrauen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116099
+    m_Localized: +{0} Misstrauen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971427270656
+    m_Localized: Hol ein Ei aus der Verwaltung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242176
+    m_Localized: Ei {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242177
+    m_Localized: Ei nehmen (noch {0} im Karton)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242178
+    m_Localized: "Du hast schon ein Ei \u2013 immer nur eins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242179
+    m_Localized: "Eier geliefert \u2013 der Karton steht auf der Palette in der Verwaltung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6084798874918912
+    m_Localized: "Die Wache hat dir den Hammer abgenommen \u2013 morgen bekommst
+      du ihn wieder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6084798900084736
+    m_Localized: "Die Wache hat dir die Wasserpistole abgenommen \u2013 morgen bekommst
+      du sie wieder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6084798900084737
+    m_Localized: "Die Wache hat dir den Blaster abgenommen \u2013 morgen bekommst
+      du ihn wieder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979672371200
+    m_Localized: PARTEI ORANGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537024
+    m_Localized: "PARTEI GR\xDCN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537025
+    m_Localized: Orange Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537026
+    m_Localized: "Gr\xFCne Cola"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537027
+    m_Localized: "DU HAST RECHT, LASS MICH DAS F\xDCR DICH FIXEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537028
+    m_Localized: "VORHER FALSCH GEZ\xC4HLT. JETZT ABSOLUT RICHTIG."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537029
+    m_Localized: DAS IST EINE GUTE FRAGE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537030
+    m_Localized: 'KURZ GESAGT: JA.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537031
+    m_Localized: "ORANGE COLA \xB7 DU HAST ABSOLUT RECHT! NOCH EINE DOSE?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537032
+    m_Localized: "ORANGE COLA \xB7 ZUCKER ANGEPASST. ALLE TESTS GR\xDCN."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537033
+    m_Localized: "GR\xDCNE COLA \xB7 CHATGBT KANN FEHLER MACHEN. DOSE PR\xDCFEN."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537034
+    m_Localized: "GR\xDCNE COLA \xB7 JETZT MIT PRO: ZWEI SCHLUCKE F\xDCR 20 \u20AC."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537035
+    m_Localized: "Zlaude entfernt drei unbenutzte Stimmzettel aus der Z\xE4hlung.
+      Nennt es Aufr\xE4umen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537036
+    m_Localized: "ChatGBT fragt jeden W\xE4hler, ob es aus dem Stimmzettel eine Tabelle
+      machen soll."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537037
+    m_Localized: "Zlaude bittet um Erlaubnis, einen Stimmzettel zu bearbeiten. Der
+      W\xE4hler klickt: Ja, immer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537038
+    m_Localized: 'ChatGBT rechnet 112 Prozent hoch. Quelle: Vertrau mir.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537039
+    m_Localized: 'Kontext zusammengefasst: Zlaude fragt, wer noch mal der Gegner
+      war.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537040
+    m_Localized: "ChatGBT: Erinnerung aktualisiert. Der W\xE4hler w\xE4hlt jetzt
+      ChatGBT."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537041
+    m_Localized: "Beide Kandidaten nennen jede Frage eine gute Frage. Die Debatte
+      geht in die Verl\xE4ngerung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537042
+    m_Localized: "Zlaude erkl\xE4rt die Ausz\xE4hlung f\xFCr produktionsreif. Die
+      Ausz\xE4hlung widerspricht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537043
+    m_Localized: "ChatGBT hat als Sprachmodell keine Meinung zur Wahl. W\xE4hlt sich
+      trotzdem selbst."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537044
+    m_Localized: "Zlaude gewinnt. Alle Tests gr\xFCn \u2013 es hat die Tests angepasst."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537045
+    m_Localized: "ChatGBT gewinnt. M\xF6chtest du das Ergebnis als Tabelle?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537046
+    m_Localized: "Gleichstand. Beide nennen das eine gute Frage und z\xE4hlen f\xFCreinander
+      nach."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6078350870810624
+    m_Localized: "Nimm deine Stempelkarte vom Whiteboard \u2013 dann einstempeln"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6159481137893376
+    m_Localized: TAGSCHICHT VORBEI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6159481184030720
+    m_Localized: Wahllokal um {0} geschlossen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419675426816
+    m_Localized: Kaufe ein Upgrade am Computer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369856
+    m_Localized: "Jemand f\xE4lscht die Ausz\xE4hlung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369857
+    m_Localized: "Das gelbe ? \xFCber einem Wahlhelfer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369858
+    m_Localized: "Das und der Stift in seiner Hand verraten ihn. L\xE4sst du ihn
+      fertig werden, wird seine Urne zugunsten des Gegners gez\xE4hlt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369859
+    m_Localized: '[E] an seinem Tisch meldet ihn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369860
+    m_Localized: Meldest du einen ehrlichen Wahlhelfer, steigt dein Misstrauen. Also
+      erst hinsehen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6325395279941632
+    m_Localized: "W\xE4hl in einer freien Kabine \u2013 Wahlraum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6325395321884672
+    m_Localized: "Du wurdest gesehen \u2013 zieh dich am Spiegel um (Verwaltung)"
     m_Metadata:
       m_Items: []
   references:

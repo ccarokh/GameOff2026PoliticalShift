@@ -161,6 +161,18 @@ MonoBehaviour:
     m_Localized: Tank ist voll
     m_Metadata:
       m_Items: []
+  - m_Id: 6482520476061696
+    m_Localized: Stempelkarte nehmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6482520522199040
+    m_Localized: "Stempelkarte fehlt \u2013 sie h\xE4ngt am Whiteboard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6592589368758272
+    m_Localized: Kaufe zuerst ein Upgrade am Computer
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

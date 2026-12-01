@@ -21,7 +21,7 @@ namespace PoliticalShift.Shop
 
     /// <summary>
     /// The ids of what owning an item does (#3560). Every id has one ShopEffectDefinition asset
-    /// (Assets/Game/Shop/Effects) that an item points to; the game asks for the id through
+    /// (Assets/Config/Shop/Effects) that an item points to; the game asks for the id through
     /// UpgradeEffects, and the value of the item (ShopItem.EffectValue) says how much.
     /// A new effect = a new id here and its asset. Items keep a reference and the assets keep
     /// the id as text - no number that two branches could hand out twice.
@@ -187,7 +187,7 @@ namespace PoliticalShift.Shop
         [SerializeField]
         private int m_UnitsPerPurchase = 1;
 
-        [Tooltip("What owning the item does (read by UpgradeEffects): one of the assets in Assets/Game/Shop/Effects. Empty only for a coming soon entry.")]
+        [Tooltip("What owning the item does (read by UpgradeEffects): one of the assets in Assets/Config/Shop/Effects. Empty only for a coming soon entry.")]
         [SerializeField]
         private ShopEffectDefinition m_EffectDefinition;
 

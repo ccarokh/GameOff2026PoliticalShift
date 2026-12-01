@@ -150,7 +150,7 @@ public class GuardHearingTests
             Object.DestroyImmediate(defaults);
         }
 
-        var asset = AssetDatabase.LoadAssetAtPath<GuardDaySettings>("Assets/Game/Settings/GuardDaySettings.asset");
+        var asset = AssetDatabase.LoadAssetAtPath<GuardDaySettings>("Assets/Config/Guards/GuardDaySettings.asset");
         Assert.IsNotNull(asset);
         Assert.IsNotNull(asset.Hearing);
         Assert.Greater(asset.Hearing.Range, 0f);

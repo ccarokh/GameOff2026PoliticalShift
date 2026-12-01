@@ -234,7 +234,7 @@ namespace PoliticalShift.Tools
 
             Transform view = playerCamera.transform;
             VoterNpc voter = PlayerWeapons.FindVoter(transform, view.position, view.forward, settings.Radius, settings.Range, m_Hits,
-                out RaycastHit hit, out bool hitSomething);
+                out RaycastHit hit, out bool hitSomething, out VoterNpc lying);
             bool hitGuard = false;
             if (voter == null && hitSomething)
             {
@@ -253,7 +253,12 @@ namespace PoliticalShift.Tools
             {
                 HitReaction reaction = voter.TakePunch(transform.position, settings);
                 HitVoter?.Invoke(voter, reaction);
-                PlayerWeapons.ReportAttack(voter, reaction, view.position);
+                PlayerWeapons.ReportAttack(voter, reaction, view.position, PlayerAttack.Punch);
+            }
+            else if (lying != null && !hitGuard)
+            {
+                // A punch at one lying on the floor: it goes past him, but a guard who sees it counts it (#3658).
+                PlayerWeapons.ReportAttack(lying, HitReaction.Ignored, view.position, PlayerAttack.Punch);
             }
 
             return voter;
@@ -291,7 +296,7 @@ namespace PoliticalShift.Tools
             m_BodyDirty = true;
         }
 
-        /// <summary>The body in the look the player wears right now (own clothes of the day or the costume, as in the mirror).</summary>
+        /// <summary>The body in the look the player wears right now (the character's own clothes or the costume, as in the mirror, #3666).</summary>
         private void BuildBody()
         {
             m_BodyDirty = false;
@@ -303,23 +308,10 @@ namespace PoliticalShift.Tools
             }
 
             m_Body ??= new PlayerFistBody(playerCamera.transform, models.PlayerCatalog);
-            if (!m_Body.Build(LookSeed(models.PlayerCatalog), models))
+            if (!m_Body.Build(PlayerCharacter.CurrentLook(models.PlayerCatalog), models))
             {
                 Debug.LogWarning($"{nameof(PlayerFists)}: no body for the fists (catalog or clips missing).", this);
             }
-        }
-
-        /// <summary>The seed of the look the player wears right now: today's own clothes or the costume (as in the mirror).</summary>
-        public static int LookSeed(PoliticalShift.Characters.CharacterPartCatalog catalog)
-        {
-            GameManager manager = GameManager.Instance;
-            if (manager == null)
-            {
-                return OwnClothesLook.PlainSeed(0, catalog);
-            }
-
-            int outfit = manager.Disguise.CurrentOutfit;
-            return outfit == DisguiseState.OwnClothes ? manager.GetOwnClothesSeed(catalog) : manager.GetOutfitSeed(outfit);
         }
 
         /// <summary>A white disc for the icon, made once.</summary>

@@ -57,6 +57,12 @@ namespace PoliticalShift.Savegame
         /// <summary>Ready-made ballots in the player's pockets (#3631); 0 in a savegame from before the printer.</summary>
         public int Pocket;
 
+        /// <summary>An egg in the player's pocket (#3660); false in a savegame from before the delivery.</summary>
+        public bool EggInPocket;
+
+        /// <summary>The player's character from the editor (#3666); not Made in a savegame from before it.</summary>
+        public PlayerCharacter Character = new();
+
         /// <summary>The day the campaign goes on with: the one after the last finished day.</summary>
         public int NextDay => (Results != null ? Results.Length : 0) + 1;
 

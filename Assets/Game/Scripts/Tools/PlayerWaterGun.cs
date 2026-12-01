@@ -15,8 +15,9 @@ namespace PoliticalShift.Tools
      * in Range (a sphere cast every frame of the stream, a wall shields) gets wet and walks
      * home - no KO, and its vote is lost (VoterNpc.TakeSplash, SplashRules). First it flinches,
      * shouts and shakes the water off (#3609); a wet voter only flinches at more water. A voter
-     * the stream soaks is reported like a swing (PlayerWeapons.ReportAttack), once per voter,
-     * not every frame (StreamHits): in a guard's view that is an arrest.
+     * the stream hits is reported like a swing (PlayerWeapons.ReportAttack): it gets wet and the
+     * hit is heard once per voter and stream (StreamHits), but a guard sees every frame of it -
+     * a wet voter or one lying on the floor too (#3658). In his view that is an arrest.
      *
      * The droplets stop at the first solid thing (WaterEffects), and with the barrel through a
      * wall or the dressing mirror the stream starts in front of it (#3552): no water comes out
@@ -161,7 +162,7 @@ namespace PoliticalShift.Tools
         protected override void Fire(Transform view)
         {
             PlaceStream();
-            VoterNpc voter = FindVoter(view, m_Radius, m_Range, out RaycastHit hit, out bool hitSomething);
+            VoterNpc voter = FindVoter(view, m_Radius, m_Range, out RaycastHit hit, out bool hitSomething, out VoterNpc lying);
             if (hitSomething && Time.time >= m_NextSplash)
             {
                 // Where the stream lands, a splash now and then - not a new one every frame.
@@ -169,25 +170,36 @@ namespace PoliticalShift.Tools
                 WaterEffects.Splash(hit.point, hit.normal.sqrMagnitude > 0f ? hit.normal : -view.forward);
             }
 
+            IPlayerAttackTarget guard = null;
             if (voter == null && hitSomething)
             {
                 // Not a voter: maybe a guard himself (#3561) - he too gets wet once per stream.
-                IPlayerAttackTarget target = PlayerWeapons.FindAttackTarget(hit.collider);
-                if (target != null && m_Hits.IsFirst(target))
+                guard = PlayerWeapons.FindAttackTarget(hit.collider);
+                if (guard != null && m_Hits.IsFirst(guard))
                 {
-                    PlayerWeapons.AttackTarget(target, PlayerAttack.Water, EyePosition, hit.point);
+                    PlayerWeapons.AttackTarget(guard, PlayerAttack.Water, EyePosition, hit.point);
                 }
             }
 
-            // Once per voter and stream: it gets wet (or not), the guards hear of it once.
-            if (voter == null || !m_Hits.IsFirst(voter))
+            // The stream past one lying on the floor wets nobody, but a guard who sees it counts it (#3658).
+            VoterNpc victim = voter != null ? voter : guard == null ? lying : null;
+            if (victim == null)
             {
                 return;
             }
 
-            HitReaction reaction = voter.TakeSplash(EyePosition);
-            SquirtedVoter?.Invoke(voter, reaction);
-            PlayerWeapons.ReportAttack(voter, reaction, EyePosition);
+            // Once per voter and stream it gets wet (or not) and the hit is heard (StreamHits). A
+            // guard sees every frame of it (#3658): who turns round and finds the player still
+            // spraying somebody - wet already or not - goes after them.
+            bool first = m_Hits.IsFirst(victim);
+            HitReaction reaction = HitReaction.Ignored;
+            if (first && victim == voter)
+            {
+                reaction = voter.TakeSplash(EyePosition);
+                SquirtedVoter?.Invoke(voter, reaction);
+            }
+
+            PlayerWeapons.ReportAttack(victim, reaction, EyePosition, PlayerAttack.Water, first);
         }
 
         #endregion

@@ -15,6 +15,12 @@ namespace PoliticalShift.Duels
     [Serializable]
     public class DuelCandidate
     {
+        /// <summary>
+        /// The candidate's head and shoulders on his poster (uv, origin bottom left): the middle of
+        /// the oval, the portrait on the ballots (#3619) - uniform or bare chest included.
+        /// </summary>
+        public static readonly Rect PortraitArea = new(0.272f, 0.27f, 0.456f, 0.44f);
+
         [Tooltip("The candidate's name. Not localized - a name stays a name.")]
         public string Name = string.Empty;
 
@@ -59,6 +65,10 @@ namespace PoliticalShift.Duels
         [Tooltip("A short id for the savegame and the tests, e.g. \"don-joey\".")]
         public string Id = string.Empty;
 
+        [Tooltip("How likely this duel is to run when its turn comes in a round of all duels (#3684): 1 = always; less, and the round skips it this time. Zlaude against ChatGBT is rare.")]
+        [Range(0f, 1f)]
+        public float Chance = 1f;
+
         public DuelCandidate Red = new();
 
         public DuelCandidate Blue = new();
@@ -66,10 +76,30 @@ namespace PoliticalShift.Duels
         [Tooltip("Hud keys of the duel's own news ticker lines, mixed in with the general jokes. A joke listed by any duel only runs in that duel.")]
         public string[] TickerKeys = Array.Empty<string>();
 
+        [Tooltip("Hud key: the end screen's line when the red candidate has won (#3618).")]
+        public string EndRedWinsKey = string.Empty;
+
+        [Tooltip("Hud key: the end screen's line when the blue candidate has won (#3618).")]
+        public string EndBlueWinsKey = string.Empty;
+
+        [Tooltip("Hud key: the end screen's line for a tie (#3618).")]
+        public string EndTieKey = string.Empty;
+
         /// <summary>The candidate standing on <paramref name="party"/>'s place.</summary>
         public DuelCandidate Of(Party party)
         {
             return party == Party.Red ? Red : Blue;
+        }
+
+        /// <summary>
+        /// The end screen's line of this duel (#3618) for the candidate on <paramref name="winner"/>'s
+        /// place winning, or for a tie (null) - seen from the duel, not from the player: the player
+        /// may have rigged it for either side. Empty when the duel has none.
+        /// </summary>
+        public string EndKey(Party? winner)
+        {
+            string key = winner == null ? EndTieKey : winner == Party.Red ? EndRedWinsKey : EndBlueWinsKey;
+            return key ?? string.Empty;
         }
     }
 }

@@ -16,7 +16,8 @@ namespace PoliticalShift.Tools
      * - slot 3: the water pistol (PlayerWaterGun, ShopEffect.WaterGun, #3548)
      * - slot 4: the foam dart blaster (PlayerDartBlaster, ShopEffect.DartBlaster, #3550)
      * The other slots stay empty until something is put in with Put. A level starts with
-     * empty hands.
+     * empty hands. A weapon a guard took today (#3677, GameManager.Confiscated) stays out of
+     * its slot until the next day; was it in hand, the fists are taken instead.
      *
      * Keys (input actions created in code, like the player's):
      * - 1-4: take the tool of that slot, the same key again puts it away, an empty slot
@@ -115,6 +116,8 @@ namespace PoliticalShift.Tools
         private PlayerWaterGun m_WaterGun;
         private PlayerDartBlaster m_DartBlaster;
         private PoliticalShift.Shop.ShopState m_Shop;
+        private ConfiscatedWeapons m_Confiscated;
+        private bool m_FistsNext;
 
         public ToolSlots<IPlayerTool> Slots => m_Slots;
 
@@ -160,6 +163,8 @@ namespace PoliticalShift.Tools
             {
                 m_Shop = GameManager.Instance.Shop;
                 m_Shop.Changed += SyncWeapons;
+                m_Confiscated = GameManager.Instance.Confiscated;
+                m_Confiscated.Taken += OnWeaponTaken;
             }
 
             SyncWeapons();
@@ -189,6 +194,11 @@ namespace PoliticalShift.Tools
                 m_Shop.Changed -= SyncWeapons;
             }
 
+            if (m_Confiscated != null)
+            {
+                m_Confiscated.Taken -= OnWeaponTaken;
+            }
+
             if (m_WaterGun != null)
             {
                 m_WaterGun.DryFired -= OnWaterGunEmpty;
@@ -216,6 +226,14 @@ namespace PoliticalShift.Tools
         private void Update()
         {
             m_Slots.Locked = Blocked || !ToolSlots<IPlayerTool>.CanSwitch(m_Player.InputEnabled, m_Player.IsCameraFocused, IsFading, IsPaused);
+
+            // The weapon in hand was taken (#3677): the fists, as soon as the player can switch again (he lies tasered first).
+            if (ConfiscatedWeapons.TakesFists(m_FistsNext, m_Slots.Active == ToolSlots<IPlayerTool>.NoSlot, m_Slots.Locked))
+            {
+                m_Slots.Press(FistsSlot);
+            }
+
+            m_FistsNext &= m_Slots.Active == ToolSlots<IPlayerTool>.NoSlot && m_Slots.Locked;
 
             for (int slot = 0; slot < SlotCount; slot++)
             {
@@ -325,10 +343,21 @@ namespace PoliticalShift.Tools
                 Put(FistsSlot, m_Fists);
             }
 
-            Sync(BatSlot, m_Bat, PoliticalShift.Shop.ShopEffect.Bat);
-            Sync(WaterGunSlot, m_WaterGun, PoliticalShift.Shop.ShopEffect.WaterGun);
+            Sync(BatSlot, m_Bat, PoliticalShift.Shop.ShopEffect.Bat, IsConfiscated(PlayerAttack.Hammer));
+            Sync(WaterGunSlot, m_WaterGun, PoliticalShift.Shop.ShopEffect.WaterGun, IsConfiscated(PlayerAttack.Water));
             Sync(DartBlasterSlot, m_DartBlaster, PoliticalShift.Shop.ShopEffect.DartBlaster,
-                m_DartBlasterTaken || PoliticalShift.Voters.Flashmob.PlayerBlasterTaken);
+                m_DartBlasterTaken || PoliticalShift.Voters.Flashmob.PlayerBlasterTaken || IsConfiscated(PlayerAttack.Dart));
+        }
+
+        /// <summary>A guard took the weapon of <paramref name="attack"/> today (#3677).</summary>
+        private bool IsConfiscated(PlayerAttack attack) => m_Confiscated != null && m_Confiscated.IsTaken(attack);
+
+        /// <summary>A guard took a weapon (#3677): out of its slot, out of the hands - the fists come next.</summary>
+        private void OnWeaponTaken(PlayerAttack attack)
+        {
+            bool inHand = ConfiscatedWeapons.WasInHand(attack, m_Slots.Active, m_Slots.LastUsed);
+            SyncWeapons();
+            m_FistsNext |= inHand;
         }
 
         private void Sync(int slot, IPlayerTool tool, string effect, bool taken = false)

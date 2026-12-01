@@ -13,6 +13,10 @@ namespace Savegames
      * securely store and retrieve data by encrypting before saving and decrypting when
      * loading. It allows setting a custom pass phrase for encryption through the
      * SetPassPhrase method.
+     *
+     * A savegame that can't be read - written with another pass phrase (the key was renamed,
+     * #3655), cut short or broken - counts as no savegame: ReadSavegameData gives null, as for
+     * a missing file, and logs nothing.
      */
     public class EncryptedSavegameService : SavegameService
     {
@@ -20,10 +24,20 @@ namespace Savegames
 
         private static string s_FileExtension = ".sav";
 
+        private readonly string m_Folder;
+
+        /// <param name="folder">Where the savegames go; null = Application.persistentDataPath (tests take a folder of their own).</param>
+        public EncryptedSavegameService( string folder = null )
+        {
+            m_Folder = folder;
+        }
+
+        private string Folder => m_Folder ?? Application.persistentDataPath;
+
         #region Public
         public override void DeleteSavegameData(string filename)
         {
-            string filePath = Path.Combine(Application.persistentDataPath, filename + s_FileExtension);
+            string filePath = Path.Combine(Folder, filename + s_FileExtension);
 
             if (!File.Exists(filePath))
             {
@@ -36,7 +50,7 @@ namespace Savegames
         /// <summary>
         ///     Reads a file and tries to decrypt it using the pass phrase.
         /// </summary>
-        /// <returns>null if the file does not exist, otherwise the decrypted data. </returns>
+        /// <returns>null if the file does not exist or can't be read (see the class), otherwise the decrypted data. </returns>
         public override string ReadSavegameData( string filename )
         {
             byte[] dataBytes = ReadDataFromFile( filename );
@@ -46,9 +60,15 @@ namespace Savegames
                 return null;
             }
 
-            string data = Decrypt( dataBytes );
-
-            return data;
+            try
+            {
+                return ToText( Decrypt( dataBytes ) );
+            }
+            catch ( Exception )
+            {
+                // Not a whole number of blocks (cut short, or no savegame of ours) - or not readable at all: none.
+                return null;
+            }
         }
 
         /// <summary>
@@ -73,7 +93,45 @@ namespace Savegames
 
         #region Private
 
-        private string Decrypt( byte[] dataBytes )
+        /// <summary>
+        ///     The decrypted bytes as text, without the zero bytes Encrypt pads with; null if they
+        ///     are no text: the padding mode can't tell a wrong pass phrase, it gives noise instead.
+        /// </summary>
+        private static string ToText( byte[] plain )
+        {
+            int length = plain.Length;
+            while ( length > 0 && plain[length - 1] == 0 )
+            {
+                length--;
+            }
+
+            if ( length == 0 )
+            {
+                return null;
+            }
+
+            string text;
+            try
+            {
+                text = new UTF8Encoding( false, true ).GetString( plain, 0, length );
+            }
+            catch ( ArgumentException )
+            {
+                return null;
+            }
+
+            foreach ( char c in text )
+            {
+                if ( char.IsControl( c ) && c != '\n' && c != '\r' && c != '\t' )
+                {
+                    return null;
+                }
+            }
+
+            return text;
+        }
+
+        private byte[] Decrypt( byte[] dataBytes )
         {
             using AesCryptoServiceProvider aes = new AesCryptoServiceProvider
             {
@@ -91,9 +149,10 @@ namespace Savegames
                 {
                     using ( CryptoStream cryptoStream = new CryptoStream( memoryStream, decryptor, CryptoStreamMode.Read ) )
                     {
-                        using ( StreamReader sr = new StreamReader( cryptoStream ) )
+                        using ( MemoryStream plain = new MemoryStream() )
                         {
-                            return sr.ReadToEnd();
+                            cryptoStream.CopyTo( plain );
+                            return plain.ToArray();
                         }
                     }
                 }
@@ -158,7 +217,7 @@ namespace Savegames
 
         private byte[] ReadDataFromFile( string filename )
         {
-            string filePath = Path.Combine( Application.persistentDataPath, filename + s_FileExtension );
+            string filePath = Path.Combine( Folder, filename + s_FileExtension );
 
             if ( !File.Exists( filePath ) )
             {
@@ -180,7 +239,7 @@ namespace Savegames
 
         private void WriteDataToFile( byte[] data, string filename )
         {
-            string filePath = Path.Combine( Application.persistentDataPath, filename + s_FileExtension );
+            string filePath = Path.Combine( Folder, filename + s_FileExtension );
 
             // The slot may lie in a folder of its own (the editor's, see SavegameManager).
             string directory = Path.GetDirectoryName( filePath );

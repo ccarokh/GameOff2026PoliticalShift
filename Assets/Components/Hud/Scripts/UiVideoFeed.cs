@@ -22,9 +22,23 @@ namespace Hud
      *
      * Clips are played by URL (StreamingAssets), the one way VideoPlayer works in WebGL too;
      * they have no sound. Runs on unscaled time.
+     *
+     * In place of the videos a live source can deliver the pictures (#3636, ILiveSource): a
+     * clip the source has a picture for shows it for LiveSeconds, then cuts; until the source
+     * has one, the still (or the video) stands in as before.
      */
     public class UiVideoFeed : MonoBehaviour
     {
+        /// <summary>Live pictures in place of the videos (#3636), e.g. a camera filming a scene.</summary>
+        public interface ILiveSource
+        {
+            /// <summary>The feed cut to clip <paramref name="clip"/>, which stays on air for <paramref name="seconds"/>.</summary>
+            void Select(int clip, float seconds);
+
+            /// <summary>The live picture of clip <paramref name="clip"/> now, or null while there is none.</summary>
+            Texture Picture(int clip);
+        }
+
         /// <summary>One clip of the feed.</summary>
         public struct Clip
         {
@@ -65,6 +79,57 @@ namespace Hud
         /// <summary>The graphic everything is drawn into, e.g. to tint it.</summary>
         public RawImage Screen => m_Screen;
 
+        /// <summary>Live pictures in place of the videos; null for none.</summary>
+        public ILiveSource LiveSource { get; set; }
+
+        /// <summary>How long a clip with a live picture stays on air (seconds).</summary>
+        public float LiveSeconds { get; set; } = 8f;
+
+        /// <summary>The clip on screen shows the live picture.</summary>
+        public bool ShowsLive { get; private set; }
+
+        /// <summary>
+        /// The picture really moves (#3688): the clip on screen shows its live picture, or its
+        /// video has played its first moments - not the still that stands in until then.
+        /// </summary>
+        public bool HasMovingPicture => m_Running && m_Current >= 0
+                                                  && (ShowsLive || (m_Live != null && m_Live.Clip == m_Current && m_Live.Started));
+
+        /// <summary>
+        /// Whether it is worth waiting for a moving picture (#3688): there is a live source, or
+        /// the clip on screen has a video that has not failed. False once it moves, and for a
+        /// feed of stills only.
+        /// </summary>
+        public bool WaitsForPicture
+        {
+            get
+            {
+                if (!m_Running || m_Current < 0 || HasMovingPicture)
+                {
+                    return false;
+                }
+
+                bool video = !string.IsNullOrEmpty(m_Clips[m_Current].Url) && m_Live != null && m_Live.Clip == m_Current && !m_Live.Failed;
+                return LiveSource != null || video;
+            }
+        }
+
+        /// <summary>How big the picture is on the screen, in pixels (#3652).</summary>
+        public Vector2 PixelSize
+        {
+            get
+            {
+                if (m_Area == null)
+                {
+                    return new Vector2(UnityEngine.Screen.width, UnityEngine.Screen.height);
+                }
+
+                Canvas canvas = m_Area.GetComponentInParent<Canvas>();
+                float scale = canvas != null ? canvas.rootCanvas.scaleFactor : 1f;
+                return m_Area.rect.size * scale;
+            }
+        }
+
         private readonly List<Clip> m_Clips = new();
         private Deck m_Live;
         private Deck m_Next;
@@ -93,6 +158,19 @@ namespace Hud
             UpdateCut(dt);
 
             Clip clip = m_Clips[m_Current];
+            Texture live = LiveSource?.Picture(m_Current);
+            ShowsLive = live != null;
+            if (live != null)
+            {
+                Show(live, 1f);
+                if (m_ClipTime >= LiveSeconds)
+                {
+                    CutToNext();
+                }
+
+                return;
+            }
+
             bool video = m_Live != null && m_Live.Clip == m_Current && !m_Live.Failed && !string.IsNullOrEmpty(clip.Url);
             // The deck's texture still holds the clip it played before until the new one has
             // decoded a few frames - the still (the clip's first frame) covers that time.
@@ -297,8 +375,12 @@ namespace Hud
                 Load(m_Next, (index + 1) % m_Clips.Count);
             }
 
-            // The new clip's still at once, so caption and picture change in the same frame.
-            Show(m_Clips[index].Poster, 1f);
+            // The new clip's still at once, so caption and picture change in the same frame -
+            // or its live picture, where there is one already.
+            LiveSource?.Select(index, LiveSeconds);
+            Texture live = LiveSource?.Picture(index);
+            ShowsLive = live != null;
+            Show(live != null ? live : m_Clips[index].Poster, 1f);
             ClipStarted?.Invoke(index);
         }
 

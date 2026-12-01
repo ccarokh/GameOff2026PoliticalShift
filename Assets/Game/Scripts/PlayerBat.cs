@@ -32,9 +32,10 @@ using UnityEngine.UI;
  * so nobody gets hit through a wall. What the hit does is up to the voter
  * (VoterNpc.TakeHit).
  *
- * Every hit that counts is announced to the whole scene (PlayerWeapons.VoterAttacked,
- * #3526): by day the election supervisor watches for it and catches the player brawling in
- * his corridor. It is one of the player's weapons (IPlayerWeapon): drawn, a guard who sees
+ * Every hit is announced to the whole scene (PlayerWeapons.VoterAttacked, #3526), one on a
+ * voter who takes no notice any more too - and a blow at one lying on the floor, which the
+ * bat goes past (#3658): by day the election supervisor watches for it and catches the
+ * player brawling in his corridor. It is one of the player's weapons (IPlayerWeapon): drawn, a guard who sees
  * the player turns stern.
  */
 [DefaultExecutionOrder(100)] // After the PlayerController: this frame's view and focused interactable.
@@ -52,10 +53,6 @@ public class PlayerBat : MonoBehaviour, IPlayerWeapon
     [Tooltip("Seconds between two swings.")]
     [SerializeField, Min(0f)]
     private float m_Cooldown = 0.5f;
-
-    [Tooltip("Damage one blow does to a voter (#3484). Voters have 60 to 140 health by body size, so this is three blows for a small one and six for a big one.")]
-    [SerializeField, Min(0)]
-    private int m_Damage = BonkRules.DefaultBatDamage;
 
     [Tooltip("Seconds of the swing animation.")]
     [SerializeField, Min(0.05f)]
@@ -244,7 +241,7 @@ public class PlayerBat : MonoBehaviour, IPlayerWeapon
         m_SwingTime = 0f;
         Swung?.Invoke();
 
-        VoterNpc voter = FindTarget(out RaycastHit hit, out bool hitSomething);
+        VoterNpc voter = FindTarget(out RaycastHit hit, out bool hitSomething, out VoterNpc lying);
         bool hitGuard = false;
         if (voter == null && hitSomething)
         {
@@ -262,16 +259,21 @@ public class PlayerBat : MonoBehaviour, IPlayerWeapon
             HammerSqueak.Play(hit.collider != null ? hit.collider.ClosestPoint(from) : from);
         }
 
+        PlayerCamera eye = m_Player.Camera;
+        Vector3 eyePosition = eye != null ? eye.transform.position : transform.position;
         if (voter != null)
         {
-            HitReaction reaction = voter.TakeHit(transform.position, m_Damage);
+            // The damage of a blow is with every weapon's in the ToolModels asset (#3678, WeaponDamage).
+            HitReaction reaction = voter.TakeHit(transform.position, WeaponDamage.Current.Hammer);
             HitVoter?.Invoke(voter, reaction);
-            if (reaction != HitReaction.Ignored)
-            {
-                // Somebody was really hit: the supervisor may have seen it (#3526).
-                PlayerCamera eye = m_Player.Camera;
-                PlayerWeapons.ReportAttack(voter, reaction, eye != null ? eye.transform.position : transform.position);
-            }
+
+            // Somebody was hit: the supervisor may have seen it (#3526) - also one who takes no notice any more (#3658).
+            PlayerWeapons.ReportAttack(voter, reaction, eyePosition, PlayerAttack.Hammer);
+        }
+        else if (lying != null && !hitGuard)
+        {
+            // A blow at one lying on the floor: the bat goes past him, but a guard who sees it counts it (#3658).
+            PlayerWeapons.ReportAttack(lying, HitReaction.Ignored, eyePosition, PlayerAttack.Hammer);
         }
 
         return voter;
@@ -282,10 +284,11 @@ public class PlayerBat : MonoBehaviour, IPlayerWeapon
     #region Private Methods
 
     /// <summary>The first voter along the sphere cast, null if none or something else is in the way (<paramref name="hit"/>).</summary>
-    private VoterNpc FindTarget(out RaycastHit hit, out bool hitSomething)
+    private VoterNpc FindTarget(out RaycastHit hit, out bool hitSomething, out VoterNpc lying)
     {
         hit = default;
         hitSomething = false;
+        lying = null;
         PlayerCamera playerCamera = m_Player.Camera;
         if (playerCamera == null)
         {
@@ -295,7 +298,7 @@ public class PlayerBat : MonoBehaviour, IPlayerWeapon
         // A knocked-out voter's ragdoll (#3495) lies on the floor: the bat reaches past it. The
         // first thing in the way decides: a voter is hit, anything else shields what is behind it.
         Transform view = playerCamera.transform;
-        return PlayerWeapons.FindVoter(transform, view.position, view.forward, m_Radius, m_Range, m_Hits, out hit, out hitSomething);
+        return PlayerWeapons.FindVoter(transform, view.position, view.forward, m_Radius, m_Range, m_Hits, out hit, out hitSomething, out lying);
     }
 
     private void AnimateSwing()

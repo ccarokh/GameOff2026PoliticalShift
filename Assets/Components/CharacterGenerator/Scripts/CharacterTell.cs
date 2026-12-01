@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PoliticalShift.Characters
@@ -57,6 +58,7 @@ namespace PoliticalShift.Characters
         private const float BallHeight = 2.05f;
 
         private static ExpressionPreset s_Nervous;
+        private static readonly Dictionary<Expression, ExpressionPreset> s_Reactions = new();
 
         private CharacterAppearance m_Appearance;
         private CharacterFace m_Face;
@@ -65,6 +67,9 @@ namespace PoliticalShift.Characters
         private bool m_Applied;
         private TellSign m_AppliedSign;
         private bool m_AppliedNervous;
+        private bool m_AppliedReacting;
+        private ExpressionPreset m_Reaction;
+        private float m_ReactionUntil = float.NegativeInfinity;
 
         /// <summary>The sign over the head right now.</summary>
         public TellSign Sign { get; private set; }
@@ -112,11 +117,28 @@ namespace PoliticalShift.Characters
             Nervous = nervous;
         }
 
-        /// <summary>Back to a plain face: no sign, no nerves.</summary>
+        /// <summary>Back to a plain face: no sign, no nerves, no reaction.</summary>
         public void Clear()
         {
             Show(TellSign.None, false);
+            m_ReactionUntil = float.NegativeInfinity;
         }
+
+        /// <summary>
+        /// A passing reaction (#3641): the face of <paramref name="expression"/> for
+        /// <paramref name="seconds"/>, then the tell again - a poll worker reported for nothing
+        /// is annoyed, the way a voter is. Only the face and its effects: the hands and the body
+        /// stay where they are, since he goes on sitting at his table. Only for figures whose
+        /// face this component writes (<see cref="WritesFace"/>); the voters have VoterMood.
+        /// </summary>
+        public void React(Expression expression, float seconds)
+        {
+            m_Reaction = ReactionPreset(expression);
+            m_ReactionUntil = Time.time + Mathf.Max(0f, seconds);
+        }
+
+        /// <summary>The reaction showing right now, null without one.</summary>
+        public Expression? Reaction => Time.time < m_ReactionUntil && m_Reaction != null ? m_Reaction.Expression : null;
 
         private void LateUpdate()
         {
@@ -128,12 +150,13 @@ namespace PoliticalShift.Characters
                 return;
             }
 
-            if (m_Applied && m_AppliedSign == Sign && m_AppliedNervous == Nervous)
+            bool reacting = Reaction.HasValue;
+            if (m_Applied && m_AppliedSign == Sign && m_AppliedNervous == Nervous && m_AppliedReacting == reacting)
             {
                 return;
             }
 
-            if (!Apply())
+            if (!Apply(reacting))
             {
                 return;
             }
@@ -141,19 +164,27 @@ namespace PoliticalShift.Characters
             m_Applied = true;
             m_AppliedSign = Sign;
             m_AppliedNervous = Nervous;
+            m_AppliedReacting = reacting;
         }
 
         /// <summary>
         /// Writes the current tell onto the figure's face. False while the capsule face is not
         /// built yet - then the fallback ball carries the sign and this is tried again next frame.
         /// </summary>
-        private bool Apply()
+        private bool Apply(bool reacting)
         {
             CharacterFace face = Face();
             if (face == null)
             {
                 UpdateBall();
                 return false;
+            }
+
+            if (reacting)
+            {
+                // The reaction's face with the sign still over the head; hands and body unchanged.
+                face.Show(m_Reaction.Face, m_Reaction.Eyes, m_Reaction.Effects | TellRules.EffectsFor(Sign, false), false);
+                return true;
             }
 
             ExpressionPreset nervous = Nervous ? NervousPreset() : null;
@@ -239,10 +270,27 @@ namespace PoliticalShift.Characters
             return s_Nervous;
         }
 
+        /// <summary>The face of a reaction, built once per expression from ExpressionDefaults (#3641).</summary>
+        private static ExpressionPreset ReactionPreset(Expression expression)
+        {
+            if (s_Reactions.TryGetValue(expression, out ExpressionPreset preset) && preset != null)
+            {
+                return preset;
+            }
+
+            preset = ScriptableObject.CreateInstance<ExpressionPreset>();
+            preset.name = expression + " (reaction, built-in)";
+            preset.hideFlags = HideFlags.DontSave;
+            ExpressionDefaults.Apply(preset, expression);
+            s_Reactions[expression] = preset;
+            return preset;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             s_Nervous = null;
+            s_Reactions.Clear();
         }
     }
 

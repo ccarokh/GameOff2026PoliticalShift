@@ -20,7 +20,9 @@ namespace PoliticalShift.Characters
 
         const int Segments = 20;
         const int HemisphereSteps = 6;
-        const int CylinderSteps = 3;
+        // A ring every 0.1: the body bends in a curve between hips, spine and chest, and the
+        // clothes of an outfit lie a few millimetres above it - with coarse rings they would cut through.
+        const int CylinderSteps = 10;
 
         /// <summary>
         /// The body: a capsule in bands from the feet up - trousers, stripe, shirt, stripe,

@@ -89,6 +89,12 @@ namespace Doors
         /// <summary>The lock changed (argument: locked now).</summary>
         public event Action<bool> LockChanged;
 
+        /// <summary>
+        /// Any door starts to open (true) or has fallen shut (false) - for its sound (#3593). Not
+        /// when a door is set open or shut at once (SetLocked immediately, the start of a level).
+        /// </summary>
+        public static event Action<Door, bool> Swung;
+
         #region Public Methods
 
         /// <summary>Whether someone at <paramref name="localPosition"/> (in the door's space) is inside: on its +Z side.</summary>
@@ -105,6 +111,26 @@ namespace Doors
         public static bool ShouldOpen(bool locked, bool playerInsideInDoorway, bool agentInDoorway, bool anyoneInDoorway, bool isOpen)
         {
             return !locked || playerInsideInDoorway || agentInDoorway || (isOpen && anyoneInDoorway);
+        }
+
+        /// <summary>
+        /// What a step of the door from <paramref name="before"/> to <paramref name="after"/> open
+        /// (0 shut .. 1 open) sounds like (#3593): true = it starts to open, false = it has fallen
+        /// shut, null = nothing.
+        /// </summary>
+        public static bool? SwingSound(float before, float after)
+        {
+            if (before <= 0f && after > 0f)
+            {
+                return true;
+            }
+
+            if (before > 0f && after <= 0f)
+            {
+                return false;
+            }
+
+            return null;
         }
 
         /// <summary>
@@ -175,8 +201,13 @@ namespace Doors
                     : SwingSignFor(agentInside);
             }
 
+            float before = m_Open;
             m_Open = Mathf.MoveTowards(m_Open, wantOpen ? 1f : 0f, Time.deltaTime / m_OpenDuration);
             PlaceLeaves();
+            if (SwingSound(before, m_Open) is bool opening)
+            {
+                Swung?.Invoke(this, opening);
+            }
         }
 
         private void Reset()

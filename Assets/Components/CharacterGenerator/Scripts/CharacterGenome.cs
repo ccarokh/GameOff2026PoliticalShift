@@ -18,6 +18,9 @@ namespace PoliticalShift.Characters
         /// <summary>Scale of the whole character: x = width (X and Z), y = height.</summary>
         public Vector2 BodyScale = Vector2.one;
 
+        /// <summary>How far the eyes were moved down to stay below the hat (KeepEyesBelowHat, #3679); 0 if they weren't.</summary>
+        public float EyesDropped;
+
         /// <summary>One entry per <see cref="CharacterSlot"/>, in enum order.</summary>
         public SlotChoice[] Slots = new SlotChoice[CharacterPartCatalog.Slots.Length];
 
@@ -48,14 +51,207 @@ namespace PoliticalShift.Characters
 
             // Parts that don't go together (#3535): after all slots, from streams of their own.
             ResolveClashes(catalog, genome, seed);
+            DropGlassesOffCyclops(catalog, genome);
+
+            // The eyes below the brim of the hat (#3656): no draw, only a shift down.
+            KeepEyesBelowHat(catalog, genome);
 
             // Rolled last and from a stream of its own (see HumanLook.Generate): the kit slots stay as they were.
-            Vector2 eyes = PartHeights(catalog, genome, CharacterSlot.Eyes, new Vector2(DefaultEyesBottom, DefaultEyesTop));
+            Vector2 eyes = FaceEyeHeights(catalog, genome);
             Vector2 mouth = PartHeights(catalog, genome, CharacterSlot.Mouth, new Vector2(DefaultMouthBottom, DefaultMouthTop));
             genome.Human = HumanLook.Generate(catalog.Human ?? new HumanBodySettings(), seed, eyes.x, eyes.y, mouth.x, mouth.y);
             genome.Human.Eyes = FaceEyeStyle(PartName(catalog, genome, CharacterSlot.Eyes), genome.Human.Eyes);
+            FitCyclopsFace(catalog, genome, seed);
             DropHatOffOutfitGlasses(catalog, genome);
+
+            // The eyes below the hat the figure really wears (#3679): an outfit with a hat or a cowl
+            // of its own leaves the slot's hat off - under the gat they had gone down for nothing.
+            FitEyesToHeadwear(catalog, genome);
             return genome;
+        }
+
+        /// <summary>Where the procedural face's eyes sit when the kit eye part doesn't say (the middle of the kit's usual eyes).</summary>
+        public const float UsualEyeHeight = (DefaultEyesBottom + DefaultEyesTop) * 0.5f;
+
+        /// <summary>How far the top of the eyes stays below a hat's edge in front of the face (#3656).</summary>
+        public const float HatClearance = 0.016f;
+
+        /// <summary>The gaps around a cyclops' nose (#3656): below the eye, above the mouth.</summary>
+        public const float CyclopsNoseGap = 0.02f;
+        public const float NoseAboveMouth = 0.03f;
+
+        /// <summary>
+        /// The eye style the face will get for the kit eye part of <paramref name="genome"/> -
+        /// round for the basic eyes, the biggest of the two it may roll (#3656).
+        /// </summary>
+        static EyeStyle KitEyeStyle(CharacterPartCatalog catalog, CharacterGenome genome) =>
+            FaceEyeStyle(PartName(catalog, genome, CharacterSlot.Eyes), EyeStyle.Round);
+
+        /// <summary>
+        /// Whether the face's eyes of <paramref name="style"/> sit at the usual height instead of
+        /// the kit part's: the kit's one-eyed part (#3656) and its googly part (#3675) sit low in
+        /// the face, and the face's eyes there pushed the nose into the mouth.
+        /// </summary>
+        public static bool AtUsualEyeHeight(EyeStyle style) => style == EyeStyle.Cyclops || style == EyeStyle.Googly;
+
+        /// <summary>
+        /// The middle of the face's eyes for the kit eye part of <paramref name="genome"/>: the
+        /// middle of the part, shifted - but the cyclops' one eye (#3656) and the googly eyes
+        /// (#3675) at the usual height of the eyes. The kit's parts for them sit low in the face;
+        /// the face's eyes are as big as any, and so low they ran into the nose and the mouth.
+        /// </summary>
+        public static float FaceEyeCenter(CharacterPartCatalog catalog, CharacterGenome genome)
+        {
+            SlotChoice choice = genome[CharacterSlot.Eyes];
+            EyeStyle style = KitEyeStyle(catalog, genome);
+            if (style == EyeStyle.Googly)
+            {
+                // Their tops where round eyes' tops would be: bigger, they ran into the bat's cowl.
+                return UsualEyeHeight + choice.OffsetY - (FaceRig.EyeRadius(EyeStyle.Googly) - FaceRig.EyeRadius(EyeStyle.Round));
+            }
+
+            if (style == EyeStyle.Cyclops)
+                return UsualEyeHeight + choice.OffsetY;
+
+            Vector2 heights = PartHeights(catalog, genome, CharacterSlot.Eyes, new Vector2(DefaultEyesBottom, DefaultEyesTop));
+            return (heights.x + heights.y) * 0.5f;
+        }
+
+        /// <summary>Bottom and top of the eyes for the face: the kit part's - the cyclops' and the googly eyes at the usual height (#3656, #3675).</summary>
+        public static Vector2 FaceEyeHeights(CharacterPartCatalog catalog, CharacterGenome genome)
+        {
+            EyeStyle style = KitEyeStyle(catalog, genome);
+            if (!AtUsualEyeHeight(style))
+                return PartHeights(catalog, genome, CharacterSlot.Eyes, new Vector2(DefaultEyesBottom, DefaultEyesTop));
+
+            float center = FaceEyeCenter(catalog, genome);
+            float radius = FaceRig.EyeRadius(style);
+            return new Vector2(center - radius, center + radius);
+        }
+
+        /// <summary>
+        /// The cyclops wears no glasses from the eyewear slot (#3675): two lenses over one eye
+        /// looked odd. The slot stays empty; nothing is drawn again, everything else stays.
+        /// </summary>
+        public static void DropGlassesOffCyclops(CharacterPartCatalog catalog, CharacterGenome genome)
+        {
+            if (KitEyeStyle(catalog, genome) == EyeStyle.Cyclops && !genome[CharacterSlot.Eyewear].IsEmpty)
+                genome.Slots[(int)CharacterSlot.Eyewear] = new SlotChoice { Part = -1, Scale = 1f };
+        }
+
+        /// <summary>
+        /// Under a hat with a brim or a rim in front of the face (CharacterPart.FaceEdge), the
+        /// eyes are moved down until their top is below it (#3656): high eyes under a cap were
+        /// hidden by its brim or poked through it. Only the eyes' shift changes, no number is
+        /// drawn - every other look stays as it was. Costumes around the whole body have no edge.
+        /// </summary>
+        public static void KeepEyesBelowHat(CharacterPartCatalog catalog, CharacterGenome genome)
+        {
+            CharacterPart hat = PartOf(catalog, genome, CharacterSlot.Headwear);
+            SlotChoice eyes = genome[CharacterSlot.Eyes];
+            if (hat == null || hat.Costume || hat.FaceEdge <= 0f || eyes.IsEmpty)
+                return;
+
+            float highest = MaxEyeCenterBelow(hat, KitEyeStyle(catalog, genome));
+            float center = FaceEyeCenter(catalog, genome);
+            if (center <= highest)
+                return;
+
+            eyes.OffsetY -= center - highest;
+            genome.EyesDropped += center - highest;
+            genome.Slots[(int)CharacterSlot.Eyes] = eyes;
+        }
+
+        /// <summary>
+        /// The eyes for the headwear the figure ends up wearing (#3679): called when it is dressed
+        /// anew (HelperShirt, VoterNpc with an outfit) and at the end of Generate. Undoes the shift
+        /// below the slot's hat, and does it again only if that hat is worn - not when an outfit
+        /// brings a hat or a cowl of its own. The face's heights that follow the eyes (nose, ears,
+        /// fringe) come from the same draws again (HumanLook.Generate with the seed): no new random
+        /// number, everything else of the look - colours, outfit - stays as it is.
+        /// </summary>
+        public static void FitEyesToHeadwear(CharacterPartCatalog catalog, CharacterGenome genome)
+        {
+            if (catalog == null || genome == null || !genome.Human.Enabled)
+                return;
+
+            float before = genome[CharacterSlot.Eyes].OffsetY;
+            SlotChoice eyes = genome[CharacterSlot.Eyes];
+            eyes.OffsetY += genome.EyesDropped;
+            genome.EyesDropped = 0f;
+            genome.Slots[(int)CharacterSlot.Eyes] = eyes;
+
+            OutfitSettings outfit = catalog.Human?.FindOutfit(genome.Human.Outfit);
+            bool ownHeadwear = outfit != null && (outfit.HasHat || outfit.HasCowl);
+            if (!ownHeadwear)
+                KeepEyesBelowHat(catalog, genome);
+
+            if (Mathf.Abs(genome[CharacterSlot.Eyes].OffsetY - before) < 1e-6f)
+                return;
+
+            Vector2 heights = FaceEyeHeights(catalog, genome);
+            Vector2 mouth = PartHeights(catalog, genome, CharacterSlot.Mouth, new Vector2(DefaultMouthBottom, DefaultMouthTop));
+            HumanLook fresh = HumanLook.Generate(catalog.Human ?? new HumanBodySettings(), genome.Seed, heights.x, heights.y, mouth.x, mouth.y);
+            HumanLook look = genome.Human;
+            look.EyesBottom = fresh.EyesBottom;
+            look.EyesTop = fresh.EyesTop;
+            look.NoseY = fresh.NoseY;
+            look.NoseSize = fresh.NoseSize;
+            look.EarY = fresh.EarY;
+            look.FringeY = fresh.FringeY;
+            genome.Human = look;
+            FitCyclopsFace(catalog, genome, genome.Seed);
+        }
+
+        /// <summary>The highest middle of eyes of <paramref name="style"/> whose top stays below the edge of <paramref name="hat"/> over them (#3656).</summary>
+        public static float MaxEyeCenterBelow(CharacterPart hat, EyeStyle style)
+        {
+            float radius = FaceRig.EyeRadius(style);
+            return hat.EdgeOver(FaceRig.EyeSpacing(style), radius) - HatClearance - radius;
+        }
+
+        /// <summary>
+        /// The cyclops' face (#3656) and the googly eyes' (#3675): the nose between the mouth and
+        /// the big eyes, never into them - lower, and smaller if there is no room. The cyclops
+        /// never gets the gap-toothed mouth, which looked odd with it every time; that one is
+        /// rolled again, from a stream of its own, among the others. Nothing else of the look changes.
+        /// </summary>
+        public static void FitCyclopsFace(CharacterPartCatalog catalog, CharacterGenome genome, int seed)
+        {
+            HumanLook look = genome.Human;
+            if (!look.Enabled || !AtUsualEyeHeight(look.Eyes))
+                return;
+
+            float eyeBottom = FaceRig.EyeHeight(look) - FaceRig.EyeRadius(look.Eyes);
+            float top = eyeBottom - CyclopsNoseGap;
+            float bottom = FaceRig.MouthHeight(look) + NoseAboveMouth;
+            float room = Mathf.Max(0f, (top - bottom) * 0.5f);
+            float half = look.NoseHalfHeight;
+            if (half > room && half > 0f)
+            {
+                look.NoseSize *= room / half;
+                half = look.NoseHalfHeight;
+            }
+
+            look.NoseY = Mathf.Clamp(look.NoseY, bottom + half, Mathf.Max(bottom + half, top - half));
+
+            if (look.Eyes == EyeStyle.Cyclops && look.Mouth == MouthStyle.Gap)
+            {
+                float[] weights = (float[])(catalog.Human ?? new HumanBodySettings()).MouthStyleWeights.Clone();
+                if ((int)MouthStyle.Gap < weights.Length)
+                    weights[(int)MouthStyle.Gap] = 0f;
+                var random = new System.Random(unchecked(seed * 486187739 + 0x4359434C));
+                look.Mouth = (MouthStyle)Mathf.Max(0, PickWeighted(weights, x => x, random.NextDouble()));
+            }
+
+            genome.Human = look;
+        }
+
+        static CharacterPart PartOf(CharacterPartCatalog catalog, CharacterGenome genome, CharacterSlot slot)
+        {
+            SlotChoice choice = genome[slot];
+            PartSlot partSlot = catalog.GetSlot(slot);
+            return choice.IsEmpty || partSlot == null || choice.Part >= partSlot.Parts.Count ? null : partSlot.Parts[choice.Part];
         }
 
         /// <summary>

@@ -655,6 +655,9 @@ namespace PoliticalShift.Counting
         [SerializeField]
         private AudioSource m_DaySteps;
 
+        // The steps' volume as set on their source, before the slider (-1 = not read yet).
+        private float m_DayStepsVolume = -1f;
+
         private float m_DayElapsed;
         private float m_DayRoll = 0.5f;
         private bool m_FirstPost = true;
@@ -898,23 +901,26 @@ namespace PoliticalShift.Counting
 
         /// <summary>
         /// The player hit somebody with a weapon - a hammer blow or a squirt of the water pistol
-        /// (PlayerWeapons.VoterAttacked, #3548). If they stand in
+        /// (PlayerWeapons.VoterAttacked, #3548), whatever it did to the voter (#3658: one wet,
+        /// nerfed or on the floor already counts too). If they stand in
         /// his view as it is drawn on the floor (GuardSight, #3530), he goes after them
         /// (#3539, ChaseAttacker) and tasers them when he grabs them (GuardPenalty): an hour
         /// on the floor and a jump in suspicion, not the end of the election. Outside of it
         /// nothing happens: what is not drawn does not count. He may hear it (#3577,
         /// GuardHearing) and turn round - but only what he then sees counts.
         /// </summary>
-        private void OnPlayerAttack(PoliticalShift.Voters.VoterNpc victim, PoliticalShift.Voters.HitReaction reaction, Vector3 playerEye)
+        private void OnPlayerAttack(PoliticalShift.Voters.VoterNpc victim, PoliticalShift.Voters.HitReaction reaction, Vector3 playerEye,
+            PoliticalShift.Tools.PlayerAttack attack)
         {
             GameManager manager = GameManager.Instance;
-            if (!IsWatchingByDay || reaction == PoliticalShift.Voters.HitReaction.Ignored || manager == null
-                || manager.Player == null || manager.IsArrested || !m_Sight.Contains(manager.Player.transform.position))
+            if (manager == null || manager.Player == null
+                || !PoliticalShift.Guard.GuardChaseRules.ChasesSeenAttack(IsWatchingByDay, manager.IsArrested,
+                    m_Sight.Contains(manager.Player.transform.position)))
             {
                 return;
             }
 
-            ChaseAttacker(manager, playerEye);
+            ChaseAttacker(manager, playerEye, attack);
         }
 
         /// <summary>
@@ -932,7 +938,7 @@ namespace PoliticalShift.Counting
             }
 
             // Hit himself, he stumbles and is startled before he can grab the one next to him (#3612).
-            ChaseAttacker(manager, playerEye, PoliticalShift.Guard.GuardChaseRules.HoldAfterAttack(attack, DaySettings.Chase));
+            ChaseAttacker(manager, playerEye, attack, PoliticalShift.Guard.GuardChaseRules.HoldAfterAttack(attack, DaySettings.Chase));
         }
 
         /// <summary>
@@ -943,12 +949,15 @@ namespace PoliticalShift.Counting
         /// Already after them: nothing more. Where he can't leave what he is doing - on another
         /// errand (the flashmob), at night, without a day patrol - the taser comes at once, as before.
         /// </summary>
-        private void ChaseAttacker(GameManager manager, Vector3 playerEye, float holdSeconds = 0f)
+        private void ChaseAttacker(GameManager manager, Vector3 playerEye, PoliticalShift.Tools.PlayerAttack weapon, float holdSeconds = 0f)
         {
             if (m_Chaser != null && m_Chaser.IsChasing)
             {
                 return;
             }
+
+            // What the player attacked with: he takes it when the taser lands (#3677).
+            m_ChaseWeapon = weapon;
 
             // Cleaning up after an egg (#3567) he drops the mess and goes after the player too (#3612);
             // the distraction sees the chase and lets him go.
@@ -998,6 +1007,9 @@ namespace PoliticalShift.Counting
 
         private PoliticalShift.Guard.GuardChaser m_Chaser;
 
+        /// <summary>What the player attacked with when the chase (or the taser on the spot) began (#3677).</summary>
+        private PoliticalShift.Tools.PlayerAttack m_ChaseWeapon;
+
         /// <summary>What he does about a distraction (#3567), null before Start.</summary>
         public PoliticalShift.Guard.GuardDistraction Distraction => m_Distraction;
 
@@ -1041,7 +1053,7 @@ namespace PoliticalShift.Counting
         /// <summary>The taser for an attack: he stands and stares at the player for a moment.</summary>
         private void CatchAttacker(GameManager manager, Vector3 playerEye)
         {
-            if (!PoliticalShift.Guard.GuardPenalty.Taser(manager))
+            if (!PoliticalShift.Guard.GuardPenalty.Taser(manager, m_ChaseWeapon))
             {
                 return;
             }
@@ -1078,6 +1090,13 @@ namespace PoliticalShift.Counting
 
             if (walking)
             {
+                // Its own volume times the SFX slider where it skips the mixer (WebGL, #3616).
+                if (m_DayStepsVolume < 0f)
+                {
+                    m_DayStepsVolume = m_DaySteps.volume;
+                }
+
+                m_DaySteps.volume = m_DayStepsVolume * Settings.AudioChannels.SourceFactor(Settings.AudioChannel.Sfx);
                 m_DaySteps.Play();
             }
             else

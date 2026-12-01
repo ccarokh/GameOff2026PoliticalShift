@@ -101,6 +101,12 @@ public class GameManager : MonoBehaviour
 
     private DisguiseState m_Disguise;
 
+    [Tooltip("The capsule character catalog of the player's character (#3666): the character editor in the main menu builds from it.")]
+    [SerializeField]
+    private PoliticalShift.Characters.CharacterPartCatalog m_CharacterCatalog;
+
+    private PlayerCharacter m_Character;
+
     /// <summary>Default party, candidates (names, party colours) and other tuned values of the game.</summary>
     [Header("Election")]
     [SerializeField]
@@ -122,6 +128,7 @@ public class GameManager : MonoBehaviour
 
     private PoliticalShift.Shop.ShopState m_Shop;
     private PoliticalShift.Printing.PaperStock m_Paper;
+    private PoliticalShift.GuardRoom.EggPocket m_Egg;
 
     private ElectionStats m_Stats;
 
@@ -229,6 +236,20 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public PoliticalShift.Printing.PaperStock Paper => m_Paper ??= new PoliticalShift.Printing.PaperStock();
 
+    /// <summary>
+    /// The egg in the player's pocket (#3660): taken from the carton in the management office, used
+    /// by the microwave. One instance for the session like Paper; kept from day to day and in the
+    /// savegame, back to the day's start on a restarted day, none with a new campaign (StartDay).
+    /// </summary>
+    public PoliticalShift.GuardRoom.EggPocket Egg => m_Egg ??= new PoliticalShift.GuardRoom.EggPocket();
+
+    /// <summary>
+    /// The weapons a guard took off the player today (#3677, GuardPenalty): out of the slot bar
+    /// until the day is over. Every level starts with all of them again - a new day, the day
+    /// played again and a loaded campaign alike.
+    /// </summary>
+    public PoliticalShift.Tools.ConfiscatedWeapons Confiscated { get; } = new();
+
     /// <summary>The ballot printer's level (#3631): 0 = none bought.</summary>
     public int PrinterLevel => PoliticalShift.Shop.UpgradeEffects.PrinterLevel(Shop);
 
@@ -258,6 +279,9 @@ public class GameManager : MonoBehaviour
             {
                 m_Suspicion = new PoliticalShift.Counting.SuspicionState();
                 m_Suspicion.Maxed += Arrest;
+
+                // Rising suspicion is heard (#3594): a short warning tone of the menus' kind.
+                m_Suspicion.Risen += () => PoliticalShift.Sounds.Sfx.Play(PoliticalShift.Sounds.SfxSound.SuspicionUp, Vector3.zero);
             }
 
             return m_Suspicion;
@@ -501,6 +525,12 @@ public class GameManager : MonoBehaviour
 
     public bool IsInMainMenu => SceneManager.GetActiveScene().name == m_MainMenuSceneName;
 
+    /// <summary>The scene of the levels - the one the main menu's live backdrop loads behind it (#3636).</summary>
+    public string GameSceneName => m_GameSceneName;
+
+    /// <summary>What the upgrade computer sells (null without a catalog asset).</summary>
+    public PoliticalShift.Shop.ShopCatalog ShopCatalog => m_ShopCatalog;
+
     /// <summary>
     /// The election's clock stands although the run is not over - before the player punches
     /// in (#3532) and in the pause. What moves the day on waits with it: voters coming in and
@@ -660,6 +690,26 @@ public class GameManager : MonoBehaviour
         return party == Party.Red ? "party_red" : "party_blue";
     }
 
+    /// <summary>The catalog the player's character is built from (#3666).</summary>
+    public PoliticalShift.Characters.CharacterPartCatalog CharacterCatalog => m_CharacterCatalog;
+
+    /// <summary>
+    /// The player's character of the running campaign (#3666): set by the character editor before
+    /// a new campaign starts, read from the savegame by Continue, saved with every day. Null until
+    /// then - CharacterFor gives the fixed one of an older savegame instead.
+    /// </summary>
+    public PlayerCharacter Character
+    {
+        get => m_Character;
+        set => m_Character = value;
+    }
+
+    /// <summary>The character of the campaign, or the fixed one if there is none yet (a level started without the main menu).</summary>
+    public PlayerCharacter CharacterFor(PoliticalShift.Characters.CharacterPartCatalog catalog)
+    {
+        return m_Character ??= PlayerCharacter.Legacy(catalog != null ? catalog : m_CharacterCatalog);
+    }
+
     /// <summary>
     /// Starts a new campaign in the game scene with the party the player has now (PlayerParty).
     /// The saved campaign is gone (the main menu asks before).
@@ -715,6 +765,10 @@ public class GameManager : MonoBehaviour
         }
 
         PlayerParty = party;
+
+        // The character the campaign was started with (#3666); a savegame from before the editor gets the fixed one.
+        m_Character = data.Character != null && data.Character.Made ? data.Character.Clone() : PlayerCharacter.Legacy(m_CharacterCatalog);
+
         Campaign.Restore(results, data.NextElection, data.HighestOrNext, data.HeadStartAdjustment, data.Completed);
         if (election > 0)
         {
@@ -731,6 +785,9 @@ public class GameManager : MonoBehaviour
 
         // What lay in the printer's tray and in the pockets when the last day ended (#3631).
         Paper.Restore(data.PrinterTray, data.Pocket);
+
+        // And the egg in the pocket (#3660); the carton is the eggs owned, restored with the shop.
+        Egg.Restore(data.EggInPocket);
 
         // Like "Next Election": the next day with the money and purchases as they are.
         m_NextStart = LevelStart.NextDay;
@@ -935,6 +992,12 @@ public class GameManager : MonoBehaviour
             Player.gameObject.AddComponent<PoliticalShift.Tools.PlayerTools>();
         }
 
+        // The player's footsteps (#3594): heard while walking, not while sneaking crouched.
+        if (!Player.TryGetComponent(out PoliticalShift.Sounds.PlayerFootsteps _))
+        {
+            Player.gameObject.AddComponent<PoliticalShift.Sounds.PlayerFootsteps>();
+        }
+
         // Every hint goes into the one yellow box at the bottom (#3627, ShiftHud), like the punch
         // clock's since #3576: the overlay keeps only the crosshair.
         if (Player.Interactor != null)
@@ -1045,7 +1108,9 @@ public class GameManager : MonoBehaviour
 
     private void OnPlayerPauseRequested()
     {
-        if (IsElectionOver)
+        // Not over the end screen, and not while the TV switches (#3688): a pause opened under
+        // the switch would stand over the next picture.
+        if (IsElectionOver || Hud.TvSwitch.IsBusy)
         {
             return;
         }
@@ -1089,6 +1154,7 @@ public class GameManager : MonoBehaviour
         // The manager outlives the level - a new day must not keep the disguise or the
         // votes of the last one. Money and purchases depend on how the day starts.
         Disguise.Reset();
+        Confiscated.Reset();
         Votes.Reset();
         Official.Reset();
         Suspicion.Reset();
@@ -1146,6 +1212,7 @@ public class GameManager : MonoBehaviour
             Wallet.Reset(Campaign.DayStartMoney);
             Shop.Restore(Campaign.DayStartItems);
             Paper.Restore(Campaign.DayStartTray, Campaign.DayStartPocket);
+            Egg.Restore(Campaign.DayStartEgg);
         }
         else
         {
@@ -1153,11 +1220,13 @@ public class GameManager : MonoBehaviour
             Wallet.Reset(StartingMoney);
             Shop.Reset();
             Paper.Reset();
+            Egg.Reset();
         }
 
         DrawDuel(start, running);
         Campaign.MarkDayStart(Wallet.Balance, Shop.Owned);
         Campaign.MarkDayStartPaper(Paper.Tray, Paper.Pocket);
+        Campaign.MarkDayStartEgg(Egg.HasEgg);
         Stats.Reset(Wallet.Balance);
 
         // The election of this day, taken once: the campaign moves on while the end
@@ -1172,7 +1241,13 @@ public class GameManager : MonoBehaviour
     /// a fresh order, a new day the next duel of it, a restart of the day keeps both. Without
     /// duels in the settings the party stays as it is.
     /// </summary>
-    private void DrawDuel(LevelStart start, bool running)
+    /// <summary>How likely the duel at <paramref name="index"/> runs when its turn comes (#3684, Duel.Chance).</summary>
+    private float DuelChance(int index)
+    {
+        return m_Settings != null && index >= 0 && index < m_Settings.DuelCount && m_Settings.Duels[index] != null ? m_Settings.Duels[index].Chance : 1f;
+    }
+
+        private void DrawDuel(LevelStart start, bool running)
     {
         int count = m_Settings != null ? m_Settings.DuelCount : 0;
         if (count == 0)
@@ -1187,12 +1262,12 @@ public class GameManager : MonoBehaviour
         }
         else if (start == LevelStart.NextDay && running)
         {
-            duels.Advance(count, () => UnityEngine.Random.value);
+            duels.Advance(count, () => UnityEngine.Random.value, DuelChance);
         }
         else
         {
             // Every campaign opens with the same plain pair (#3624), the rest stays shuffled.
-            duels.Begin(count, () => UnityEngine.Random.value, m_Settings.FirstDuel);
+            duels.Begin(count, () => UnityEngine.Random.value, m_Settings.FirstDuel, DuelChance);
         }
 
         PlayerParty = duels.Target;
@@ -1287,6 +1362,8 @@ public class GameManager : MonoBehaviour
         // The printer's tray and the pockets go into the next day (#3631) - after an arrest as the day began.
         save.PrinterTray = m_Arrested ? Campaign.DayStartTray : Paper.Tray;
         save.Pocket = m_Arrested ? Campaign.DayStartPocket : Paper.Pocket;
+        save.EggInPocket = m_Arrested ? Campaign.DayStartEgg : Egg.HasEgg;
+        save.Character = CharacterFor(m_CharacterCatalog).Clone();
         PoliticalShift.Savegame.CampaignSave.Write(save);
 
         // A pause that is open now (debug skip from the menu) must not stay over the end screen.
@@ -1304,6 +1381,26 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        // Out of a level - restart, next election, main menu - the picture switches off first,
+        // the way the main menu's does (#3688); it stays black over the load until the next
+        // screen switches on. The main menu switches its own picture off.
+        if (Application.isPlaying && !IsInMainMenu && !Hud.TvSwitch.IsBlack)
+        {
+            if (Hud.TvSwitch.IsSwitchingOff)
+            {
+                // A second click while the picture goes: the first one counts.
+                return;
+            }
+
+            Hud.TvSwitch.Instance.SwitchOff(null, () => LoadNow(sceneName));
+            return;
+        }
+
+        LoadNow(sceneName);
+    }
+
+    private void LoadNow(string sceneName)
+    {
         // A scene loaded while paused would start with the time still stopped - and one
         // loaded while sitting still sped up (#3503).
         SetPaused(false);
@@ -1314,6 +1411,13 @@ public class GameManager : MonoBehaviour
         if (Player != null)
         {
             Player.KeepCursorWhenDisabled = sceneName != m_MainMenuSceneName;
+        }
+
+        // The live backdrop of the main menu has the level loaded already (#3636): it only
+        // becomes the running one, set up like a freshly loaded level.
+        if (PreloadedLevel.TryEnter(sceneName, SetUpScene))
+        {
+            return;
         }
 
         SceneManager.LoadScene(sceneName);

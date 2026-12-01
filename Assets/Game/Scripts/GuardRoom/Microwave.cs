@@ -26,7 +26,7 @@ namespace PoliticalShift.GuardRoom
     {
         None,
 
-        /// <summary>No eggs (bought in the upgrade computer).</summary>
+        /// <summary>No egg in the pocket (#3660: fetched from the carton in the management office).</summary>
         NoEggs,
 
         /// <summary>One cooks, or the last one still sticks to the walls: a second one keeps nobody longer.</summary>
@@ -54,6 +54,23 @@ namespace PoliticalShift.GuardRoom
             return pollingStationOpen ? MicrowaveBlock.None : MicrowaveBlock.NotNow;
         }
 
+        /// <summary>
+        /// What the microwave tells the player who can't put one in (#3660): with eggs in the
+        /// carton but none in the pocket, why one couldn't go in anyway comes first (Busy, NotNow);
+        /// only a microwave ready for it sends the player for one (NoEggs). None bought at all:
+        /// NoEggs, which says nothing.
+        /// </summary>
+        public static MicrowaveBlock ReasonOf(bool inPocket, int carton, MicrowaveState state, bool pollingStationOpen)
+        {
+            if (!inPocket && carton <= 0)
+            {
+                return MicrowaveBlock.NoEggs;
+            }
+
+            MicrowaveBlock withAnEgg = BlockOf(1, state, pollingStationOpen);
+            return withAnEgg == MicrowaveBlock.None && !inPocket ? MicrowaveBlock.NoEggs : withAnEgg;
+        }
+
         /// <summary>The seconds on the display: rounded up, never below 0.</summary>
         public static int Countdown(float secondsLeft) => Mathf.Max(0, Mathf.CeilToInt(secondsLeft));
 
@@ -68,8 +85,9 @@ namespace PoliticalShift.GuardRoom
     }
 
     /**
-     * The microwave in the guard room (#3567): E puts one of the bought eggs in (UpgradeEffects.Eggs)
-     * and starts it. The light goes on, the plate turns, a countdown of a few seconds runs - time
+     * The microwave in the guard room (#3567): E puts the egg from the player's pocket in and starts
+     * it (#3660: bought eggs are delivered in a carton to the management office, taken one at a time,
+     * EggCarton, GameManager.Egg). The light goes on, the plate turns, a countdown of a few seconds runs - time
      * to get out - then it pops: the door flies open, egg on the walls. The pop draws the election
      * supervisor (Distractions, GuardDistraction): he walks over and cleans up for his game minutes,
      * seeing nothing of the corridor. The guard on his post stays where he is.
@@ -164,7 +182,18 @@ namespace PoliticalShift.GuardRoom
             }
         }
 
+        /// <summary>Eggs at hand (#3660): the one in the pocket, or none.</summary>
         private static int Eggs
+        {
+            get
+            {
+                GameManager manager = GameManager.Instance;
+                return manager != null && manager.Egg.HasEgg ? 1 : 0;
+            }
+        }
+
+        /// <summary>Eggs still in the carton in the management office (#3660).</summary>
+        private static int Carton
         {
             get
             {
@@ -184,13 +213,15 @@ namespace PoliticalShift.GuardRoom
 
         public MicrowaveBlock Block => MicrowaveRules.BlockOf(Eggs, m_State, PollingStationOpen);
 
-        public override string Prompt => Texts.Get(MicrowaveTexts.PutKey, Eggs);
+        public override string Prompt => Texts.Get(MicrowaveTexts.PutKey);
 
-        public override string BlockedReason => Block switch
+        public override string BlockedReason => MicrowaveRules.ReasonOf(Eggs > 0, Carton, m_State, PollingStationOpen) switch
         {
             MicrowaveBlock.Busy => Texts.Get(MicrowaveTexts.BusyKey),
             MicrowaveBlock.NotNow => Texts.Get(MicrowaveTexts.NotNowKey),
-            // No eggs: nothing to say - the microwave is only a microwave then.
+            // No egg in the pocket but some in the carton: fetch one (#3660). None bought: nothing
+            // to say - the microwave is only a microwave then.
+            MicrowaveBlock.NoEggs when EggRules.AsksForEgg(Eggs > 0, Carton) => Texts.Get(MicrowaveTexts.GetEggKey),
             _ => string.Empty,
         };
 
@@ -241,7 +272,7 @@ namespace PoliticalShift.GuardRoom
         protected override void OnInteractionStarted(PlayerController player)
         {
             GameManager manager = GameManager.Instance;
-            if (manager == null || Block != MicrowaveBlock.None || !PoliticalShift.Shop.UpgradeEffects.TryUseEgg(manager.Shop))
+            if (manager == null || Block != MicrowaveBlock.None || !manager.Egg.TryUse())
             {
                 return;
             }
@@ -404,7 +435,8 @@ namespace PoliticalShift.GuardRoom
             plate.transform.SetPositionAndRotation(window.center + Vector3.down * (window.extents.y * 0.65f) + DoorSide * (window.extents.z + 0.004f),
                 Quaternion.LookRotation(DoorSide));
             plate.transform.localScale = new Vector3(window.size.x * 0.7f / transform.lossyScale.x, 0.012f / transform.lossyScale.y, 0.004f / transform.lossyScale.z);
-            plate.GetComponent<Renderer>().material.color = new Color(0.55f, 0.5f, 0.42f, 1f);
+            // URP's Lit (#3660): the primitive's own Standard material draws nothing in the player.
+            LitPaint.Paint(plate.GetComponent<Renderer>(), new Color(0.55f, 0.5f, 0.42f, 1f));
             plate.SetActive(false);
             m_Plate = plate.transform;
 
@@ -560,7 +592,7 @@ namespace PoliticalShift.GuardRoom
             blob.transform.SetPositionAndRotation(at, rotation ?? Quaternion.identity);
             blob.transform.localScale = new Vector3(size.x / transform.lossyScale.x, size.y / transform.lossyScale.y, size.z / transform.lossyScale.z);
             var renderer = blob.GetComponent<Renderer>();
-            renderer.material.color = color;
+            LitPaint.Paint(renderer, color);
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             return blob;
         }
@@ -592,8 +624,11 @@ namespace PoliticalShift.GuardRoom
     /// <summary>The texts of the microwave (#3567), Hud table.</summary>
     public static class MicrowaveTexts
     {
-        /// <summary>"Put an egg in the microwave ({0} left)".</summary>
+        /// <summary>"Put the egg in the microwave" (#3660: the one from the pocket).</summary>
         public const string PutKey = "microwave_put";
+
+        /// <summary>"Get an egg from the management office" (#3660): none in the pocket, some in the carton.</summary>
+        public const string GetEggKey = "microwave_get_egg";
 
         /// <summary>"Not now - it's not clean yet".</summary>
         public const string BusyKey = "microwave_busy";

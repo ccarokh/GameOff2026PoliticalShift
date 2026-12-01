@@ -10,10 +10,12 @@ namespace PoliticalShift.Tools
      * What the scene needs to know about the player's weapons (#3548), whichever weapon it
      * is and whoever the spawned player is:
      *
-     * - VoterAttacked: a weapon hit somebody and the hit counted - a hammer blow (#3526) or
-     *   a squirt of the water pistol. The election supervisor and the guards at their posts
-     *   watch for it: in their view that is an arrest. Out of their view they may hear it
-     *   (#3577, GameNoise) and turn round.
+     * - VoterAttacked: a weapon hit somebody - a hammer blow (#3526), a punch, a dart or the
+     *   stream of the water pistol. The election supervisor and the guards at their posts
+     *   watch for it: in their view that is an arrest, also when the hit does nothing to the
+     *   voter any more (#3658: already wet, nerfed or lying on the floor - HitReaction.Ignored).
+     *   Out of their view they may hear it (#3577, GameNoise) and turn round; a hit that does
+     *   nothing is quieter (GameNoise.RepeatHit).
      * - AttackTarget: a weapon of the player hit one of the guards themselves (#3561,
      *   IPlayerAttackTarget) - he notices that whichever way he looks.
      * - AnyDrawn: one of the player's CONSPICUOUS weapons is drawn (the fists are not) - then
@@ -48,20 +50,40 @@ namespace PoliticalShift.Tools
         /// <summary>How high above a hit voter's feet its hit is heard from (#3577): about its chest.</summary>
         public const float NoiseHeight = 1.1f;
 
-        /// <summary>A weapon hit a voter and it counted: the voter, its reaction and the player's eye position.</summary>
-        public static event Action<VoterNpc, HitReaction, Vector3> VoterAttacked;
+        /// <summary>
+        /// A weapon of the player hit a voter: the voter, its reaction, the player's eye position
+        /// and the weapon - a guard who catches the player for it takes that one (#3677). Ignored
+        /// too (#3658): the voter takes no notice, a guard who sees it does.
+        /// </summary>
+        public static event Action<VoterNpc, HitReaction, Vector3, PlayerAttack> VoterAttacked;
 
-        /// <summary>Called by the weapons after a hit; ignored hits are not reported.</summary>
-        public static void ReportAttack(VoterNpc voter, HitReaction reaction, Vector3 playerEye)
+        /// <summary>
+        /// Called by the weapons after a hit on a voter, whatever it did to the voter - not
+        /// during a truce. <paramref name="attack"/> is the weapon. With <paramref name="heard"/>
+        /// the hit is also a noise (<see cref="NoiseOf"/>); the water pistol makes it once per
+        /// voter and stream.
+        /// </summary>
+        public static void ReportAttack(VoterNpc voter, HitReaction reaction, Vector3 playerEye, PlayerAttack attack, bool heard = true)
         {
-            if (voter != null && reaction != HitReaction.Ignored && !Truce)
+            if (!Reports(voter != null, Truce))
             {
-                VoterAttacked?.Invoke(voter, reaction, playerEye);
+                return;
+            }
 
-                // The hit and the voter's cry can be heard: a guard nearby turns to look (#3577).
-                GameNoise.Make(voter.transform.position + Vector3.up * NoiseHeight, GameNoise.Hit);
+            VoterAttacked?.Invoke(voter, reaction, playerEye, attack);
+
+            // The hit (and the voter's cry) can be heard: a guard nearby turns to look (#3577).
+            if (heard)
+            {
+                GameNoise.Make(voter.transform.position + Vector3.up * NoiseHeight, NoiseOf(reaction));
             }
         }
+
+        /// <summary>Whether a hit on a voter is reported (#3658): any hit on one, never during a truce.</summary>
+        public static bool Reports(bool voterHit, bool truce) => voterHit && !truce;
+
+        /// <summary>How loud a hit is (#3658): a voter that takes no notice of it doesn't cry out, only the hit is heard.</summary>
+        public static float NoiseOf(HitReaction reaction) => reaction == HitReaction.Ignored ? GameNoise.RepeatHit : GameNoise.Hit;
 
         /// <summary>Whether a hit on something besides a voter counts (#3561): only the player's, and never during a truce.</summary>
         public static bool CountsAsAttack(bool truce, bool byPlayer) => byPlayer && !truce;
@@ -153,8 +175,19 @@ namespace PoliticalShift.Tools
         public static VoterNpc FindVoter(Transform owner, Vector3 origin, Vector3 direction, float radius, float range,
             RaycastHit[] buffer, out RaycastHit hit, out bool hitSomething)
         {
+            return FindVoter(owner, origin, direction, radius, range, buffer, out hit, out hitSomething, out _);
+        }
+
+        /// <summary>
+        /// As above; <paramref name="lying"/> is the first knocked-out voter the cast passed by
+        /// on its way (#3658) - not hit, but a guard who sees the blow on him counts it.
+        /// </summary>
+        public static VoterNpc FindVoter(Transform owner, Vector3 origin, Vector3 direction, float radius, float range,
+            RaycastHit[] buffer, out RaycastHit hit, out bool hitSomething, out VoterNpc lying)
+        {
             hit = default;
             hitSomething = false;
+            lying = null;
             int count = Physics.SphereCastNonAlloc(origin, radius, direction, buffer, range, ~0, QueryTriggerInteraction.Ignore);
             Array.Sort(buffer, 0, count, HitDistanceComparer.Instance);
 
@@ -169,6 +202,11 @@ namespace PoliticalShift.Tools
                 VoterNpc voter = collider.GetComponentInParent<VoterNpc>();
                 if (voter != null && voter.State == VoterState.KnockedOut)
                 {
+                    if (lying == null)
+                    {
+                        lying = voter;
+                    }
+
                     continue;
                 }
 

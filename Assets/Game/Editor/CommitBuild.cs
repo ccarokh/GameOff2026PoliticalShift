@@ -23,6 +23,9 @@ using Debug = UnityEngine.Debug;
  * Over the Unity MCP use StartBuildLinux: it returns at once and the build runs on
  * the next editor update - a blocking BuildLinux call outlasts the MCP timeout.
  *
+ * The main menu's backdrop (#3636, MenuBackdropBuild): -menuBackdrop video|live on the
+ * command line, otherwise the checkout's setting (a fresh checkout: live); the result names it.
+ *
  * The active platform of the editor is never switched: if it is not Linux the build
  * is refused, because a switch reimports the whole project.
  */
@@ -55,6 +58,9 @@ public static class CommitBuild
         public string Executable = string.Empty;
         public string Commit = string.Empty;
 
+        /// <summary>The main menu's backdrop of the build and what that left out (#3636).</summary>
+        public string Backdrop = string.Empty;
+
         /// <summary>The working tree had changes that are not in the commit (git status --porcelain).</summary>
         public bool Dirty;
 
@@ -82,6 +88,11 @@ public static class CommitBuild
             text.AppendLine($"  Duration: {DurationSeconds:0.0} s, size: {SizeBytes / (1024.0 * 1024.0):0.0} MB");
             text.AppendLine($"  Errors: {ErrorCount}, warnings: {WarningCount}");
             text.AppendLine($"  Scenes: {string.Join(", ", Scenes)}");
+            if (!string.IsNullOrEmpty(Backdrop))
+            {
+                text.AppendLine($"  {Backdrop}");
+            }
+
             AppendList(text, "Dirty files", DirtyFiles);
             AppendList(text, "Unsaved scenes (not in the build)", UnsavedScenes);
             AppendList(text, "Error messages", Errors);
@@ -300,9 +311,16 @@ public static class CommitBuild
             options = BuildOptions.None,
         };
 
-        // The version line in the main menu (#3533) - written after the dirty check.
+        if (!MenuBackdropBuild.TryResolveForThisBuild(out PoliticalShift.Menus.MenuBackdropKind backdrop, out string backdropError))
+        {
+            result.Outcome = $"Refused: {backdropError}.";
+            return;
+        }
+
+        // The version line in the main menu (#3533) and its backdrop (#3636) - written after the dirty check.
         BuildReport report;
         BuildVersionFile.Write(result.Commit, result.Dirty, buildTime);
+        MenuBackdropBuild.Write(backdrop);
         try
         {
             report = BuildPipeline.BuildPlayer(options);
@@ -310,7 +328,12 @@ public static class CommitBuild
         finally
         {
             BuildVersionFile.Remove();
+            MenuBackdropBuild.Remove();
         }
+
+        result.Backdrop = report.summary.result == BuildResult.Succeeded
+            ? MenuBackdropBuild.Finish(backdrop, folder)
+            : $"Menu backdrop: {PoliticalShift.Menus.MenuBackdrop.Name(backdrop)}";
 
         BuildSummary summary = report.summary;
 

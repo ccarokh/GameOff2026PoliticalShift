@@ -113,6 +113,24 @@ public class SeatRulesTests
         Assert.AreEqual(0f, SeatRules.SitterInset(0f, 0.32f, -1f), 1e-4f);
     }
 
+    /// <summary>
+    /// A figure sits no further out than leaves the end of the seat free (#3611): at the very
+    /// end its body covered the seat, and from the end of the bench one saw it sitting over the
+    /// dark side panel with no bench to be seen.
+    /// </summary>
+    [Test]
+    public void SitterReach_LeavesTheEndOfTheSeatFree()
+    {
+        const float half = 0.9f, margin = 0.35f;
+        float broad = SeatRules.SitterReach(half, margin, 0.32f);
+        Assert.AreEqual(half - 0.32f - SeatRules.SitterEndClearance, broad, 1e-4f);
+        Assert.GreaterOrEqual(half - (broad + 0.32f), SeatRules.SitterEndClearance - 1e-4f, "seat free at the end");
+        Assert.Greater(SeatRules.SitterReach(half, margin, 0.2f), broad, "a slim one may sit further out");
+        Assert.AreEqual(half - margin, SeatRules.SitterReach(half, margin, 0f), 1e-4f, "never further out than the bench's own margin");
+        Assert.AreEqual(0f, SeatRules.SitterReach(0.4f, margin, 0.32f), "a short bench: the middle");
+        Assert.AreEqual(0f, SeatRules.SitterReach(0f, margin, 0.32f), "a chair: its one place");
+    }
+
     [Test]
     public void SitterRootHeight_PutsTheBottomOfTheBodyOnTheSurface()
     {

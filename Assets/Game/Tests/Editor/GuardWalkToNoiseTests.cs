@@ -6,23 +6,33 @@ using UnityEngine;
 
 /// <summary>
 /// A guard who walks over to a noise (#3577): after turning to it he stands a moment, walks
-/// slowly towards it over the NavMesh - at most WalkDistance, never through a door, never right
-/// up to it - looks around there and walks back to where he set off, then turns back.
+/// towards it over the NavMesh, brisk but below his own pace - at most WalkDistance, never
+/// through a door, never right up to it - looks around there and walks back to where he set
+/// off, then turns back.
 /// </summary>
 public class GuardWalkToNoiseTests
 {
     private static GuardHearingSettings Defaults => new();
 
     [Test]
-    public void TheSettings_HaveTheWalk_Slow_AndShort()
+    public void TheSettings_HaveTheWalk_BriskButNoChase_AndFarEnoughToSee()
     {
+        // Tested by the user (#3577): he could come a little quicker and further towards the noise.
         GuardHearingSettings settings = Defaults;
-        Assert.Greater(settings.WalkDistance, 0f);
-        Assert.Less(settings.WalkSpeedFactor, 0.6f, "a cautious look, well below his walk");
+        Assert.That(settings.WalkDistance, Is.InRange(6f, 8f), "far enough to come and see");
+        Assert.That(settings.WalkSpeedFactor, Is.InRange(0.6f, 0.7f), "quicker than a cautious look, still below his walk: no chase");
         Assert.Greater(settings.LookAroundSeconds, 0f);
-        Assert.Greater(settings.StopShort, 0f);
+        Assert.That(settings.StopShort, Is.InRange(0.5f, 1f), "close, but not right up to it");
 
-        var asset = AssetDatabase.LoadAssetAtPath<GuardDaySettings>("Assets/Game/Settings/GuardDaySettings.asset");
+        // A noise 7 m off in the open: he comes up to StopShort of it - with 4 m he stopped halfway.
+        var noise = new Vector3(0f, 0f, 7f);
+        List<Vector3> way = GuardHearingRules.ApproachPath(new List<Vector3> { Vector3.zero, noise }, noise, settings.WalkDistance, settings.StopShort, null);
+        Assert.AreEqual(7f - settings.StopShort, GuardHearingRules.Length(way), 1e-3f);
+        var far = new Vector3(0f, 0f, 12f);
+        way = GuardHearingRules.ApproachPath(new List<Vector3> { Vector3.zero, far }, far, settings.WalkDistance, settings.StopShort, null);
+        Assert.AreEqual(settings.WalkDistance, GuardHearingRules.Length(way), 1e-3f, "further off: as far as he walks");
+
+        var asset = AssetDatabase.LoadAssetAtPath<GuardDaySettings>("Assets/Config/Guards/GuardDaySettings.asset");
         Assert.IsNotNull(asset);
         Assert.Greater(asset.Hearing.WalkDistance, 0f, "the asset has the walk too");
     }

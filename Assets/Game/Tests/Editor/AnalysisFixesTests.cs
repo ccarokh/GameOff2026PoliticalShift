@@ -238,3 +238,37 @@ public class FitToWidthTests
         Assert.AreEqual(0.55f, ShiftScreen.FitFactor(4000f, 800f), 1e-4f);
     }
 }
+
+/// <summary>The shift screen's room covers every shape of screen (#3695).</summary>
+public class ShiftStageCoverTests
+{
+    private static readonly Vector2 Design = new(1920f, 1080f);
+
+    [Test]
+    public void At16To9_TheRoomKeepsItsSize()
+    {
+        Assert.AreEqual(1f, ShiftScreen.CoverScale(new Vector2(1920f, 1080f), Design), 1e-4f);
+    }
+
+    [Test]
+    public void AWideScreen_ScalesByItsWidth_SoNoStripStaysDark()
+    {
+        // 1280 x 633 in the browser: the Expand canvas is 2184 x 1080.
+        float scale = ShiftScreen.CoverScale(new Vector2(2184f, 1080f), Design);
+        Assert.AreEqual(2184f / 1920f, scale, 1e-4f);
+        Assert.GreaterOrEqual(Design.x * scale, 2184f - 1e-3f);
+        Assert.GreaterOrEqual(Design.y * scale, 1080f - 1e-3f);
+    }
+
+    [Test]
+    public void ANarrowScreen_ScalesByItsHeight()
+    {
+        Assert.AreEqual(1440f / 1080f, ShiftScreen.CoverScale(new Vector2(1920f, 1440f), Design), 1e-4f);
+    }
+
+    [Test]
+    public void AnUnknownSize_LeavesTheRoomAlone()
+    {
+        Assert.AreEqual(1f, ShiftScreen.CoverScale(Vector2.zero, Design));
+    }
+}

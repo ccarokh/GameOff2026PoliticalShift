@@ -135,24 +135,34 @@ namespace PoliticalShift.Menus
     /**
      * The credits (#3615): who made the game and everything in it that we did not make
      * ourselves - the music with the attribution its licence asks for on an easy-to-find
-     * credits screen, models, animations, fonts. Derived from CREDITS.md; its texts are in
-     * the "Menu" table, the licence lines stay English in both languages.
+     * credits screen, models, animations, fonts - and at the end the licence texts the fonts
+     * (SIL OFL 1.1) and the soundfont of some sounds (MIT) ask to go along (#3645). Derived
+     * from CREDITS.md; its texts are in the "Menu" table, the licence lines stay English in
+     * both languages.
      */
     public class MenuCreditsPage : MonoBehaviour
     {
         private const float ScrollSpeed = 900f;
 
+        /// <summary>The height of a line of the body text (26 px, line spacing 1.05) on the canvas.</summary>
+        public const float BodyLine = 26f * 1.05f * 1.15f;
+
+        /// <summary>Lines one notch of the mouse wheel moves the credits (#3681): readable, not a jump.</summary>
+        public const float LinesPerNotch = 2.5f;
+
         /// <summary>The sections: a heading key and its lines; the music is set on paper.</summary>
         private static readonly (string head, string[] lines, bool paper)[] s_Sections =
         {
-            ("CreditsTeamHead", new[] { "CreditsTeam01", "CreditsTeam02" }, false),
-            ("CreditsMusicHead", new[] { "CreditsMusic01" }, true),
+            ("CreditsTeamHead", new[] { "CreditsTeam01", "CreditsTeam02", "CreditsTeam03" }, false),
+            ("CreditsMusicHead", new[] { "CreditsMusic01", "CreditsMusic02", "CreditsMusic03", "CreditsMusic04" }, true),
             ("CreditsModelsHead", new[] { "CreditsModels01", "CreditsModels02" }, false),
             ("CreditsAnimationsHead", new[] { "CreditsAnimations01", "CreditsAnimations02", "CreditsAnimations03" }, false),
-            ("CreditsFontsHead", new[] { "CreditsFonts01", "CreditsFonts02" }, false),
+            ("CreditsFontsHead", new[] { "CreditsFonts01", "CreditsFonts02", "CreditsFonts03", "CreditsFonts04", "CreditsFonts05" }, false),
             ("CreditsArtHead", new[] { "CreditsArt01" }, false),
-            ("CreditsSoundsHead", new[] { "CreditsSounds01" }, false),
-            ("CreditsToolsHead", new[] { "CreditsTools01" }, false),
+            ("CreditsSoundsHead", new[] { "CreditsSounds01", "CreditsSounds02" }, false),
+            ("CreditsToolsHead", new[] { "CreditsTools01", "CreditsTools02" }, false),
+            // The licence texts the fonts and the soundfont ask to go along (#3645).
+            ("CreditsLicencesHead", new[] { "CreditsLicences01", "CreditsLicences02", "CreditsLicences03", "CreditsLicences04" }, false),
         };
 
         private ScrollRect m_Scroll;
@@ -237,7 +247,8 @@ namespace PoliticalShift.Menus
             credits.m_Scroll.horizontal = false;
             credits.m_Scroll.vertical = true;
             credits.m_Scroll.movementType = ScrollRect.MovementType.Clamped;
-            credits.m_Scroll.scrollSensitivity = 60f;
+            // The wheel by notches of a few lines (#3681), the same in the browser as on the desktop.
+            panel.gameObject.AddComponent<global::Hud.WheelScroll>().Step = LinesPerNotch * BodyLine;
             credits.m_Scroll.verticalScrollbar = bar;
             credits.m_Scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHideAndExpandViewport;
 

@@ -21,21 +21,32 @@ using UnityEngine.UI;
  * the other with a channel cut between them (UiVideoFeed) - under the channel logo, the
  * camera's caption with a running clock, and the news ticker.
  *
- * 1. Intro: the picture switches on like an old TV (a white line that opens up), the title
- *    slams in, then "Press any key". A key during the intro finishes it at once; the first
- *    half second is deaf, so the click that focused the browser window does not skip it.
+ * 1. Intro: the screen stays black until the picture behind really moves - the video has
+ *    played its first moments, the live scene is on air (#3688; at most PictureWaitSeconds).
+ *    Then it switches on like an old TV (a white line that opens up), the title slams in,
+ *    then "Press any key". A key during the intro finishes it at once; the first half second
+ *    is deaf, so the click that focused the browser window does not skip it.
  * 2. Title to menu: the title glides from the middle into the top left corner and shrinks to
  *    its menu size, a red channel wipe runs over the left side and leaves the menu rows behind
  *    it, the card of the next election slides in from the right, the picture cuts to the next
- *    camera. Back from a level, the menu comes straight up - the title was seen.
+ *    camera. Back from a level, the menu comes straight up - the title was seen - once the
+ *    picture moves, switched on the same way (the level switched itself off, TvSwitch).
  * 3. Menu: Continue (with a savegame: its election, day and money), New Campaign (asks first
- *    when it would overwrite a savegame), Election Select (locked until the campaign is won,
+ *    when it would overwrite a savegame, then opens the character editor, #3666), Election Select (locked until the campaign is won,
  *    the chip says when), Controls, Settings, Credits, Exit (not in the browser, #3528).
  *    The pointer selects what it is over, so mouse, keyboard and gamepad always mark the
  *    same row; Esc / B goes back one step.
  * 4. Starting a level: the picture switches off (it collapses to a line and goes black),
- *    then the level loads. Buttons that start a level capture the mouse in the browser
- *    with their click (#3527).
+ *    then the level loads, and the screen stays black (TvSwitch) until the level's shift
+ *    screen switches on (#3688). Buttons that start a level capture the mouse in the
+ *    browser with their click (#3527). The shapes of switching off and on are the ones every
+ *    switch of the game uses (TvSwitchMotion).
+ *
+ * The backdrop is chosen when the game is built (#3636, MenuBackdrop): the recorded clips
+ * (Video), or the game scene itself (Live, LiveBackdrop) - loaded behind the menu, asleep, and
+ * filmed by one camera that jumps between the same six cameras; the stills stand until it has
+ * loaded, and starting a level then only wakes the loaded scene. Its one big hitch - letting
+ * the loaded scene in - is allowed during the switch-on, the title and the cuts.
  *
  * Everything is built in code on its own canvas, the way HUD and end screen are; the settings
  * panel stays the shared prefab on the scene's canvas, drawn above it. Texts come from the
@@ -77,6 +88,7 @@ public class MainMenuController : MonoBehaviour
         Credits,
         Controls,
         Settings,
+        Character,
         Leaving,
     }
 
@@ -128,7 +140,10 @@ public class MainMenuController : MonoBehaviour
     private const float ReopenDone = 1.25f;
 
     // Into a level: the picture switches off.
-    private const float LeaveDone = 0.5f;
+    private const float LeaveDone = TvSwitchMotion.OffSeconds;
+
+    /// <summary>The longest step the intro's animation takes in one frame - a hitch must not skip it.</summary>
+    private const float IntroStep = 0.1f;
 
     /// <summary>The title was seen this session: the menu comes up without it (back from a level).</summary>
     private static bool s_TitleSeen;
@@ -144,6 +159,24 @@ public class MainMenuController : MonoBehaviour
     [SerializeField]
     private Vector2Int m_FeedSize = new(1280, 720);
 
+    [Tooltip("Live backdrop (#3636): the largest size of the feed camera's picture - it renders as big as the feed is on the screen, up to this (#3652).")]
+    [SerializeField]
+    private Vector2Int m_LiveSize = new(640, 360);
+
+    [Tooltip("Live backdrop (#3636): pictures the feed camera renders per second.")]
+    [SerializeField, Min(1f)]
+    private float m_LiveFramesPerSecond = 15f;
+
+    [Tooltip("Live backdrop (#3663): the look of a surveillance camera the live picture is drawn with, like the videos have it (CctvFeed). Empty = the clean picture.")]
+    [SerializeField]
+    private Material m_LiveLook;
+
+    [Tooltip("Live backdrop (#3663): how strong that look is - 0 the clean picture, 1 as tuned in the material.")]
+    [SerializeField, Range(0f, 1f)]
+    private float m_LiveLookStrength = 1f;
+
+    private Material m_LiveLookInstance;
+
     [Tooltip("Menu keys of the lines of the news ticker.")]
     [SerializeField]
     private string[] m_TickerKeys = { "MenuTicker01", "MenuTicker02", "MenuTicker03", "MenuTicker04", "MenuTicker05", "MenuTicker06" };
@@ -151,6 +184,20 @@ public class MainMenuController : MonoBehaviour
     [Tooltip("Sorting order of the menu's canvas; the settings canvas must be above it.")]
     [SerializeField]
     private int m_SortingOrder;
+
+    [Tooltip("#3688: the screen stays black until the picture behind moves - but no longer than this (s), in case it never does.")]
+    [SerializeField, Min(0f)]
+    private float m_PictureWaitSeconds = 12f;
+
+    /// <summary>Still black, waiting for the picture behind to move (#3688).</summary>
+    private bool m_WaitingForPicture;
+    private float m_Waited;
+
+    /// <summary>
+    /// How long the menu's own black has to last at least (#3688): after a picture that went off
+    /// (the level's, or its own) the screen is black TvSwitch.BlackSeconds in all before it comes on.
+    /// </summary>
+    private float m_LeastBlack;
 
     private readonly List<MenuRow> m_MainRows = new();
     private readonly List<MenuRow> m_SelectRows = new();
@@ -166,6 +213,11 @@ public class MainMenuController : MonoBehaviour
     private float m_LiveTime;
     private Leave m_Leave;
     private int m_LeaveElection;
+
+    // The backdrop (#3636).
+    private MenuBackdropKind m_Backdrop;
+    private LiveBackdrop m_Live;
+    private float m_CutWindow;
 
     /// <summary>
     /// The UI is built. Not kept over a script reload in play mode: the menu's helper objects
@@ -234,6 +286,8 @@ public class MainMenuController : MonoBehaviour
     private Button m_ConfirmStart;
     private MenuCreditsPage m_CreditsPage;
     private MenuControlsPage m_ControlsPage;
+    private MenuCharacterPage m_CharacterPage;
+    private Fader m_CharacterFade;
 
     private Fader m_MainFade;
     private Fader m_SelectFade;
@@ -283,6 +337,8 @@ public class MainMenuController : MonoBehaviour
         {
             m_SettingsMenu.Closed += OnSettingsClosed;
         }
+
+        MenuBackdrop.Changed += OnBackdropChanged;
     }
 
     private void Start()
@@ -305,7 +361,30 @@ public class MainMenuController : MonoBehaviour
         }
 
         s_TitleSeen = true;
+
+        // The menu switches itself on (#3688): whatever black the level left behind goes, the
+        // menu's own black stands in until its picture moves.
+        m_WaitingForPicture = true;
+        m_Waited = 0f;
+        m_LeastBlack = 0f;
+        if (TvSwitch.Exists)
+        {
+            // The level went off before it loaded the menu: the black it has had counts.
+            if (m_State == State.ToMenu)
+            {
+                m_LeastBlack = Mathf.Max(0f, TvSwitch.BlackSeconds - TvSwitch.Instance.BlackFor);
+            }
+
+            TvSwitch.Instance.Clear();
+        }
+
         ApplyStatic();
+        m_Backdrop = MenuBackdrop.Current;
+        if (m_Backdrop == MenuBackdropKind.Live)
+        {
+            StartLive();
+        }
+
         m_Feed.Play(Clips(), 0);
     }
 
@@ -317,10 +396,17 @@ public class MainMenuController : MonoBehaviour
         {
             m_SettingsMenu.Closed -= OnSettingsClosed;
         }
+
+        MenuBackdrop.Changed -= OnBackdropChanged;
     }
 
     private void OnDestroy()
     {
+        if (m_LiveLookInstance != null)
+        {
+            Destroy(m_LiveLookInstance);
+        }
+
         m_CancelAction?.Dispose();
         foreach (var (text, handler) in m_Follows)
         {
@@ -345,11 +431,18 @@ public class MainMenuController : MonoBehaviour
         float dt = Time.unscaledDeltaTime;
         m_LiveTime += dt;
         UpdateLive();
+        UpdateBackdrop(dt);
 
         switch (m_State)
         {
             case State.Intro:
-                m_T += dt;
+                if (WaitForPicture(dt))
+                {
+                    AnimateIntro(0f);
+                    break;
+                }
+
+                m_T += Mathf.Min(dt, IntroStep);
                 if (m_T >= DeafSeconds && AnyPress())
                 {
                     m_T = IntroDone;
@@ -385,7 +478,13 @@ public class MainMenuController : MonoBehaviour
                     m_T = 0f;
                 }
 
-                m_T += dt;
+                if (reopen && WaitForPicture(dt))
+                {
+                    AnimateReopen(0f);
+                    break;
+                }
+
+                m_T += reopen ? Mathf.Min(dt, IntroStep) : dt;
                 if (m_T > 0.2f && AnyPress())
                 {
                     m_T = reopen ? ReopenDone : ToMenuDone;
@@ -432,6 +531,36 @@ public class MainMenuController : MonoBehaviour
     }
 
     private bool m_Reopening;
+
+    /// <summary>
+    /// True while the screen is to stay black (#3688): until the picture behind moves, there
+    /// is nothing left to wait for (a video that failed, stills only), or the wait is too long.
+    /// </summary>
+    private bool WaitForPicture(float dt)
+    {
+        if (!m_WaitingForPicture)
+        {
+            return false;
+        }
+
+        m_Waited += dt;
+        if (!KeepsWaiting(m_Feed.HasMovingPicture, m_Feed.WaitsForPicture, m_Waited, m_PictureWaitSeconds, m_LeastBlack))
+        {
+            m_WaitingForPicture = false;
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// The rule of WaitForPicture (#3688): black for at least <paramref name="least"/>, and on
+    /// while a moving picture is coming and the wait is not too long.
+    /// </summary>
+    public static bool KeepsWaiting(bool moving, bool coming, float waited, float longest, float least = 0f)
+    {
+        return waited < least || (!moving && coming && waited < longest);
+    }
 
     #endregion
 
@@ -531,7 +660,10 @@ public class MainMenuController : MonoBehaviour
                 continue;
             }
 
-            string url = string.IsNullOrEmpty(feed.File) ? string.Empty : System.IO.Path.Combine(Application.streamingAssetsPath, feed.File);
+            // The live backdrop has no videos: they are not even in its build.
+            string url = m_Backdrop == MenuBackdropKind.Live || string.IsNullOrEmpty(feed.File)
+                ? string.Empty
+                : System.IO.Path.Combine(Application.streamingAssetsPath, feed.File);
             clips.Add(new UiVideoFeed.Clip { Url = url, Poster = feed.Still, StillSeconds = 7f });
         }
 
@@ -735,7 +867,9 @@ public class MainMenuController : MonoBehaviour
         m_TitleGroup = m_Title.gameObject.AddComponent<CanvasGroup>();
         m_TitleGroup.blocksRaycasts = false;
 
-        // POLITICAL in the channel's red box, SHIFT beside it - the winner's lettering of the end screen.
+        // POLITICAL white in the channel's red box, SHIFT black in a paper box beside it - the
+        // colours of the CTV 24 logo and of the itch.io cover (#3688, measured from the cover:
+        // #F3F1EA paper, #111111 ink).
         HorizontalLayoutGroup row = HudUi.Row("Lettering", m_Title, 26f, null, null, true, TextAnchor.MiddleLeft);
         row.childForceExpandHeight = false;
         m_TitleRow = (RectTransform)row.transform;
@@ -743,8 +877,8 @@ public class MainMenuController : MonoBehaviour
         m_TitleRow.anchoredPosition = new Vector2(0f, LetteringY);
         m_TitleRow.sizeDelta = new Vector2(0f, 136f);
 
-        m_Political = Word(row.transform, "POLITICAL", HudColors.Red, true, out m_PoliticalGroup);
-        m_Shift = Word(row.transform, "SHIFT", Color.clear, false, out m_ShiftGroup);
+        m_Political = Word(row.transform, "POLITICAL", HudColors.Red, HudColors.White, true, out m_PoliticalGroup);
+        m_Shift = Word(row.transform, "SHIFT", HudColors.Paper, HudColors.Ink, true, out m_ShiftGroup);
 
         m_Tagline = MenuLook.Text("Tagline", m_Title, MenuLook.Body, 34, MenuLook.TextSoft);
         RectTransform tagline = m_Tagline.rectTransform;
@@ -760,10 +894,10 @@ public class MainMenuController : MonoBehaviour
     }
 
     /// <summary>One word of the title: a box that keeps its centre, so it can slam in from a bigger size.</summary>
-    private static RectTransform Word(Transform parent, string word, Color background, bool box, out CanvasGroup group)
+    private static RectTransform Word(Transform parent, string word, Color background, Color ink, bool box, out CanvasGroup group)
     {
         RectTransform holder = HudUi.Rect(word, parent);
-        Text measure = HudUi.Text("Text", holder, MenuLook.Heavy, 124, HudColors.White, TextAnchor.MiddleCenter);
+        Text measure = HudUi.Text("Text", holder, MenuLook.Heavy, 124, ink, TextAnchor.MiddleCenter);
         measure.text = word;
         float width = measure.preferredWidth + (box ? 56f : 0f);
         var size = holder.gameObject.AddComponent<LayoutElement>();
@@ -833,11 +967,8 @@ public class MainMenuController : MonoBehaviour
         {
             MenuText.Bind(m_NewRow.Detail, "MenuAsksFirst");
         }
-        else
-        {
-            // Without a savegame the click starts the level right away (#3527).
-            m_NewRow.gameObject.AddComponent<PointerLockButton>();
-        }
+
+        // New Campaign leads into the character editor (#3666); its start button captures the mouse (#3527).
 
         m_SelectRow = AddRow(m_MainColumn, m_MainRows, "Election Select", "ElectionSelect");
         if (CanSelectElection)
@@ -1109,9 +1240,8 @@ public class MainMenuController : MonoBehaviour
         buttons.gameObject.AddComponent<LayoutElement>().preferredHeight = 86f;
         m_ConfirmCancel = CardButton(buttons.transform, "Cancel", "NewCampaignCancel", HudColors.Yellow, HudColors.Ink, "ESC");
         m_ConfirmStart = CardButton(buttons.transform, "Start", "NewCampaignConfirm", HudColors.Red, HudColors.White, null);
-        m_ConfirmStart.gameObject.AddComponent<PointerLockButton>();
         m_ConfirmCancel.onClick.AddListener(CloseConfirm);
-        m_ConfirmStart.onClick.AddListener(() => LeaveFor(Leave.NewCampaign, 0));
+        m_ConfirmStart.onClick.AddListener(OpenCharacter);
 
         Navigation cancel = m_ConfirmCancel.navigation;
         cancel.mode = Navigation.Mode.Explicit;
@@ -1144,32 +1274,7 @@ public class MainMenuController : MonoBehaviour
 
     private static Button CardButton(Transform parent, string name, string key, Color background, Color ink, string keycap)
     {
-        Image back = HudUi.Image(name, parent, background);
-        back.raycastTarget = true;
-        var button = back.gameObject.AddComponent<Button>();
-        button.transition = Selectable.Transition.ColorTint;
-        ColorBlock colors = button.colors;
-        colors.normalColor = colors.highlightedColor = colors.selectedColor = Color.white;
-        colors.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
-        button.colors = colors;
-        button.targetGraphic = back;
-
-        HorizontalLayoutGroup content = HudUi.Row("Content", back.transform, 14f, null, null, true, TextAnchor.MiddleCenter);
-        content.childForceExpandHeight = false;
-        var rect = (RectTransform)content.transform;
-        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = Vector2.zero;
-        Text label = MenuLook.Text("Label", content.transform, MenuLook.Heavy, 38, ink, TextAnchor.MiddleCenter);
-        MenuText.Bind(label, key, MenuText.Upper);
-        if (keycap != null)
-        {
-            Text cap = MenuLook.Chip("Key", content.transform, MenuLook.Heavy, 20, background, ink, 10, 3);
-            cap.text = keycap;
-        }
-
-        Image frame = MenuLook.Frame("Focus", back.rectTransform, HudColors.Ink, 6f);
-        MenuFocus.Add(button, frame);
-        return button;
+        return MenuLook.CardButton(parent, name, key, background, ink, keycap, out _);
     }
 
     /// <summary>A soft drop shadow, for text that stands on the moving picture without a box.</summary>
@@ -1261,7 +1366,7 @@ public class MainMenuController : MonoBehaviour
     {
         if (!m_HasSave)
         {
-            LeaveFor(Leave.NewCampaign, 0);
+            OpenCharacter();
             return;
         }
 
@@ -1278,6 +1383,66 @@ public class MainMenuController : MonoBehaviour
         m_State = State.Menu;
         m_MainFade.Group.interactable = true;
         Select(m_NewRow.gameObject);
+    }
+
+    /// <summary>
+    /// The character editor (#3666), after New Campaign (and its question): a new random
+    /// character to change; "Start campaign" hands it to the GameManager and starts.
+    /// </summary>
+    private void OpenCharacter()
+    {
+        GameManager manager = GameManager.Instance;
+        if (manager == null || manager.CharacterCatalog == null)
+        {
+            // Nothing to build the character from: the campaign starts with the fixed one.
+            Debug.LogWarning($"{nameof(MainMenuController)}: no character catalog on the {nameof(GameManager)} - no character editor.", this);
+            LeaveFor(Leave.NewCampaign, 0);
+            return;
+        }
+
+        if (m_CharacterPage == null)
+        {
+            m_CharacterPage = MenuCharacterPage.Build(m_Root, manager.CharacterCatalog);
+            m_CharacterFade = AddFader(m_CharacterPage.Group, new Vector2(60f, 0f));
+            m_CharacterPage.Back.onClick.AddListener(CloseCharacter);
+            m_CharacterPage.StartButton.gameObject.AddComponent<PointerLockButton>();
+            m_CharacterPage.Started += StartWithCharacter;
+        }
+
+        Show(m_ConfirmFade, false);
+        m_MainFade.Group.interactable = true;
+        m_State = State.Character;
+        m_ReturnTo = m_NewRow.gameObject;
+        Show(m_MainFade, false);
+        Show(m_CardFade, false);
+        Show(m_TitleFade, false);
+        Show(m_HintsFade, false);
+        m_CharacterPage.Open();
+        Show(m_CharacterFade, true);
+        Select(m_CharacterPage.FirstRow);
+    }
+
+    private void CloseCharacter()
+    {
+        if (m_State != State.Character)
+        {
+            return;
+        }
+
+        m_CharacterPage.Close();
+        Show(m_CharacterFade, false);
+        ClosePage();
+    }
+
+    private void StartWithCharacter()
+    {
+        if (m_State != State.Character || GameManager.Instance == null)
+        {
+            return;
+        }
+
+        GameManager.Instance.Character = m_CharacterPage.Character.Clone();
+        LeaveFor(Leave.NewCampaign, 0);
     }
 
     private void OpenElectionSelect()
@@ -1376,6 +1541,9 @@ public class MainMenuController : MonoBehaviour
             case State.Controls:
                 ClosePage();
                 break;
+            case State.Character:
+                CloseCharacter();
+                break;
             case State.Settings:
                 if (m_SettingsMenu.IsOpen)
                 {
@@ -1418,6 +1586,14 @@ public class MainMenuController : MonoBehaviour
     {
         GameManager manager = GameManager.Instance;
         bool done = true;
+
+        // The picture is off: the screen stays black over the load until the level's shift
+        // screen switches on (#3688) - not a frame of the level shows before.
+        if (leave != Leave.Quit)
+        {
+            TvSwitch.Instance.HoldBlack();
+        }
+
         switch (leave)
         {
             case Leave.Continue:
@@ -1437,7 +1613,12 @@ public class MainMenuController : MonoBehaviour
 
         if (!done)
         {
-            // The savegame is gone or broken after all: the picture comes back on with what is left.
+            // The savegame is gone or broken after all: the picture comes back on with what is
+            // left - after the black every switch has between off and on (#3688).
+            TvSwitch.Instance.Clear();
+            m_WaitingForPicture = true;
+            m_Waited = 0f;
+            m_LeastBlack = TvSwitch.BlackSeconds;
             m_HasSave = false;
             if (m_ContinueRow != null)
             {
@@ -1532,6 +1713,7 @@ public class MainMenuController : MonoBehaviour
             State.Select => m_SelectRows[0].gameObject,
             State.Credits => m_CreditsPage.Back.gameObject,
             State.Controls => m_ControlsPage.Back.gameObject,
+            State.Character => m_CharacterPage.FirstRow,
             _ => DefaultRow.gameObject,
         };
         if (m_LastSelected != null && m_LastSelected.activeInHierarchy && OnPage(m_LastSelected))
@@ -1553,6 +1735,7 @@ public class MainMenuController : MonoBehaviour
             State.Select => t.IsChildOf(m_SelectColumn),
             State.Credits => t.IsChildOf(m_CreditsPage.transform),
             State.Controls => t.IsChildOf(m_ControlsPage.transform),
+            State.Character => t.IsChildOf(m_CharacterPage.transform),
             _ => t.IsChildOf(m_MainColumn),
         };
     }
@@ -1618,7 +1801,7 @@ public class MainMenuController : MonoBehaviour
     /// <summary>Behind a page of text the picture goes darker, so the page reads; back in the menu it lights up again.</summary>
     private void UpdateShade(float dt)
     {
-        bool page = m_State == State.Credits || m_State == State.Controls || m_State == State.Settings;
+        bool page = m_State == State.Credits || m_State == State.Controls || m_State == State.Settings || m_State == State.Character;
         float target = page ? 0.62f : 0.12f;
         Color color = m_Shade.color;
         color.a = Mathf.MoveTowards(color.a, target, dt / 0.3f);
@@ -1633,18 +1816,21 @@ public class MainMenuController : MonoBehaviour
     /// <summary>The TV: <paramref name="width"/> and <paramref name="height"/> of the picture (0..1), the white over it.</summary>
     private void SetPicture(float width, float height, float white)
     {
-        m_Picture.localScale = new Vector3(Mathf.Max(0.0001f, width), Mathf.Lerp(0.004f, 1f, height), 1f);
-        m_Flash.color = new Color(1f, 1f, 1f, white);
-        m_Flash.enabled = white > 0.001f;
+        SetPicture(new TvPicture(width, height, white));
+    }
+
+    /// <summary>The TV in the shape of a moment of its switching (TvSwitchMotion, #3688).</summary>
+    private void SetPicture(TvPicture picture)
+    {
+        m_Picture.localScale = picture.Scale;
+        m_Flash.color = new Color(1f, 1f, 1f, picture.White);
+        m_Flash.enabled = picture.White > 0.001f;
     }
 
     private void AnimateIntro(float t)
     {
         // The TV switches on: a white line grows, opens into the picture, the white fades.
-        float line = MenuLook.EaseOut(MenuLook.Phase(t, 0.25f, 0.42f));
-        float open = MenuLook.EaseOut(MenuLook.Phase(t, 0.42f, 0.72f));
-        float white = t < 0.25f ? 0f : 1f - MenuLook.Phase(t, 0.5f, 0.95f);
-        SetPicture(line, open, white);
+        SetPicture(TvSwitchMotion.TitleOn(t));
 
         // Logo and caption come down, the ticker comes up.
         float chrome = MenuLook.EaseOut(MenuLook.Phase(t, 0.7f, 1.0f));
@@ -1714,10 +1900,7 @@ public class MainMenuController : MonoBehaviour
     /// <summary>Back from a level: the TV switches on with the menu already in place.</summary>
     private void AnimateReopen(float t)
     {
-        float line = MenuLook.EaseOut(MenuLook.Phase(t, 0.05f, 0.2f));
-        float open = MenuLook.EaseOut(MenuLook.Phase(t, 0.2f, 0.45f));
-        float white = t < 0.05f ? 0f : 1f - MenuLook.Phase(t, 0.25f, 0.6f);
-        SetPicture(line, open, white);
+        SetPicture(TvSwitchMotion.On(t));
 
         float chrome = MenuLook.EaseOut(MenuLook.Phase(t, 0.4f, 0.7f));
         m_Caption.alpha = m_Ticker.alpha = chrome;
@@ -1812,12 +1995,7 @@ public class MainMenuController : MonoBehaviour
 
         m_Caption.alpha = m_Ticker.alpha = 1f - MenuLook.Phase(t, 0.05f, 0.25f);
         m_Header.alpha = Mathf.Min(m_Header.alpha, m_Caption.alpha);
-        float collapse = MenuLook.Phase(t, 0.1f, 0.32f);
-        float shrink = MenuLook.Phase(t, 0.32f, 0.44f);
-        float height = 1f - collapse * collapse;
-        float width = 1f - shrink * shrink;
-        float white = t < 0.1f ? 0f : Mathf.Min(1f, MenuLook.Phase(t, 0.1f, 0.26f) * 1.2f);
-        SetPicture(width, height, white);
+        SetPicture(TvSwitchMotion.Off(t));
     }
 
     private float m_TitlePose;
@@ -1909,6 +2087,7 @@ public class MainMenuController : MonoBehaviour
     private void OnClipStarted(int index)
     {
         m_ClipTime = 0f;
+        m_CutWindow = m_Feed.CutSeconds;
         Feed feed = CurrentFeed;
         if (feed == null)
         {
@@ -1925,6 +2104,95 @@ public class MainMenuController : MonoBehaviour
         {
             m_CaptionText = MenuText.Bind(m_Clock.transform.parent.Find("Where").GetComponent<Text>(), feed.CaptionKey, MenuText.Upper);
         }
+    }
+
+    #endregion
+
+    #region Backdrop (#3636)
+
+    /// <summary>The strength of the surveillance look in its material (#3663).</summary>
+    private static readonly int LiveLookStrengthId = Shader.PropertyToID("_Strength");
+
+    private void StartLive()
+    {
+        var captions = new List<string>();
+        foreach (Feed feed in m_Feeds)
+        {
+            if (feed != null)
+            {
+                captions.Add(feed.CaptionKey);
+            }
+        }
+
+        GameManager manager = Manager;
+        m_Live = gameObject.AddComponent<LiveBackdrop>();
+        m_Live.Begin(manager != null ? manager.GameSceneName : "GameScene", captions, m_LiveSize, m_LiveFramesPerSecond);
+        m_Feed.LiveSource = m_Live;
+        m_Feed.LiveSeconds = 8f;
+
+        // The look of a surveillance camera on the live picture (#3663): an instance, its strength from here.
+        if (m_LiveLook != null && m_LiveLookInstance == null)
+        {
+            m_LiveLookInstance = new Material(m_LiveLook) { name = m_LiveLook.name + " (live)" };
+        }
+
+        if (m_LiveLookInstance != null)
+        {
+            m_LiveLookInstance.SetFloat(LiveLookStrengthId, m_LiveLookStrength);
+        }
+
+        m_Live.Look = m_LiveLookInstance;
+    }
+
+    /// <summary>
+    /// The loaded scene may come in - one long frame - while the picture switches on, under the
+    /// title and during a cut; never while the menu is being used.
+    /// </summary>
+    private void UpdateBackdrop(float dt)
+    {
+        m_CutWindow = Mathf.Max(0f, m_CutWindow - dt);
+        if (m_Live != null)
+        {
+            m_Live.MayActivate = MayLetSceneIn(m_State, m_CutWindow > 0f);
+
+            // The surveillance look follows its strength, also when it is changed while the menu runs (#3663).
+            if (m_LiveLookInstance != null)
+            {
+                m_LiveLookInstance.SetFloat(LiveLookStrengthId, m_LiveLookStrength);
+            }
+
+            // As sharp as the feed is big on the screen (#3652).
+            m_Live.Fit(m_Feed.PixelSize);
+        }
+    }
+
+    /// <summary>The rule of UpdateBackdrop: the states of the menu that hide a hitch, and every cut.</summary>
+    private static bool MayLetSceneIn(State state, bool cutting)
+    {
+        return cutting || state is State.Intro or State.Title or State.ToMenu or State.Leaving;
+    }
+
+    /// <summary>The editor switched the backdrop in play mode: the menu changes over at once.</summary>
+    private void OnBackdropChanged(MenuBackdropKind kind)
+    {
+        if (!m_Built || kind == m_Backdrop || m_State == State.Leaving)
+        {
+            return;
+        }
+
+        m_Backdrop = kind;
+        if (kind == MenuBackdropKind.Live)
+        {
+            StartLive();
+        }
+        else if (m_Live != null)
+        {
+            m_Feed.LiveSource = null;
+            m_Live.Dispose();
+            m_Live = null;
+        }
+
+        m_Feed.Play(Clips(), Mathf.Max(0, m_Feed.Current));
     }
 
     #endregion

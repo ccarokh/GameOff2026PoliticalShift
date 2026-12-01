@@ -88,10 +88,10 @@ namespace PoliticalShift.Counting
         {
             if (CurrentUrn != null)
             {
-                return T("prompt_table_resume", CurrentUrn.Id);
+                return T("prompt_table_resume");
             }
 
-            return carrier != null && carrier.Urn != null ? T("prompt_table_open", carrier.Urn.Id) : string.Empty;
+            return carrier != null && carrier.Urn != null ? T("prompt_table_open") : string.Empty;
         }
 
         protected override string ReasonText(UrnCarrier carrier)
@@ -103,7 +103,7 @@ namespace PoliticalShift.Counting
 
             if (CurrentUrn != null)
             {
-                return T("table_busy", CurrentUrn.Id);
+                return T("table_busy");
             }
 
             if (carrier != null && carrier.Urn != null && carrier.Urn.IsClosed)

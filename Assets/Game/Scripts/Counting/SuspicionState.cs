@@ -25,6 +25,9 @@ namespace PoliticalShift.Counting
         /// <summary>Raised once when the value reaches Max.</summary>
         public event Action Maxed;
 
+        /// <summary>Raised when the value goes up but not to Max (#3594): the warning tone; the arrest has its own sound.</summary>
+        public event Action Risen;
+
         public int Value { get; private set; }
 
         public bool IsMaxed => Value >= Max;
@@ -64,6 +67,10 @@ namespace PoliticalShift.Counting
             if (IsMaxed)
             {
                 Maxed?.Invoke();
+            }
+            else
+            {
+                Risen?.Invoke();
             }
         }
 

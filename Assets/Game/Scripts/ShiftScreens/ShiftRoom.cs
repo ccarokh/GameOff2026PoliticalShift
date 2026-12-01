@@ -172,11 +172,12 @@ namespace PoliticalShift.ShiftScreens
             Box("Leg R", stage, 386f, 361f, 11f, 44f, new Color32(0x16, 0x20, 0x3A, 0xFF));
 
             // Sitting, their legs come out of the trousers above the seat and hang down over its
-            // front edge to the floor (#3607) - drawn after the bench, which would hide them
-            // otherwise. Starting at the edge itself left a strip of bench between body and legs.
+            // front edge (#3607) - drawn after the bench, which would hide them otherwise.
+            // Starting at the edge itself left a strip of bench between body and legs. Short
+            // legs, as the voters have: the feet dangle above the floor (SittingShinLength).
             for (int i = 0; i < xs.Length; i++)
             {
-                m_Sitters.Add(HangingLegs(stage, xs[i], ws[i], SeatY - KneeRise, FloorY));
+                m_Sitters.Add(HangingLegs(stage, xs[i], ws[i], SeatY - KneeRise));
             }
         }
 
@@ -727,6 +728,13 @@ namespace PoliticalShift.ShiftScreens
         /// <summary>How far above the seat the sitting people's legs start, inside their trousers (design px).</summary>
         private const float KneeRise = 6f;
 
+        /// <summary>
+        /// The shins of the sitting people, of their body's height (#3607): short legs, as the
+        /// standing ones have - their feet dangle above the floor. Down to the floor, they were
+        /// nearly three times as long as a standing one's legs.
+        /// </summary>
+        public const float SittingShinLength = 0.4f;
+
         /// <summary>The shoulders: this far down the body (of its height); the arms are this long and this thick (of its height and width).</summary>
         private const float ShoulderY = 0.4f;
         private const float ArmLength = 0.36f;
@@ -795,12 +803,13 @@ namespace PoliticalShift.ShiftScreens
 
         /// <summary>
         /// The shins of a capsule person <paramref name="w"/> wide sitting at <paramref name="x"/>:
-        /// from the seat (<paramref name="seatY"/>) straight down to the floor, feet on it.
+        /// from the seat (<paramref name="seatY"/>) straight down, SittingShinLength of its height,
+        /// the feet hanging above the floor.
         /// </summary>
-        private static Limbs HangingLegs(RectTransform stage, float x, float w, float seatY, float floorY)
+        private static Limbs HangingLegs(RectTransform stage, float x, float w, float seatY)
         {
             float h = w * 1.6f;
-            float length = floorY - seatY - h * FootHeight * 0.5f;
+            float length = h * SittingShinLength;
             var limbs = new Limbs
             {
                 LegL = Limb("Shin L", stage, x + w * LegX, seatY, w * LegWidth, length, Trousers, 0f, Shoes),

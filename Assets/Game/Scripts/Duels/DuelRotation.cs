@@ -96,6 +96,72 @@ namespace PoliticalShift.Duels
         }
 
         /// <summary>
+        /// A new campaign as <see cref="Begin(int, Func{float}, int)"/>, with how likely each duel is
+        /// to run when its turn comes (#3684, Duel.Chance): the opening duel always runs, any other
+        /// one that loses its roll is skipped this round. Duels at 1 take no roll.
+        /// </summary>
+        public void Begin(int count, Func<float> random, int first, Func<int, float> chance)
+        {
+            Begin(count, random, first);
+            if (first < 0 || Duel != first)
+            {
+                SkipUnlucky(count, random, chance);
+            }
+        }
+
+        /// <summary>
+        /// The next day as <see cref="Advance(int, Func{float})"/>, skipping a duel that loses its roll
+        /// (#3684): each gets one roll per round of the order, when its turn comes.
+        /// </summary>
+        public void Advance(int count, Func<float> random, Func<int, float> chance)
+        {
+            int yesterday = Duel;
+            Advance(count, random);
+            SkipUnlucky(count, random, chance);
+
+            // A skip at the start of a round can land on yesterday's duel: the next one that always
+            // runs goes first (no roll of its own taken twice), yesterday's a day later.
+            if (HasDuel && Duel == yesterday && chance != null)
+            {
+                for (int next = Position + 1; next < m_Order.Count; next++)
+                {
+                    if (chance(m_Order[next]) >= 1f)
+                    {
+                        (m_Order[Position], m_Order[next]) = (m_Order[next], m_Order[Position]);
+                        (m_Targets[Position], m_Targets[next]) = (m_Targets[next], m_Targets[Position]);
+                        break;
+                    }
+                }
+            }
+        }
+
+        /// <summary>On past the running duel while it loses its roll; after two rounds of losses the one it stands on runs.</summary>
+        private void SkipUnlucky(int count, Func<float> random, Func<int, float> chance)
+        {
+            if (chance == null)
+            {
+                return;
+            }
+
+            for (int tries = 0; tries < 2 * count && HasDuel; tries++)
+            {
+                float p = chance(Duel);
+                if (p >= 1f)
+                {
+                    return;
+                }
+
+                float roll = random != null ? random() : 0f;
+                if (roll < p)
+                {
+                    return;
+                }
+
+                Advance(count, random);
+            }
+        }
+
+        /// <summary>
         /// A saved order (#3487). False - and nothing drawn - if it does not fit
         /// <paramref name="count"/> duels: not every duel exactly once, a side that is no
         /// party, or a place outside the order.

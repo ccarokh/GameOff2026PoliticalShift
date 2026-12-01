@@ -227,7 +227,9 @@ namespace PoliticalShift.Seating
             }
 
             Vector3 local = point.InverseTransformPoint(near);
-            float limit = Mathf.Max(0f, m_HalfLength - m_EdgeMargin);
+
+            // Not at the very end (#3611): its body would hide the seat there, over the side panel.
+            float limit = SeatRules.SitterReach(m_HalfLength, m_EdgeMargin, bodyRadius);
             float along = m_HalfLength > 0f ? Mathf.Clamp(local.x, -limit, limit) : 0f;
             float side = SeatRules.FacesBack(m_BothSides, local.z) ? -1f : 1f;
             float inset = SeatRules.SitterInset(side > 0f ? m_BackrestDistance : 0f, bodyRadius, m_FrontOffset);

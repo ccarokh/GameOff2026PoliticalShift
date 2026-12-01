@@ -11,7 +11,12 @@ namespace PoliticalShift.Menus
      */
     public class MenuFocus : MonoBehaviour, IPointerEnterHandler, ISelectHandler, IDeselectHandler
     {
+        // Serialized so a clone of a focused button keeps its own frame (the shop's rows are
+        // cloned from a template, #3674).
+        [SerializeField, HideInInspector]
         private Graphic m_Frame;
+
+        [SerializeField, HideInInspector]
         private Selectable m_Selectable;
 
         public static MenuFocus Add(Selectable selectable, Graphic frame)

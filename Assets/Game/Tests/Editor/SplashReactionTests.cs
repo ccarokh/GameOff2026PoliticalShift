@@ -7,9 +7,9 @@ using UnityEngine;
 /**
  * How a squirted voter shows it (#3609): it jolts back a step with its arms up in front of its
  * face, wide-eyed and with its mouth open, shouts and shakes the water off - body and hands -
- * indignant, then walks home annoyed. Already wet, it only flinches again, at most once per
- * cooldown - the stream runs for as long as the button is held. What the water does to its
- * vote stays SplashRules.ReactionTo (SplashRulesTests).
+ * indignant, then carries on annoyed. Already wet, it only flinches again, at most once per
+ * cooldown - the stream runs for as long as the button is held. What the water does to the
+ * voter is damage on the scale of every weapon since #3678 (VoterDamageTests).
  */
 public class SplashReactionTests
 {

@@ -160,6 +160,18 @@ MonoBehaviour:
     m_Localized: Tank is full
     m_Metadata:
       m_Items: []
+  - m_Id: 6482520476061696
+    m_Localized: Take your time card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6482520522199040
+    m_Localized: "No time card \u2013 it hangs on the whiteboard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6592589368758272
+    m_Localized: Buy an upgrade at the computer first
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -214,7 +214,7 @@ public class BallotPrinterTests
         var items = new Dictionary<string, ShopItem>();
         foreach (string name in new[] { "Printer", "Printer2", "DeepPockets", "DeepPockets2" })
         {
-            items[name] = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopItem>("Assets/Game/Shop/Items/" + name + ".asset");
+            items[name] = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopItem>("Assets/Config/Shop/Items/" + name + ".asset");
             Assert.IsNotNull(items[name], name);
         }
 
@@ -223,7 +223,7 @@ public class BallotPrinterTests
         Assert.AreEqual("Pockets 6 from 3 needs Printer", Describe(items["DeepPockets"]), "useless without a printer");
         Assert.AreEqual("Pockets 10 from 4 needs DeepPockets", Describe(items["DeepPockets2"]));
 
-        var catalog = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopCatalog>("Assets/Game/Shop/ShopCatalog.asset");
+        var catalog = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopCatalog>("Assets/Config/Shop/ShopCatalog.asset");
         CollectionAssert.Contains(new List<ShopItem>(catalog.Items), items["DeepPockets2"]);
     }
 

@@ -22,7 +22,7 @@ using UnityEngine.Localization.Tables;
  */
 public class PartyColourTests
 {
-    private const string SettingsPath = "Assets/Game/Settings/GameSettings.asset";
+    private const string SettingsPath = "Assets/Config/Game/GameSettings.asset";
     private const string ExteriorPath = "Assets/Game/Prefabs/World/Exterior.prefab";
     private const string EnvironmentPath = "Assets/Game/Prefabs/World/Environment.prefab";
     private const string OutdoorFontPath = "Assets/Game/Art/Fonts/BoardText SDF.asset";

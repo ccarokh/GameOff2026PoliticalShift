@@ -260,17 +260,18 @@ namespace Player
                 PauseRequested?.Invoke();
             }
 
-            bool canReceiveInput = CanReceiveInput;
+            // Not while the game time stands still either (an explanation card, #3639).
+            bool canAct = CanAct(CanReceiveInput, Time.timeScale);
 
             // Don't spin the view while the cursor is free (e.g. alt-tabbed or in a menu).
-            bool canLook = canReceiveInput && !IsCameraFocused && (!m_LockCursor || IsCursorLocked);
+            bool canLook = canAct && !IsCameraFocused && (!m_LockCursor || IsCursorLocked);
             if (canLook && m_Camera != null)
             {
                 m_Camera.Look(m_MouseLookAction.ReadValue<Vector2>(), m_GamepadLookAction.ReadValue<Vector2>());
             }
 
             // Always called, also with zero input, so gravity and braking keep working.
-            bool canMove = canReceiveInput && !MovementDisabled;
+            bool canMove = canAct && !MovementDisabled;
             Vector2 move = canMove ? m_MoveAction.ReadValue<Vector2>() : Vector2.zero;
             // Crouching like the rest of the movement: not in a booth, on a seat, in the pause or a fade (#3570).
             m_Crouch.Tick(canMove && !IsCameraFocused, Time.deltaTime);
@@ -322,6 +323,16 @@ namespace Player
         public static bool CanRequestPause(bool cameraFocused, bool inputBlocked) => !cameraFocused && !inputBlocked;
 
         /// <summary>
+        /// Whether the player may look around, walk and use things this frame: the input is
+        /// his and the game time runs (#3639). While the time stands still (Time.timeScale 0:
+        /// an explanation card, the pause) he does nothing - walking would stand still on its
+        /// own, but the mouse delta doesn't scale with deltaTime, so the view would still turn
+        /// under the card. Whoever stops the time freezes the player with it; no card has to.
+        /// The pause request and the click that captures the cursor don't go through this.
+        /// </summary>
+        public static bool CanAct(bool canReceiveInput, float timeScale) => canReceiveInput && timeScale > 0f;
+
+        /// <summary>
         /// Whether a press this frame only (re)captures the cursor: the cursor should be
         /// locked but isn't yet, or got locked only this frame. In the browser the lock
         /// comes with the click itself (BrowserPointerLock asks for it in the browser's
@@ -361,6 +372,13 @@ namespace Player
         {
             m_WantsCursorLocked = locked;
             ApplyCursorLock(locked);
+
+            // Unity's own lock in the browser waits for the next input; the browser lets the
+            // game take the pointer back at once when the game freed it itself (#3696).
+            if (locked && m_LockCursor && BrowserPointerLock.IsAvailable && !BrowserPointerLock.IsLocked)
+            {
+                BrowserPointerLock.Request();
+            }
         }
 
         /// <summary>

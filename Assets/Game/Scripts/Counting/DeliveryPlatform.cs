@@ -8,8 +8,11 @@ namespace PoliticalShift.Counting
      * A delivery platform at the door of the counting room: when the night begins the centre
      * puts its share of all ballot boxes here (PlatformLayout: side by side, then stacked).
      * E takes the top box, or puts a carried box (not yet signed)
-     * back. A box waiting too long is taken by an honest poll worker; a ring over the top box
-     * (BoxWaitFraction) runs down from green over orange to red while it waits.
+     * back. A box waiting too long is taken by an honest poll worker. (The ring that counted
+     * down the poll workers' patience over the top box is gone, #3691.)
+     *
+     * While the player has empty hands and no box on his table, a yellow arrow hangs over every
+     * platform that has a box to take (#3691, CountingStation.ShowsArrow).
      */
     public class DeliveryPlatform : CountingStation
     {
@@ -47,90 +50,12 @@ namespace PoliticalShift.Counting
 
         private readonly List<Urn> m_Stack = new();
         private int m_Peak;
-        private LineRenderer m_Ring;
-        private Material m_RingMaterial;
 
         public int Count => m_Stack.Count;
 
         public Urn Top => m_Stack.Count > 0 ? m_Stack[m_Stack.Count - 1] : null;
 
         public Transform StandPoint => m_StandPoint != null ? m_StandPoint : transform;
-
-        /// <summary>0 to 1: how much of the poll workers' patience the top box has used up.</summary>
-        public float BoxWaitFraction
-        {
-            get
-            {
-                Urn top = Top;
-                if (top == null || Centre == null)
-                {
-                    return 0f;
-                }
-
-                return top.Claimed ? 1f : Mathf.Clamp01((Time.time - top.PlacedAt) / Centre.Settings.HelperPatience);
-            }
-        }
-
-        private void LateUpdate()
-        {
-            UpdateRing();
-        }
-
-        private void OnDestroy()
-        {
-            if (m_RingMaterial != null)
-            {
-                Destroy(m_RingMaterial);
-            }
-        }
-
-        /// <summary>
-        /// The waiting ring over the top box: it runs down from green over orange to red while
-        /// the box waits; then a poll worker comes for it (full red).
-        /// </summary>
-        private void UpdateRing()
-        {
-            Urn top = Top;
-            bool show = top != null && Centre != null && Centre.IsNight;
-            if (!show)
-            {
-                if (m_Ring != null)
-                {
-                    m_Ring.enabled = false;
-                }
-
-                return;
-            }
-
-            if (m_Ring == null)
-            {
-                var go = new GameObject("Waiting Ring");
-                go.transform.SetParent(transform, false);
-                m_Ring = go.AddComponent<LineRenderer>();
-                m_Ring.useWorldSpace = true;
-                m_Ring.widthMultiplier = 0.045f;
-                m_Ring.numCapVertices = 2;
-                m_Ring.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                m_Ring.receiveShadows = false;
-                m_RingMaterial = new Material(Shader.Find("Sprites/Default"));
-                m_Ring.sharedMaterial = m_RingMaterial;
-            }
-
-            float left = top.Claimed ? 1f : 1f - BoxWaitFraction;
-            Color color = top.Claimed ? new Color(1f, 0.3f, 0.25f) : left > 0.5f ? new Color(0.43f, 0.9f, 0.63f) : left > 0.25f ? new Color(1f, 0.69f, 0.13f) : new Color(1f, 0.45f, 0.4f);
-            m_Ring.enabled = true;
-            m_Ring.startColor = m_Ring.endColor = color;
-            GameObject view = Centre.ViewOf(top);
-            Vector3 center = view.transform.position + Vector3.up * 0.42f;
-            const int segments = 40;
-            int count = Mathf.Max(2, Mathf.CeilToInt(segments * left) + 1);
-            m_Ring.positionCount = count;
-            for (int i = 0; i < count; i++)
-            {
-                float a = Mathf.PI * 0.5f - Mathf.PI * 2f * left * i / (count - 1);
-                m_Ring.SetPosition(i, center + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * 0.32f);
-            }
-        }
 
         public void Put(Urn urn)
         {
@@ -176,7 +101,7 @@ namespace PoliticalShift.Counting
                 return T("prompt_urn_put");
             }
 
-            return Top != null ? T("prompt_urn_take", Top.Id, m_Stack.Count) : string.Empty;
+            return Top != null ? T("prompt_urn_take", m_Stack.Count) : string.Empty;
         }
 
         protected override string ReasonText(UrnCarrier carrier)
@@ -187,6 +112,13 @@ namespace PoliticalShift.Counting
             }
 
             return m_Stack.Count == 0 && (carrier == null || carrier.HandsFree) ? T("platform_empty") : string.Empty;
+        }
+
+        /// <summary>Where to go for the next box (#3691): empty hands, nothing on the table, and a box here.</summary>
+        protected override bool ShowsArrow(UrnCarrier carrier)
+        {
+            CountingTable table = Centre != null ? Centre.Table : null;
+            return CountingArrows.AtPlatform(carrier != null && carrier.HandsFree, table != null && table.CurrentUrn != null, m_Stack.Count);
         }
 
         protected override void OnInteractionStarted(PlayerController player)

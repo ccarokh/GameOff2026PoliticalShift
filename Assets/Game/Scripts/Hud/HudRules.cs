@@ -143,6 +143,16 @@ namespace PoliticalShift.Hud
             return inBrowser && waitingForCursorClick;
         }
 
+        /// <summary>
+        /// Whether the campaign fund counts (#3640): whenever the score bug shows it, focused camera
+        /// or not - at the upgrade PC, in a booth and at the counting table too. Tied to the whole
+        /// HUD it stood still there and counted a purchase only once the player had left.
+        /// </summary>
+        public static bool FundTicks(bool scoreShown, bool cameraFocused)
+        {
+            return scoreShown;
+        }
+
         /// <summary>The booth number from its name ("VotingBooth_09" = 9); 0 without a number.</summary>
         public static int BoothNumber(string name)
         {

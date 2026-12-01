@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using PoliticalShift.Characters;
 using PoliticalShift.Tools;
 using UnityEngine;
 
@@ -7,6 +8,7 @@ using UnityEngine;
 /// of their own that the mirror camera leaves out, the figure in the mirror holds the drawn
 /// weapon and takes the pose of the player's invisible body (but stands on its own legs), and
 /// neither a muzzle through the glass nor the stream's droplets get past a solid surface.
+/// Its arms box as a figure seen from the front does (#3579): fists by the chin, the punch straight ahead.
 /// </summary>
 public class MirrorFigureWeaponsTests
 {
@@ -101,5 +103,67 @@ public class MirrorFigureWeaponsTests
         foreach (var child in controller.layers[0].stateMachine.states)
             found |= child.state.name == MirrorFigureWeapons.CrouchState && child.state.motion != null;
         Assert.IsTrue(found, "Crouch on the base layer, with a motion");
+    }
+
+    [Test]
+    public void APunch_CountsFromTheGuard_ToAsFarAsTheBodysFistGoes()
+    {
+        // #3579: how far the mirror's punch is out follows the player's body.
+        Assert.AreEqual(0f, MirrorFigureWeapons.PunchExtension(0.33f, 0.33f, 0.62f), 1e-5f, "in guard");
+        Assert.AreEqual(1f, MirrorFigureWeapons.PunchExtension(0.62f, 0.33f, 0.62f), 1e-5f, "at the end of the punch");
+        Assert.AreEqual(0.5f, MirrorFigureWeapons.PunchExtension(0.475f, 0.33f, 0.62f), 1e-4f);
+        Assert.AreEqual(0f, MirrorFigureWeapons.PunchExtension(0.2f, 0.33f, 0.62f), 1e-5f, "never behind the guard");
+        Assert.AreEqual(1f, MirrorFigureWeapons.PunchExtension(0.9f, 0.33f, 0.62f), 1e-5f, "never beyond the punch");
+        Assert.AreEqual(0f, MirrorFigureWeapons.PunchExtension(0.5f, 0.5f, 0.5f), 1e-5f, "no punch to speak of");
+    }
+
+    [TestCase(1f)]
+    [TestCase(-1f)]
+    public void ThePunch_GoesStraightAhead_AtChinHeight_TheArmNearlyStraight(float side)
+    {
+        // A capsule figure (Visual space, kit units): shoulders low at its sides, the chin above them.
+        var shoulder = new Vector3(side * 0.48f, 1.1f, 0f);
+        var elbow = shoulder + new Vector3(side * 0.35f, 0f, 0f);
+        var wrist = elbow + new Vector3(side * 0.35f, 0f, 0f);
+        float reach = 0.7f;
+        var chin = new Vector3(0f, 1.45f, 0.45f);
+
+        Vector3 goal = MirrorFigureWeapons.PunchGoal(shoulder, reach, chin);
+        Vector3 out_ = goal - shoulder;
+        Assert.Greater(out_.normalized.z, 0.85f, "ahead, not out to the side");
+        Assert.Less(Mathf.Abs(goal.x), Mathf.Abs(shoulder.x), "in towards the middle");
+        Assert.Greater(goal.y, shoulder.y, "up, not down at the belly");
+        Assert.Less(goal.y, chin.y + 0.05f, "not above the chin");
+
+        // As BoxArms solves it: the wrist short of the mitten's middle, the elbow towards the hint.
+        Vector3 wristGoal = goal - out_.normalized * HumanRig.MittenOffset;
+        HumanActions.SolveArm(shoulder, elbow, wrist, wristGoal, new Vector3(side, -1f, -0.3f), out Vector3 newElbow, out Vector3 newWrist);
+        float angle = Vector3.Angle(shoulder - newElbow, newWrist - newElbow);
+        Assert.Greater(angle, 150f, "the punching arm nearly straight");
+        Assert.Less(angle, 179f, "not locked stiff");
+    }
+
+    [Test]
+    public void AFistInTheBelly_GoesInFrontOfIt_OneOutside_StaysWhereItIs()
+    {
+        // #3579: the guard's fists came out 0.43 off the body's axis, in the 0.5 of the capsule.
+        const float radius = 0.5f;
+        float need = radius + MirrorFigureWeapons.FistClearance;
+        Vector3 guard = new(0.33f, 0.05f, 0.30f);
+        Vector3 moved = MirrorFigureWeapons.InFrontOfBody(guard, radius);
+        Assert.AreEqual(need, new Vector2(moved.x, moved.z).magnitude, 1e-4f, "just in front of the body, the mitten clear of it");
+        Assert.AreEqual(guard.x, moved.x, 1e-6f, "not to the side");
+        Assert.AreEqual(guard.y, moved.y, 1e-6f, "not up or down");
+        Assert.Greater(moved.z, guard.z, "forward");
+
+        Vector3 punch = new(0.2f, 0.1f, 0.8f);
+        Assert.AreEqual(punch, MirrorFigureWeapons.InFrontOfBody(punch, radius), "a punch out in front stays as it is");
+
+        Vector3 behind = new(-0.2f, 0f, -0.1f);
+        Vector3 out_ = MirrorFigureWeapons.InFrontOfBody(behind, radius);
+        Assert.GreaterOrEqual(new Vector2(out_.x, out_.z).magnitude, need - 1e-4f, "behind the shoulders: out to the side");
+        Assert.Less(out_.x, 0f, "on its own side");
+
+        Assert.Greater(MirrorFigureWeapons.FistClearance, 0.085f, "more than the mitten's radius (0.17 wide)");
     }
 }

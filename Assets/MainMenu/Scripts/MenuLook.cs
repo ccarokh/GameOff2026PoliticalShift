@@ -115,6 +115,46 @@ namespace PoliticalShift.Menus
             return HudUi.Text("Key", cap.transform, Heavy, fontSize, HudColors.Ink, TextAnchor.MiddleCenter);
         }
 
+        /// <summary>
+        /// A big button of a paper card (the question before something is lost): its colour, its
+        /// label from <paramref name="key"/> of the Menu table in upper case (none: the caller sets
+        /// <paramref name="label"/>), an optional key cap beside it and a frame while selected.
+        /// Shared by the main menu and the pause menu (#3674).
+        /// </summary>
+        public static Button CardButton(Transform parent, string name, string key, Color background, Color ink, string keycap, out Text label)
+        {
+            Image back = HudUi.Image(name, parent, background);
+            back.raycastTarget = true;
+            var button = back.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.ColorTint;
+            ColorBlock colors = button.colors;
+            colors.normalColor = colors.highlightedColor = colors.selectedColor = Color.white;
+            colors.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+            button.colors = colors;
+            button.targetGraphic = back;
+
+            HorizontalLayoutGroup content = HudUi.Row("Content", back.transform, 14f, null, null, true, TextAnchor.MiddleCenter);
+            content.childForceExpandHeight = false;
+            var rect = (RectTransform)content.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            label = Text("Label", content.transform, Heavy, 38, ink, TextAnchor.MiddleCenter);
+            if (!string.IsNullOrEmpty(key))
+            {
+                MenuText.Bind(label, key, MenuText.Upper);
+            }
+
+            if (keycap != null)
+            {
+                Text cap = Chip("Key", content.transform, Heavy, 20, background, ink, 10, 3);
+                cap.text = keycap;
+            }
+
+            Image frame = Frame("Focus", back.rectTransform, HudColors.Ink, 6f);
+            MenuFocus.Add(button, frame);
+            return button;
+        }
+
         /// <summary>A thin frame over <paramref name="target"/> (canvas units thick).</summary>
         public static Image Frame(string name, RectTransform target, Color color, float thickness)
         {

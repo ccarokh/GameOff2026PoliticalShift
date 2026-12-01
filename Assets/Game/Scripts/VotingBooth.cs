@@ -69,6 +69,10 @@ public class VotingBooth : Interactable
     [SerializeField]
     private Transform m_VoterStandPoint;
 
+    [Tooltip("#3692: the yellow arrow over the booth (a HintArrow), shown while the day guide sends the player to vote and this booth would take him (DayGuide.AtBooth). Empty = no arrow.")]
+    [SerializeField]
+    private GameObject m_Arrow;
+
     /// <summary>Shown instead of the hint while the polling station is closed.</summary>
     [SerializeField]
     private LocalizedString m_ClosedReason = new(DefaultTable, "polling_station_closed");
@@ -220,6 +224,22 @@ public class VotingBooth : Interactable
         Button = InteractionButton.Use;
         m_MiniGame = GetComponentInChildren<BallotMiniGameController>();
         m_VoterStandPoint = transform.Find("VoterStandPoint");
+    }
+
+    /// <summary>The arrow follows the day guide (#3692): over every booth the player could take right now.</summary>
+    private void Update()
+    {
+        if (m_Arrow == null)
+        {
+            return;
+        }
+
+        bool takesPlayer = !IsInUse && m_MiniGame != null && m_Reservation.PlayerMayUse && !IsPollingStationClosed;
+        bool show = PoliticalShift.Shifts.DayGuide.AtBooth(PoliticalShift.Shifts.PunchClock.Guide, takesPlayer);
+        if (m_Arrow.activeSelf != show)
+        {
+            m_Arrow.SetActive(show);
+        }
     }
 
     #endregion
@@ -417,6 +437,9 @@ public class VotingBooth : Interactable
         if (manager != null)
         {
             manager.Disguise.MarkRecognized();
+
+            // The day guide (#3692) has taught the way to the booths: no more "Vote in a free booth".
+            PoliticalShift.Savegame.SeenCards.MarkSeen(PoliticalShift.Shifts.DayGuide.BoothLearntKey);
         }
 
         m_Player = null;

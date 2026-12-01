@@ -12,7 +12,7 @@ using UnityEngine;
  */
 public class SfxTests
 {
-    private const string LibraryPath = "Assets/Game/Resources/SfxLibrary.asset";
+    private const string LibraryPath = "Assets/Config/Audio/Resources/SfxLibrary.asset";
     private const string SqueakPath = "Assets/Game/Audio/SFX/Hammer/Hammer_Squeak_1.wav";
 
     private SfxLibrary m_Library;
@@ -40,8 +40,9 @@ public class SfxTests
             Assert.IsNotNull(entry, $"{sound}: an entry");
             int least = sound switch
             {
-                SfxSound.ElectionWon or SfxSound.ElectionLost or SfxSound.UrnOpen or SfxSound.UrnClose => 1,
-                SfxSound.WaterSpray or SfxSound.UiHover or SfxSound.Purchase or SfxSound.PurchaseDenied or SfxSound.PaperOnStack => 2,
+                SfxSound.ElectionWon or SfxSound.ElectionLost or SfxSound.UrnOpen or SfxSound.UrnClose or SfxSound.SuspicionUp => 1,
+                SfxSound.WaterSpray or SfxSound.UiHover or SfxSound.Purchase or SfxSound.PurchaseDenied or SfxSound.PaperOnStack
+                    or SfxSound.ReportCaught or SfxSound.ReportFalse => 2,
                 _ => 3,
             };
             Assert.GreaterOrEqual(entry.Clips.Length, least, $"{sound}: variations");
@@ -56,6 +57,10 @@ public class SfxTests
     public void Clips_ShortMono_ImportedLikeTheSqueaks()
     {
         var squeak = (AudioImporter)AssetImporter.GetAtPath(SqueakPath);
+
+        // A clip of a 3D sound may also serve a UI sound (the guards' whistle at the day's end,
+        // #3688): it keeps the flag of its 3D use - the UI source plays it 2D anyway (spatialBlend 0).
+        var used3D = new System.Collections.Generic.HashSet<AudioClip>(m_Library.Entries.Where(e => !e.Ui).SelectMany(e => e.Clips));
         foreach (SfxEntry entry in m_Library.Entries)
         {
             float longest = entry.Sound is SfxSound.WaterSpray or SfxSound.ElectionWon or SfxSound.ElectionLost ? 2.5f : 1f;
@@ -71,7 +76,7 @@ public class SfxTests
                 Assert.AreEqual(squeak.defaultSampleSettings.loadType, importer.defaultSampleSettings.loadType, path);
                 Assert.IsTrue(importer.forceToMono, path);
                 var flag = new SerializedObject(importer).FindProperty("m_3D");
-                if (flag != null)
+                if (flag != null && !(entry.Ui && used3D.Contains(clip)))
                 {
                     Assert.AreEqual(!entry.Ui, flag.boolValue, $"{path}: menu sounds 2D, the others 3D");
                 }
@@ -165,11 +170,15 @@ public class SfxTests
         CollectionAssert.AreEqual(new[] { true, false }, changes);
     }
 
-    /// <summary>The menu sounds (#3594) are UI sounds, the fight and the guards (#3590, #3591) are not.</summary>
+    /// <summary>
+    /// The menu sounds (#3594), the report stamp's (#3641) and the day's end whistle (#3688, heard
+    /// while the clock stands) are UI sounds, the fight and the guards (#3590, #3591) are not.
+    /// </summary>
     [Test]
     public void MenuSounds_AreUi_TheOthersNot()
     {
-        var ui = new[] { SfxSound.UiClick, SfxSound.UiHover, SfxSound.Purchase, SfxSound.PurchaseDenied, SfxSound.ElectionWon, SfxSound.ElectionLost };
+        var ui = new[] { SfxSound.UiClick, SfxSound.UiHover, SfxSound.Purchase, SfxSound.PurchaseDenied, SfxSound.ElectionWon, SfxSound.ElectionLost,
+            SfxSound.ReportStamp, SfxSound.ReportCaught, SfxSound.ReportFalse, SfxSound.SuspicionUp, SfxSound.ShiftOver };
         foreach (SfxSound sound in System.Enum.GetValues(typeof(SfxSound)))
         {
             Assert.AreEqual(ui.Contains(sound), m_Library.Get(sound).Ui, sound.ToString());
@@ -191,6 +200,20 @@ public class SfxTests
         }
 
         Assert.Less(m_Library.Get(SfxSound.UiClick).Volume, m_Library.Get(SfxSound.FistHit).Volume);
+    }
+
+    /// <summary>
+    /// The day's end (#3688) blows the guards' whistle - the very clips of being caught - in the
+    /// background: 2D, below the whistle of an arrest.
+    /// </summary>
+    [Test]
+    public void DayEndWhistle_IsTheGuardsWhistle_InTheBackground()
+    {
+        SfxEntry whistle = m_Library.Get(SfxSound.ShiftOver);
+        SfxEntry caught = m_Library.Get(SfxSound.Caught);
+        CollectionAssert.AreEquivalent(caught.Clips, whistle.Clips, "the same whistle");
+        Assert.IsTrue(whistle.Ui, "2D, heard while the time stands still");
+        Assert.Less(whistle.Volume, caught.Volume, "quieter than being caught");
     }
 
     [Test]
@@ -215,9 +238,9 @@ public class SfxTests
     [TestCase(0f, 0.3f)]
     public void WebGl_TheUiSettingApplies_WhateverTheEffects(float sfx, float ui)
     {
-        // The listener carries only the master (#3616): the menu sounds' source carries the UI slider.
-        var data = new Settings.SettingsData { SFXVolume = sfx, UIVolume = ui };
-        Assert.AreEqual(ui, Settings.AudioChannels.SourceFactorOn(false, data, Settings.AudioChannel.Ui), 1e-5f);
+        // The menu sounds' source carries master and UI slider (#3616), never the effects'.
+        var data = new Settings.SettingsData { MainVolume = 0.5f, SFXVolume = sfx, UIVolume = ui };
+        Assert.AreEqual(0.5f * ui, Settings.AudioChannels.SourceFactorOn(false, data, Settings.AudioChannel.Ui), 1e-5f);
     }
 
     [Test]

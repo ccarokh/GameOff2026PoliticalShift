@@ -50,39 +50,16 @@ namespace PoliticalShift.Voters
         [Tooltip("Seconds the voter staggers after a punch (at most the hammer's stagger).")]
         [Min(0f)]
         public float StaggerSeconds = 0.45f;
-
-        [Tooltip("The short-tempered voters (the stayers of #3484) hit back, like after a hammer blow.")]
-        public bool DefiantHitsBack = true;
     }
 
     /**
-     * The rules of the fists (#3552) as pure functions, testable in EditMode. Weaker than the
-     * hammer: a punch does no damage at all, it shoves and staggers, never knocks anybody out
-     * and never sends anybody home. Only the short-tempered hit back (VoterFight) - since
-     * #3484 those are the stayers, the ones who also keep fighting when they are nearly done.
+     * The rules of the fists (#3552) as pure functions, testable in EditMode. A punch shoves
+     * and staggers the voter; since #3678 it also does damage (WeaponDamage.Punch) and the
+     * voter reacts on the same scale as to every weapon (BonkRules.ReactionTo) - one who
+     * fights back does it with its fists (#3556).
      */
     public static class FistRules
     {
-        /// <summary>
-        /// The reaction to a punch: Ignored while down; a short-tempered voter that is not
-        /// already fighting hits back (if <paramref name="stayersHitBack"/>); everybody else
-        /// carries on. A fist does no damage, so what is left of the voter has no say here -
-        /// only who it is. Since #3484 the short-tempered ones are the
-        /// <paramref name="stayer"/>s, and a fearful voter never picks a fight.
-        /// </summary>
-        public static HitReaction ReactionTo(VoterType type, bool stayer, VoterState state, bool stayersHitBack)
-        {
-            if (state == VoterState.KnockedOut)
-            {
-                return HitReaction.Ignored;
-            }
-
-            bool canFight = state != VoterState.Fighting && !VoterStateMachine.IsHeadingOut(state);
-            return stayersHitBack && stayer && type != VoterType.Fearful && canFight
-                ? HitReaction.FightBack
-                : HitReaction.CarryOn;
-        }
-
         /// <summary>The hand of the next punch: the other one than last time.</summary>
         public static bool NextIsLeft(bool lastWasLeft) => !lastWasLeft;
 

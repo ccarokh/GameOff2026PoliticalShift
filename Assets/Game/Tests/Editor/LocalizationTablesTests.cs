@@ -82,6 +82,11 @@ public class LocalizationTablesTests
     [TestCase("Hud", "microwave_put")]
     [TestCase("Hud", "microwave_busy")]
     [TestCase("Hud", "microwave_not_now")]
+    [TestCase("Hud", "microwave_get_egg")]
+    [TestCase("Hud", "egg_take")]
+    [TestCase("Hud", "egg_pocket_full")]
+    [TestCase("Hud", "paper_egg")]
+    [TestCase("Hud", "msg_eggs_delivered")]
     public void TheKeysOfTheEggs_AreThere(string collectionName, string key)
     {
         StringTableCollection collection = LocalizationEditorSettings.GetStringTableCollection(collectionName);

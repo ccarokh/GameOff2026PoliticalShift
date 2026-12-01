@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using Hud;
 using PoliticalShift.Hud;
+using PoliticalShift.Menus;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -28,15 +30,21 @@ namespace PoliticalShift.Shop
      * Lives on a world space canvas on the monitor of the UpgradeComputer prefab; the
      * computer opens it (Open) once the camera has arrived at the monitor and waits
      * for Closed.
+     *
+     * Look (#3674, concept #3629 "Shop"): the CTV 24 colours and Barlow of the HUD and the menus
+     * laid over the prefab's plain uGUI when the screen first opens (ApplyLook) - the open tab
+     * yellow, the others dark with a border, every row a dark panel with a coloured edge that
+     * says its state (ShopRow), the buy and back buttons as yellow blocks with a frame while
+     * selected. The prefab keeps its layout; the list and the logic are unchanged.
      */
     public class ShopScreen : MonoBehaviour
     {
         private const string Table = "Menu";
 
-        private static readonly Color TabColor = new(0.17f, 0.19f, 0.24f, 1f);
-        private static readonly Color ActiveTabColor = new(0.24f, 0.27f, 0.34f, 1f);
-        private static readonly Color TabTextColor = new(0.66f, 0.68f, 0.72f, 1f);
-        private static readonly Color ActiveTabTextColor = new(0.95f, 0.76f, 0.32f, 1f);
+        private static readonly Color TabColor = MenuLook.Row;
+        private static readonly Color ActiveTabColor = HudColors.Yellow;
+        private static readonly Color TabTextColor = HudColors.Paper;
+        private static readonly Color ActiveTabTextColor = HudColors.Ink;
 
         /// <summary>A fixed text of the screen (title, back button) and its translation.</summary>
         [Serializable]
@@ -156,6 +164,7 @@ namespace PoliticalShift.Shop
 
         private void Awake()
         {
+            ApplyLook();
             if (m_RowTemplate != null)
             {
                 m_RowTemplate.gameObject.SetActive(false);
@@ -479,7 +488,7 @@ namespace PoliticalShift.Shop
             m_ScrollTrack.anchoredPosition = new Vector2(8f, 0f);
             m_ScrollTrack.sizeDelta = new Vector2(8f, 0f);
             var track = m_ScrollTrack.GetComponent<Image>();
-            track.color = TabColor;
+            track.color = MenuLook.Border;
             track.raycastTarget = false;
 
             m_ScrollThumb = new GameObject("Thumb", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
@@ -487,8 +496,84 @@ namespace PoliticalShift.Shop
             m_ScrollThumb.offsetMin = Vector2.zero;
             m_ScrollThumb.offsetMax = Vector2.zero;
             var thumb = m_ScrollThumb.GetComponent<Image>();
-            thumb.color = ActiveTabTextColor;
+            thumb.color = HudColors.Yellow;
             thumb.raycastTarget = false;
+        }
+
+        /// <summary>
+        /// The CTV look over the prefab (#3674): ground, Barlow, the balance in paper white, the
+        /// tabs as dark blocks with a border (the open one yellow, ShowTab), the back button as
+        /// the yellow block of the menus, and the row template styled once before it is cloned.
+        /// </summary>
+        private void ApplyLook()
+        {
+            if (MenuLook.Heavy == null)
+            {
+                MenuLook.Init(GameManager.Instance != null ? GameManager.Instance.HudSettings : null);
+            }
+
+            Transform background = transform.Find("Background");
+            if (background != null && background.TryGetComponent(out Image ground))
+            {
+                ground.color = MenuLook.Ground;
+            }
+
+            foreach (Label label in m_Labels)
+            {
+                if (label.Text == null)
+                {
+                    continue;
+                }
+
+                bool onBack = m_BackButton != null && label.Text.transform.IsChildOf(m_BackButton.transform);
+                label.Text.font = MenuLook.Heavy;
+                label.Text.color = onBack ? HudColors.Ink : HudColors.White;
+                label.Text.fontSize = onBack ? 30 : 48;
+
+                // Barlow sets a taller line than the prefab's font: truncating would hide the title.
+                label.Text.verticalOverflow = VerticalWrapMode.Overflow;
+            }
+
+            if (m_Balance != null)
+            {
+                m_Balance.font = MenuLook.Heavy;
+                m_Balance.color = HudColors.Paper;
+                m_Balance.fontSize = 36;
+                m_Balance.verticalOverflow = VerticalWrapMode.Overflow;
+            }
+
+            foreach (Tab tab in m_Tabs)
+            {
+                if (tab.Text != null)
+                {
+                    tab.Text.font = MenuLook.Heavy;
+                }
+
+                if (tab.Underline != null)
+                {
+                    tab.Underline.color = HudColors.Ink;
+                }
+
+                if (tab.Button != null && tab.Button.targetGraphic is Image tabBack)
+                {
+                    tabBack.sprite = HudUi.White;
+                    tabBack.type = Image.Type.Simple;
+                    tab.Button.transition = Selectable.Transition.None;
+                    MenuLook.Frame("Border", tabBack.rectTransform, MenuLook.Border, 1.5f);
+                    MenuFocus.Add(tab.Button, MenuLook.Frame("Focus", tabBack.rectTransform, HudColors.Paper, 3f));
+                }
+            }
+
+            if (m_BackButton != null && m_BackButton.targetGraphic is Image backImage)
+            {
+                ShopRow.Block(m_BackButton, backImage, HudColors.Yellow);
+                MenuFocus.Add(m_BackButton, MenuLook.Frame("Focus", backImage.rectTransform, HudColors.Ink, 6f));
+            }
+
+            if (m_RowTemplate != null)
+            {
+                m_RowTemplate.ApplyLook();
+            }
         }
 
         private void OnBuy(ShopItem item)

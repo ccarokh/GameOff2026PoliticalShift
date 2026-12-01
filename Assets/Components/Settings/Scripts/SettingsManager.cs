@@ -34,9 +34,8 @@ namespace Settings
         /// <summary>
         /// Whether code-created audio sources go into the mixer's groups. Not in WebGL: there
         /// every Play() of a source with an output group logs three FMOD errors (#3508) -
-        /// for every letter a voter says. The sources go straight to the listener instead:
-        /// the listener carries the master volume (ListenerVolume), every source its own
-        /// channel's (AudioChannels, #3616).
+        /// for every letter a voter says. The sources go straight to the listener instead,
+        /// each scaled by the master and its own channel's slider (AudioChannels, #3616).
         /// </summary>
         public static bool RoutesToMixer => RoutesToMixerOn(Application.platform);
 
@@ -139,7 +138,6 @@ namespace Settings
 
             m_SettingsData.UIVolume = Prefs.GetFloat("Volume_UI", m_SettingsData.UIVolume);
             SetAudioMixerVolume(UIVolumeMixerName, m_SettingsData.UIVolume);
-            ApplyListenerVolume();
 
             // No language here on purpose: asking LocalizationSettings for the selected locale
             // before it has initialized loads it synchronously, which WebGL does not support -
@@ -189,7 +187,6 @@ namespace Settings
             SetAudioMixerVolume(SFXVolumeMixerName, m_SettingsData.SFXVolume);
             SetAudioMixerVolume(MusicVolumeMixerName, m_SettingsData.MusicVolume);
             SetAudioMixerVolume(UIVolumeMixerName, m_SettingsData.UIVolume);
-            ApplyListenerVolume();
 
             // Empty = never chosen: ChangeLanguage keeps the locale the localization selected
             // on its own (system language or its default) once it is ready.
@@ -234,16 +231,6 @@ namespace Settings
         }
 
         /// <summary>
-        /// The listener's volume where the sources skip the mixer (WebGL): the master volume,
-        /// as the master group would make it - at most 1, the listener's top. The channels
-        /// (SFX, music, UI) scale their own sources (AudioChannels, #3616).
-        /// </summary>
-        public static float ListenerVolume(float master)
-        {
-            return Mathf.Clamp01(master);
-        }
-
-        /// <summary>
         /// The mixer group <paramref name="path"/> (e.g. "SFX") for a code-created source;
         /// null if there is none - or in WebGL, where sources are not routed (RoutesToMixer).
         /// </summary>
@@ -272,8 +259,6 @@ namespace Settings
             SetAudioMixerVolume(MasterVolumeMixerName, value);
 
             m_SettingsData.MainVolume = value;
-
-            ApplyListenerVolume();
 
             m_VolumesChanged = true;
 
@@ -604,15 +589,6 @@ namespace Settings
             if (!m_AudioMixer.SetFloat(name, ValueToVolume(volumeValue)))
             {
                 Debug.Log($"Failed to set volume for '{name}'");
-            }
-        }
-
-        /// <summary>Where the sources skip the mixer (WebGL), the listener carries the master volume.</summary>
-        private void ApplyListenerVolume()
-        {
-            if (!RoutesToMixer)
-            {
-                AudioListener.volume = ListenerVolume(m_SettingsData.MainVolume);
             }
         }
 

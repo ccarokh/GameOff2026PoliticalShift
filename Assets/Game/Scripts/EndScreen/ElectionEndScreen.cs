@@ -27,6 +27,11 @@ namespace PoliticalShift.EndScreen
      * a loss or a tie, the same day again after an arrest (money and purchases as the day
      * started) - or Main Menu.
      *
+     * In a duel (#3512) a line of the duel's own comments on the result under the headline
+     * (#3618): who won - the red or the blue candidate - or a tie, whichever side the player rigged
+     * it for. Votes and chart move down by a line to make room; without a duel the screen is as
+     * it was.
+     *
      * Won, lost and tied look different: gold with confetti, grey with the opponent in
      * the headline, or neutral amber. Everything builds up in a short sequence that any
      * key, click or gamepad button skips.
@@ -61,6 +66,13 @@ namespace PoliticalShift.EndScreen
         private const float StatsFrom = 1.4f;
         private const float StatsTo = 2.2f;
         private const float LedgerFrom = 1.8f;
+
+        /// <summary>The room the duel's line takes under the headline (#3618); votes and chart move down by it.</summary>
+        public const float DuelLineRoom = 38f;
+
+        /// <summary>The duel's line: its size and the width it has (canvas units).</summary>
+        public const int DuelLineSize = 25;
+        public const float DuelLineWidth = LeftWidth;
 
         /// <summary>Rows of the campaign fund: start, votes, wrong votes, wage and rewards, spending, prize (#3622).</summary>
         private const int LedgerCount = 6;
@@ -147,6 +159,11 @@ namespace PoliticalShift.EndScreen
         private Text m_WinnerName;
         private Text m_Wins;
         private Text m_Sub;
+
+        // The duel's line (#3618): its key, empty without a duel - and the room it takes.
+        private Text m_DuelLine;
+        private string m_DuelKey = string.Empty;
+        private float m_DuelRoom;
         private RectTransform m_Stamp;
         private CanvasGroup m_StampGroup;
         private Text m_StampText;
@@ -308,6 +325,11 @@ namespace PoliticalShift.EndScreen
             {
                 return;
             }
+
+            // The duel's own line on the result (#3618): who of the two won, or nobody.
+            PoliticalShift.Duels.Duel duel = m_Manager.Duel;
+            m_DuelKey = duel != null ? duel.EndKey(WinnerOf(m_Result)) : string.Empty;
+            m_DuelRoom = string.IsNullOrEmpty(m_DuelKey) ? 0f : DuelLineRoom;
 
             m_Day = Mathf.Max(1, m_Manager.Campaign.Day);
 
@@ -686,6 +708,11 @@ namespace PoliticalShift.EndScreen
                     break;
             }
 
+            if (m_DuelLine != null)
+            {
+                m_DuelLine.text = m_Texts.Get(m_DuelKey);
+            }
+
             m_RedName.text = GameManager.CandidateNameOf(Party.Red);
             m_BlueName.text = GameManager.CandidateNameOf(Party.Blue);
             m_RedYou.GetComponentInChildren<Text>().text = m_Texts.Get("end_you");
@@ -814,6 +841,20 @@ namespace PoliticalShift.EndScreen
         {
             m_LedgerTexts[index].label.text = label;
             m_LedgerTexts[index].amount.text = amount;
+        }
+
+        /// <summary>
+        /// The place whose candidate won <paramref name="result"/>, null for a tie. After an arrest
+        /// the opponent has won, whatever the count says.
+        /// </summary>
+        public static Party? WinnerOf(ElectionResult result)
+        {
+            if (result.Arrested)
+            {
+                return result.OpponentParty;
+            }
+
+            return result.Lead == 0 ? (Party?)null : result.Winner;
         }
 
         private void RefreshTicker(string playerName, string opponentName)
@@ -960,6 +1001,13 @@ namespace PoliticalShift.EndScreen
             m_Sub.horizontalOverflow = HorizontalWrapMode.Wrap;
             At(m_Sub.rectTransform, Left, -312f, LeftWidth, 40f);
 
+            // The duel's comment on the result (#3618), in the colour of the outcome.
+            if (m_DuelRoom > 0f)
+            {
+                m_DuelLine = Label("Duel Line", root, Bold, DuelLineSize, Accent, TextAnchor.UpperLeft);
+                At(m_DuelLine.rectTransform, Left, -312f - DuelLineRoom, DuelLineWidth, DuelLineRoom);
+            }
+
             Color stampColor = won ? HudColors.Yellow : tied ? HudColors.Amber : StampGrey;
             HorizontalLayoutGroup stamp = HudUi.Row("Stamp", root, 0f, new RectOffset(26, 26, 6, 10), stampColor, true, TextAnchor.MiddleCenter);
             Image frame = stamp.GetComponent<Image>();
@@ -977,7 +1025,7 @@ namespace PoliticalShift.EndScreen
 
         private void BuildVotes(RectTransform root)
         {
-            RectTransform panel = Panel("Votes", root, Left, -366f, LeftWidth, 170f, Tile);
+            RectTransform panel = Panel("Votes", root, Left, -366f - m_DuelRoom, LeftWidth, 170f, Tile);
             Color red = GameManager.PartyColorOf(Party.Red);
             Color blue = GameManager.PartyColorOf(Party.Blue);
 
@@ -1030,7 +1078,7 @@ namespace PoliticalShift.EndScreen
         /// </summary>
         private void BuildChart(RectTransform root)
         {
-            const float top = -556f;
+            float top = -556f - m_DuelRoom;
             float height = HudUi.ReferenceResolution.y - 84f - 30f + top;
             RectTransform panel = Panel("Chart", root, Left, top, LeftWidth, height, Tile);
 

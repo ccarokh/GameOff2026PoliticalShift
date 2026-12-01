@@ -5,7 +5,8 @@ namespace PoliticalShift.Counting
 {
     /**
      * The collection bin of the counting room: a signed box handed in here goes into the
-     * official result. The poll workers hand in their boxes here as well.
+     * official result. The poll workers hand in their boxes here as well. While the player
+     * carries a signed box, a yellow arrow hangs over the bin until he has handed it in (#3691).
      */
     public class SubmissionBin : CountingStation
     {
@@ -22,12 +23,18 @@ namespace PoliticalShift.Counting
 
         protected override string ActionText(UrnCarrier carrier)
         {
-            return carrier != null && carrier.Urn != null ? T("prompt_submit", carrier.Urn.Id) : string.Empty;
+            return carrier != null && carrier.Urn != null ? T("prompt_submit") : string.Empty;
         }
 
         protected override string ReasonText(UrnCarrier carrier)
         {
             return carrier != null && carrier.Urn != null && !carrier.Urn.IsClosed ? T("submit_not_signed") : string.Empty;
+        }
+
+        /// <summary>A signed box in the hands: it goes in here (#3691).</summary>
+        protected override bool ShowsArrow(UrnCarrier carrier)
+        {
+            return CountingArrows.AtBin(carrier != null && carrier.Urn != null && carrier.Urn.IsClosed);
         }
 
         protected override void OnInteractionStarted(PlayerController player)

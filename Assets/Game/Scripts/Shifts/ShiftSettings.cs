@@ -21,6 +21,9 @@ namespace PoliticalShift.Shifts
         public const float DefaultAlertDelaySeconds = 1f;
         public const float DefaultLampPeriod = 1.1f;
         public const float DefaultLampOnFraction = 0.55f;
+        public const float DefaultCutEveryMinMinutes = 120f;
+        public const float DefaultCutEveryMaxMinutes = 180f;
+        public const float DefaultCutFadeSeconds = 0.3f;
 
         private static ShiftSettings s_Default;
 
@@ -37,6 +40,18 @@ namespace PoliticalShift.Shifts
         [Tooltip("Seconds the player holds the button on the clock to punch out (real time).")]
         [SerializeField, Range(0.2f, 3f)]
         private float m_HoldSeconds = DefaultHoldSeconds;
+
+        [Tooltip("Shortest time between two camera cuts during the fast forward (game minutes, #3667).")]
+        [SerializeField, Min(10f)]
+        private float m_CutEveryMinMinutes = DefaultCutEveryMinMinutes;
+
+        [Tooltip("Longest time between two camera cuts during the fast forward (game minutes, #3667).")]
+        [SerializeField, Min(10f)]
+        private float m_CutEveryMaxMinutes = DefaultCutEveryMaxMinutes;
+
+        [Tooltip("Seconds of the dip to black and of the way back at a camera cut (real time, #3667).")]
+        [SerializeField, Range(0.05f, 1f)]
+        private float m_CutFadeSeconds = DefaultCutFadeSeconds;
 
         [Header("Cards")]
         [Tooltip("How long the DAY SHIFT / NIGHT SHIFT title card stands (seconds, real time).")]
@@ -66,6 +81,15 @@ namespace PoliticalShift.Shifts
         public float FastForwardFactor => Mathf.Max(1f, m_FastForwardFactor);
 
         public float HoldSeconds => Mathf.Max(0.05f, m_HoldSeconds);
+
+        /// <summary>Shortest gap between two camera cuts of the fast forward (game minutes, #3667).</summary>
+        public float CutEveryMinMinutes => Mathf.Max(10f, m_CutEveryMinMinutes);
+
+        /// <summary>Longest gap between two camera cuts (game minutes), never below the shortest.</summary>
+        public float CutEveryMaxMinutes => Mathf.Max(CutEveryMinMinutes, m_CutEveryMaxMinutes);
+
+        /// <summary>Seconds of the dip to black and of the way back at a cut (real time).</summary>
+        public float CutFadeSeconds => Mathf.Clamp(m_CutFadeSeconds, 0.05f, 1f);
 
         public float TitleSeconds => Mathf.Max(0.1f, m_TitleSeconds);
 

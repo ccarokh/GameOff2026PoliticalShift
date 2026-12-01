@@ -1735,14 +1735,6 @@ MonoBehaviour:
     m_Key: report_voter_done
     m_Metadata:
       m_Items: []
-  - m_Id: 3980074629566465
-    m_Key: msg_smuggler_caught
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3980074629566466
-    m_Key: msg_smuggler_false
-    m_Metadata:
-      m_Items: []
   - m_Id: 3981278105407488
     m_Key: smuggler_card_title
     m_Metadata:
@@ -2873,6 +2865,282 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5588049198587910
     m_Key: supervisor_curse_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220099837952
+    m_Key: duel_joey_end_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220125003776
+    m_Key: duel_joey_end_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220125003777
+    m_Key: duel_joey_end_tie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392384
+    m_Key: duel_rocket_end_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392385
+    m_Key: duel_rocket_end_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392386
+    m_Key: duel_rocket_end_tie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392387
+    m_Key: duel_olaf_end_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392388
+    m_Key: duel_olaf_end_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392389
+    m_Key: duel_olaf_end_tie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392390
+    m_Key: duel_mutti_end_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392391
+    m_Key: duel_mutti_end_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392392
+    m_Key: duel_mutti_end_tie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392393
+    m_Key: duel_vlad_end_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392394
+    m_Key: duel_vlad_end_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392395
+    m_Key: duel_vlad_end_tie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392396
+    m_Key: duel_pong_end_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392397
+    m_Key: duel_pong_end_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392398
+    m_Key: duel_pong_end_tie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392399
+    m_Key: duel_donvlad_end_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392400
+    m_Key: duel_donvlad_end_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392401
+    m_Key: duel_donvlad_end_tie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087616950272
+    m_Key: stamp_caught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116096
+    m_Key: stamp_innocent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116097
+    m_Key: stamp_smuggler_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116098
+    m_Key: stamp_forger_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116099
+    m_Key: stamp_false_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971427270656
+    m_Key: microwave_get_egg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242176
+    m_Key: paper_egg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242177
+    m_Key: egg_take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242178
+    m_Key: egg_pocket_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242179
+    m_Key: msg_eggs_delivered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6084798874918912
+    m_Key: msg_weapon_taken_hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6084798900084736
+    m_Key: msg_weapon_taken_water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6084798900084737
+    m_Key: msg_weapon_taken_blaster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979672371200
+    m_Key: party_orange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537024
+    m_Key: party_green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537025
+    m_Key: cola_orange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537026
+    m_Key: cola_green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537027
+    m_Key: duel_ai_red_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537028
+    m_Key: duel_ai_red_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537029
+    m_Key: duel_ai_blue_slogan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537030
+    m_Key: duel_ai_blue_claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537031
+    m_Key: duel_ai_red_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537032
+    m_Key: duel_ai_red_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537033
+    m_Key: duel_ai_blue_shelf_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537034
+    m_Key: duel_ai_blue_shelf_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537035
+    m_Key: duel_ai_ticker_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537036
+    m_Key: duel_ai_ticker_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537037
+    m_Key: duel_ai_ticker_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537038
+    m_Key: duel_ai_ticker_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537039
+    m_Key: duel_ai_ticker_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537040
+    m_Key: duel_ai_ticker_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537041
+    m_Key: duel_ai_ticker_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537042
+    m_Key: duel_ai_ticker_08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537043
+    m_Key: duel_ai_ticker_09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537044
+    m_Key: duel_ai_end_red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537045
+    m_Key: duel_ai_end_blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537046
+    m_Key: duel_ai_end_tie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6078350870810624
+    m_Key: shift_objective_time_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6159481137893376
+    m_Key: shift_over_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6159481184030720
+    m_Key: shift_over_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419675426816
+    m_Key: shift_objective_upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369856
+    m_Key: forger_card_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369857
+    m_Key: forger_card_1_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369858
+    m_Key: forger_card_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369859
+    m_Key: forger_card_2_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369860
+    m_Key: forger_card_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6325395279941632
+    m_Key: guide_vote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6325395321884672
+    m_Key: guide_change
     m_Metadata:
       m_Items: []
   m_Metadata:

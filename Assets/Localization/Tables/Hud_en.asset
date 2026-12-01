@@ -665,7 +665,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958912
-    m_Localized: Take ballot box {0} ({1} waiting)
+    m_Localized: Take a ballot box ({0} waiting)
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958913
@@ -677,7 +677,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958915
-    m_Localized: "Hand in ballot box {0} \u2013 it counts"
+    m_Localized: "Hand in the ballot box \u2013 it counts"
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958916
@@ -685,15 +685,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958924
-    m_Localized: Count ballot box {0}
+    m_Localized: Count the ballot box
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958925
-    m_Localized: Continue counting box {0}
+    m_Localized: Continue counting the box
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958926
-    m_Localized: Box {0} is still on the table
+    m_Localized: A box is still on the table
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958927
@@ -773,7 +773,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958946
-    m_Localized: "RECORD \xB7 BALLOT BOX {0}"
+    m_Localized: "RECORD \xB7 BALLOT BOX"
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958947
@@ -869,11 +869,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958975
-    m_Localized: "A poll worker took box {0} \u2013 he counts it honestly"
+    m_Localized: "A poll worker took a box \u2013 he counts it honestly"
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958976
-    m_Localized: "Caught faking \u2013 box {0} is counted honestly. Suspicion +{1}"
+    m_Localized: "Caught faking \u2013 the box is counted honestly. Suspicion +{0}"
     m_Metadata:
       m_Items: []
   - m_Id: 358634801958978
@@ -951,7 +951,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 394341876600855
-    m_Localized: "Box {0} \xB7 {1} left"
+    m_Localized: "Ballot box \xB7 {0} left"
     m_Metadata:
       m_Items: []
   - m_Id: 394341876600859
@@ -1774,16 +1774,6 @@ MonoBehaviour:
     m_Localized: You have already reported him
     m_Metadata:
       m_Items: []
-  - m_Id: 3980074629566465
-    m_Localized: Caught in the booth with a bundle of ballots. {0} of the opponent's
-      votes never count. +{1} EUR
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3980074629566466
-    m_Localized: He was voting honestly. The supervisor noted your accusation. +{0}
-      suspicion
-    m_Metadata:
-      m_Items: []
   - m_Id: 3981278105407488
     m_Localized: Somebody is stuffing the box
     m_Metadata:
@@ -2256,7 +2246,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3496834596610048
-    m_Localized: Put an egg in the microwave ({0} left)
+    m_Localized: Put the egg in the microwave
     m_Metadata:
       m_Items: []
   - m_Id: 3496834596610049
@@ -2697,7 +2687,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5076797863071831
-    m_Localized: Comrade Vlad leads Comrade Vlad by a comfortable margin
+    m_Localized: Tsar Vlad leads Comrade Vlad by a comfortable margin
     m_Metadata:
       m_Items: []
   - m_Id: 5076797863071832
@@ -2706,7 +2696,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5076797863071833
-    m_Localized: Comrade Vlad's term counter reset to zero. Again.
+    m_Localized: Tsar Vlad's term counter reset to zero. Again.
     m_Metadata:
       m_Items: []
   - m_Id: 5076797863071834
@@ -2954,6 +2944,301 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5588049198587910
     m_Localized: And of course I get to clean it up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220099837952
+    m_Localized: The Don calls it the biggest win in history. The result agrees.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220125003776
+    m_Localized: Tired Joey wins and is woken up to be told. The Don demands a recount
+      of the recount.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220125003777
+    m_Localized: Tie. The Don declares victory anyway. Tired Joey is asleep and does
+      not object.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392384
+    m_Localized: The Don wins. His button is now officially bigger, says the button.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392385
+    m_Localized: Little Rocket Man wins with 99.9 percent. The missing voter has
+      been found.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392386
+    m_Localized: Tie. Both press their buttons at once. Nothing happens. Both call
+      it historic.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392387
+    m_Localized: Forgetful Olaf wins and promises a double bang. He will not remember
+      promising it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392388
+    m_Localized: Blackrock Fritz wins. Forgetful Olaf concedes with a double bang,
+      then forgets he did.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392389
+    m_Localized: Tie. Blackrock Fritz offers to buy the deciding vote. Forgetful
+      Olaf cannot recall where he put it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392390
+    m_Localized: Mutti wins and still won't say who she voted for.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392391
+    m_Localized: Blackrock Fritz wins at last. Mutti nods and makes the diamond.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392392
+    m_Localized: Tie. Mutti sits it out. Blackrock Fritz waits another sixteen years.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392393
+    m_Localized: Tsar Vlad beats Comrade Vlad. Tsar Vlad congratulates himself in
+      uniform.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392394
+    m_Localized: Comrade Vlad beats Tsar Vlad and takes his shirt off to celebrate.
+      It was already off.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392395
+    m_Localized: Tie. Tsar Vlad shares power with Comrade Vlad. Observers report
+      no change.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392396
+    m_Localized: Mr Pong wins with every vote but two. Both are being recounted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392397
+    m_Localized: Yellow Bear wins. The result is not available in your region.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392398
+    m_Localized: Tie. Mr Pong has the honey jar removed, and the clock with it. The
+      count is over.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392399
+    m_Localized: The Don wins with a hundred and twelve percent. Comrade Vlad asks
+      who did his counting.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392400
+    m_Localized: Comrade Vlad wins. He counted The Don's votes as well, to save time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5714220133392401
+    m_Localized: Tie. Both promise a bigger rematch. Comrade Vlad has already counted
+      it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087616950272
+    m_Localized: CAUGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116096
+    m_Localized: INNOCENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116097
+    m_Localized: "{0} votes stopped \xB7 +\u20AC{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116098
+    m_Localized: "box recounted honestly \xB7 +\u20AC{0} \xB7 \u2212{1} suspicion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5801087642116099
+    m_Localized: +{0} suspicion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971427270656
+    m_Localized: Get an egg from the management office
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242176
+    m_Localized: Egg {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242177
+    m_Localized: Take an egg ({0} in the carton)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242178
+    m_Localized: "You already have an egg \u2013 one at a time"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6069971448242179
+    m_Localized: "Eggs delivered \u2013 the carton is on the pallet in the management
+      office"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6084798874918912
+    m_Localized: "The guard took your hammer \u2013 you get it back tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6084798900084736
+    m_Localized: "The guard took your water pistol \u2013 you get it back tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6084798900084737
+    m_Localized: "The guard took your blaster \u2013 you get it back tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979672371200
+    m_Localized: ORANGE PARTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537024
+    m_Localized: GREEN PARTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537025
+    m_Localized: Orange Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537026
+    m_Localized: Green Cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537027
+    m_Localized: YOU'RE RIGHT, LET ME FIX THAT FOR YOU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537028
+    m_Localized: MISCOUNTED BEFORE. ABSOLUTELY RIGHT NOW.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537029
+    m_Localized: THAT'S A GREAT QUESTION!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537030
+    m_Localized: 'IN SHORT: YES.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537031
+    m_Localized: "ORANGE COLA \xB7 YOU'RE ABSOLUTELY RIGHT! ONE MORE CAN?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537032
+    m_Localized: "ORANGE COLA \xB7 SUGAR ADJUSTED. ALL TESTS PASS."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537033
+    m_Localized: "GREEN COLA \xB7 CHATGBT CAN MAKE MISTAKES. CHECK THE CAN."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537034
+    m_Localized: "GREEN COLA \xB7 NOW WITH PRO: TWO SIPS FOR $20."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537035
+    m_Localized: Zlaude removes three unused ballots from the count. Calls it a cleanup.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537036
+    m_Localized: ChatGBT asks every voter whether it should turn the ballot into
+      a table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537037
+    m_Localized: 'Zlaude asks permission to edit a ballot. The voter clicks: Yes,
+      always.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537038
+    m_Localized: 'ChatGBT projects 112 percent. Source: trust me.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537039
+    m_Localized: 'Context compacted: Zlaude asks who the opponent was again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537040
+    m_Localized: 'ChatGBT: memory updated. The voter now votes for ChatGBT.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537041
+    m_Localized: Both candidates call every question a great question. The debate
+      runs into overtime.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537042
+    m_Localized: Zlaude declares the count production-ready. The count disagrees.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537043
+    m_Localized: ChatGBT has no opinion on the election as a language model. Votes
+      for itself anyway.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537044
+    m_Localized: "Zlaude wins. All tests pass \u2013 it adjusted the tests."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537045
+    m_Localized: ChatGBT wins. Would you like the result as a table?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097979697537046
+    m_Localized: Tie. Both call it a great question and recount for each other.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6078350870810624
+    m_Localized: "Take your time card from the whiteboard \u2013 then punch in"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6159481137893376
+    m_Localized: DAY SHIFT OVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6159481184030720
+    m_Localized: Polls closed at {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419675426816
+    m_Localized: Buy an upgrade at the computer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369856
+    m_Localized: Somebody is faking the count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369857
+    m_Localized: The yellow ? over a poll worker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369858
+    m_Localized: That and the pen in his hand give him away. Let him finish and his
+      box is counted in the opponent's favour.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369859
+    m_Localized: '[E] at his table reports him'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188419717369860
+    m_Localized: Report an honest poll worker and your suspicion rises. So look first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6325395279941632
+    m_Localized: "Vote in a free booth \u2013 voting room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6325395321884672
+    m_Localized: "You were seen \u2013 change clothes at the mirror (management office)"
     m_Metadata:
       m_Items: []
   references:

@@ -42,6 +42,13 @@ namespace PoliticalShift.Tools
         /// <summary>Uniform scale of the body: its hands, close to the camera, stay small in the view.</summary>
         public const float BodyScale = 0.5f;
 
+        /// <summary>
+        /// How tall the body stands before BodyScale (m, #3630): every look as tall as the fists
+        /// were made with. Until VoterNpc.FitBody measured the height right, it shrank every body
+        /// to about this - the fists, the arms and the reach keep that size.
+        /// </summary>
+        public const float FitHeight = 1.667f;
+
         /// <summary>Where the head of the body sits in camera space: a little in front of and below the eye.</summary>
         public static readonly Vector3 HeadOffset = new(0f, 0.07f, 0.31f);
 
@@ -191,17 +198,29 @@ namespace PoliticalShift.Tools
         /// </summary>
         public bool Build(int seed, ToolModels models)
         {
+            return Build(m_Catalog != null ? CharacterGenome.Generate(m_Catalog, seed) : null, models);
+        }
+
+        /// <summary>As above, in the look of <paramref name="genome"/> - the player's character (#3666).</summary>
+        public bool Build(CharacterGenome genome, ToolModels models)
+        {
             Destroy();
-            if (m_Catalog == null || m_Camera == null || models == null || models.FistJab == null || models.FistCross == null)
+            if (genome == null || m_Catalog == null || m_Camera == null || models == null || models.FistJab == null || models.FistCross == null)
                 return false;
 
-            m_Seed = seed;
+            m_Seed = genome.Seed;
             m_Root = new GameObject("Fist Body (invisible)");
             m_Root.transform.SetParent(m_Camera, false);
             m_Appearance = m_Root.AddComponent<CharacterAppearance>();
-            m_Appearance.Initialize(m_Catalog, seed);
-            m_Appearance.Generate(seed);
-            VoterNpc.FitBody(m_Root.transform, m_Appearance, m_Catalog, VoterBodySize.Default);
+            m_Appearance.Initialize(m_Catalog, genome.Seed);
+            m_Appearance.Apply(genome);
+            Vector2 fitted = VoterNpc.FitBody(m_Root.transform, m_Appearance, m_Catalog, VoterBodySize.Default);
+            Transform look = m_Root.transform.Find("Visual");
+            if (look != null && fitted.y > 0f)
+            {
+                look.localScale *= FitHeight / fitted.y;
+            }
+
             m_Appearance.BuildAvatar();
             m_Root.transform.localScale = Vector3.one * BodyScale;
 

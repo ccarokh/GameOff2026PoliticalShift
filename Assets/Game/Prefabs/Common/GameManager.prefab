@@ -46,8 +46,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   m_PlayerPrefab: {fileID: 90595138694551201, guid: 22ff8df99d044906ba51b5cc681c96e6, type: 3}
   m_PlayerSpawnPoint: {fileID: 0}
-  m_OwnClothesSeed: 1207
   m_CostumeSeeds: 55bc0000d1610100667c000048020100d7310000
+  m_CharacterCatalog: {fileID: 11400000, guid: ead2ec380566c4230b2657b302daa19a, type: 2}
   m_Settings: {fileID: 11400000, guid: 091737b82328795cc86c8dea0ce92b2b, type: 2}
   m_Ladder: {fileID: 11400000, guid: a7c61d87edaa70243a0f8a781b0eb398, type: 2}
   m_CountingSettings: {fileID: 11400000, guid: 3adc51915b603dc4d8200383e3d89697, type: 2}

@@ -14,10 +14,14 @@ namespace Savegames
      * The editor keeps its savegames in a folder of its own (EditorFolder): it shares
      * Application.persistentDataPath with the desktop build, and a day played in the
      * editor must not overwrite - or a new campaign delete - the player's (#3510).
+     *
+     * Tests send every savegame to a folder of their own (RedirectTo, #3685): the editor's
+     * savegames are the user's, and a test that starts a campaign must not delete them.
      */
     public class SavegameManager
     {
-        private string s_PassPhrase = "ConfinedSpaceSecureKey9832894";
+        // Neutral since #3655: savegames written with the key before can't be read any more and count as none.
+        private string s_PassPhrase = "PoliticalShiftSavegameKey2026";
 
         private static SavegameManager m_Instance;
 
@@ -31,15 +35,70 @@ namespace Savegames
         // Flag zum Umschalten zwischen Debug und Release
         private static bool m_UseEncryption = true; // Default: verschl�sselt
 
-        private SavegameManager()
+        private SavegameManager(string folder = null)
         {
-            if (UnityEngine.Application.platform == UnityEngine.RuntimePlatform.WebGLPlayer)
+            if (folder != null)
+            {
+                // A folder of its own (tests, #3685): always files there, never the PlayerPrefs.
+                m_Service = CreateEncryptedService(folder);
+                Folder = folder;
+            }
+            else if (UnityEngine.Application.platform == UnityEngine.RuntimePlatform.WebGLPlayer)
             {
                 m_Service = new PlayerPrefsSavegameService();
             }
             else
             {
                 m_Service = m_UseEncryption ? CreateEncryptedService() : CreatePlaintextService();
+            }
+        }
+
+        /// <summary>The folder the savegames are redirected to (RedirectTo, #3685); null = where the game keeps them.</summary>
+        public string Folder { get; }
+
+        /// <summary>
+        /// Sends every savegame to <paramref name="folder"/> until the returned scope is disposed
+        /// (#3685) - for tests: the game's own savegames, and the editor's, stay untouched.
+        /// </summary>
+        public static System.IDisposable RedirectTo(string folder)
+        {
+            if (string.IsNullOrEmpty(folder))
+            {
+                throw new System.ArgumentException("A folder is needed.", nameof(folder));
+            }
+
+            lock (m_Lock)
+            {
+                SavegameManager previous = m_Instance;
+                m_Instance = new SavegameManager(folder);
+                return new Redirect(previous);
+            }
+        }
+
+        private sealed class Redirect : System.IDisposable
+        {
+            private SavegameManager m_Previous;
+            private bool m_Done;
+
+            public Redirect(SavegameManager previous)
+            {
+                m_Previous = previous;
+            }
+
+            public void Dispose()
+            {
+                if (m_Done)
+                {
+                    return;
+                }
+
+                m_Done = true;
+                lock (m_Lock)
+                {
+                    m_Instance = m_Previous;
+                }
+
+                m_Previous = null;
             }
         }
 
@@ -61,9 +120,9 @@ namespace Savegames
             }
         }
 
-        private SavegameService CreateEncryptedService()
+        private SavegameService CreateEncryptedService(string folder = null)
         {
-            EncryptedSavegameService encryptedService = new EncryptedSavegameService();
+            EncryptedSavegameService encryptedService = new EncryptedSavegameService(folder);
             
             encryptedService.SetPassPhrase(s_PassPhrase);
 

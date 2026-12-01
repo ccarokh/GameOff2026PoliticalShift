@@ -127,6 +127,19 @@ namespace PoliticalShift.Voters
             };
         }
 
+        /// <summary>The lines of <paramref name="mood"/> as an answer to a hit (#3678: how a voter runs off); null for a mood without any.</summary>
+        public static string[] LinesFor(GibberishMood mood)
+        {
+            return mood switch
+            {
+                GibberishMood.Indignant => Indignant,
+                GibberishMood.Panicked => Panicked,
+                GibberishMood.Angry => Angry,
+                GibberishMood.Groan => Groans,
+                _ => null,
+            };
+        }
+
         /// <summary>One of <paramref name="lines"/> for <paramref name="roll"/> in [0, 1); null if there are none.</summary>
         public static string Pick(string[] lines, float roll)
         {

@@ -23,12 +23,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.543747, y: 0.07816539}
         Max: {x: 0.57141596, y: 0.12840106}
@@ -42,12 +46,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.023038546, y: 0.06655751}
         Max: {x: 0.033883423, y: 0.10500769}
@@ -61,12 +69,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.09099273, y: 0.077961996}
         Max: {x: 0.10373311, y: 0.1231326}
@@ -80,12 +92,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.7382382, y: 0.050293062}
         Max: {x: 0.7572688, y: 0.105879664}
@@ -99,12 +115,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.9852027, y: 0.11241646}
         Max: {x: 0.98520285, y: 0.21699072}
@@ -159,12 +179,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.985245, y: 0.004439138}
         Max: {x: 0.985245, y: 0.004439138}
@@ -178,12 +202,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.53647614, y: 0.093683496}
         Max: {x: 0.9851079, y: 0.21499962}
@@ -197,12 +225,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.5547403, y: 0.025478799}
         Max: {x: 0.9860438, y: 0.2117388}
@@ -236,12 +268,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.025305107, y: 0.0067590214}
         Max: {x: 0.9831936, y: 0.115153804}
@@ -255,12 +291,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.9851079, y: 0.21499962}
         Max: {x: 0.9851079, y: 0.21499962}
@@ -308,12 +348,27 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 1
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 1.5304822
+      FaceEdges:
+      - 1.523512
+      - 1.5333637
+      - 1.5304822
+      - 1.5264138
+      - 1.5227047
+      - 1.529097
+      - 1.5344069
+      - 1.5383353
+      - 1.540816
+      - 1.533356
+      - 1.5234095
       Footprint:
         Min: {x: 0.9851079, y: 0.21499962}
         Max: {x: 0.9851079, y: 0.21499962}
@@ -327,12 +382,27 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 1
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 1.6334953
+      FaceEdges:
+      - 1.6446189
+      - 1.639057
+      - 1.6334953
+      - 1.6279336
+      - 1.6223718
+      - 1.6168101
+      - 1.6223718
+      - 1.6279336
+      - 1.6334953
+      - 1.639057
+      - 1.6446189
       Footprint:
         Min: {x: 0.06133931, y: 0.06126528}
         Max: {x: 0.077288575, y: 0.09610621}
@@ -346,12 +416,27 @@ MonoBehaviour:
       HidesHair: 1
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 1.5924766
+      FaceEdges:
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
       Footprint:
         Min: {x: 0.07922418, y: 0.13198812}
         Max: {x: 0.9836629, y: 0.21231294}
@@ -365,12 +450,27 @@ MonoBehaviour:
       HidesHair: 1
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 1.5924766
+      FaceEdges:
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
+      - 1.5924766
       Footprint:
         Min: {x: 0.9836629, y: 0.10899854}
         Max: {x: 0.9836749, y: 0.2160537}
@@ -384,12 +484,27 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 1
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 1.8009291
+      FaceEdges:
+      - 1.8024344
+      - 1.801417
+      - 1.8009291
+      - 1.8003564
+      - 1.8001803
+      - 1.8
+      - 1.800198
+      - 1.8003821
+      - 1.8009794
+      - 1.8015375
+      - 1.8025168
       Footprint:
         Min: {x: 0.985, y: 0.0293}
         Max: {x: 0.985, y: 0.0293}
@@ -403,12 +518,27 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 1
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 1.642787
+      FaceEdges:
+      - 1.16475
+      - 1.13975
+      - 1.6431805
+      - 1.642787
+      - 1.6423935
+      - 1.642
+      - 1.6423935
+      - 1.642787
+      - 1.6431805
+      - 1.6443865
+      - 1.645635
       Footprint:
         Min: {x: 0.14331, y: 0.02507}
         Max: {x: 0.985, y: 0.20838}
@@ -422,12 +552,16 @@ MonoBehaviour:
       HidesHair: 1
       HidesHairTop: 0
       Costume: 1
+      BendsWithBody: 1
       Hands: 1
       HandColour:
         Gray: 0
         Hue: 0.15
         Shade: 0.5
       ArmsOut: 0.64327
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.15292, y: 0.01664}
         Max: {x: 0.985, y: 0.20838}
@@ -441,12 +575,16 @@ MonoBehaviour:
       HidesHair: 1
       HidesHairTop: 0
       Costume: 1
+      BendsWithBody: 0
       Hands: 2
       HandColour:
         Gray: 0
         Hue: 0.06
         Shade: 0.45
       ArmsOut: 0.68161
+      StringTie: {x: 0.331, y: 0.75, z: 0.87}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.07125, y: 0.01664}
         Max: {x: 0.985, y: 0.20838}
@@ -460,12 +598,27 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 1
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 1.7537036
+      FaceEdges:
+      - 1.7554594
+      - 1.754389
+      - 1.7537036
+      - 1.7530661
+      - 1.752838
+      - 1.75261
+      - 1.752838
+      - 1.7530661
+      - 1.7537036
+      - 1.754389
+      - 1.7554594
       Footprint:
         Min: {x: 0.985, y: 0.01348}
         Max: {x: 0.985, y: 0.0356}
@@ -479,12 +632,27 @@ MonoBehaviour:
       HidesHair: 1
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 1.6
+      FaceEdges:
+      - 1.6
+      - 1.6
+      - 1.6
+      - 1.6
+      - 1.6
+      - 1.6
+      - 1.6
+      - 1.6
+      - 1.6
+      - 1.6
+      - 1.6
       Footprint:
         Min: {x: 0.19615, y: 0.04403}
         Max: {x: 0.35948, y: 0.18099}
@@ -518,12 +686,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.46669102, y: 0.030023545}
         Max: {x: 0.982316, y: 0.09144905}
@@ -537,12 +709,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.12409, y: 0.01875}
         Max: {x: 0.985, y: 0.10935}
@@ -556,12 +732,16 @@ MonoBehaviour:
       HidesHair: 0
       HidesHairTop: 0
       Costume: 0
+      BendsWithBody: 0
       Hands: 0
       HandColour:
         Gray: 0
         Hue: 0
         Shade: 0
       ArmsOut: 0
+      StringTie: {x: 0, y: 0, z: 0}
+      FaceEdge: 0
+      FaceEdges: []
       Footprint:
         Min: {x: 0.985, y: 0.01875}
         Max: {x: 0.985, y: 0.17256}
@@ -705,16 +885,31 @@ MonoBehaviour:
       Body: {fileID: 4500107575100204218, guid: 7c25274b48ff495cb5126f451983884f, type: 3}
       Head: {fileID: 0}
       HeadIsEyewear: 0
+      HeadIsHat: 0
     - Kind: 2
       Chance: 0.03
       Body: {fileID: 8875041772433856392, guid: 09a37e5e80a24a53bc51b16d56b1df1f, type: 3}
       Head: {fileID: 3553745299127862102, guid: 282e82bdee654ef29e8560a1e42c9407, type: 3}
       HeadIsEyewear: 0
+      HeadIsHat: 0
     - Kind: 3
       Chance: 0
       Body: {fileID: 5714291109738563749, guid: 33ca4749f70b454f92a1341cb590ae6d, type: 3}
       Head: {fileID: 6220209287168072107, guid: 17426ab9878849b0b26f50a0174508c4, type: 3}
       HeadIsEyewear: 1
+      HeadIsHat: 0
+    - Kind: 4
+      Chance: 0.03
+      Body: {fileID: 3876582709168636741, guid: b702ded1099d4211956814e380897234, type: 3}
+      Head: {fileID: 0}
+      HeadIsEyewear: 0
+      HeadIsHat: 0
+    - Kind: 5
+      Chance: 0.03
+      Body: {fileID: 4988814963305900291, guid: 556cb6f3e45c4a008a02d62ed65b511c, type: 3}
+      Head: {fileID: 7505112484549602013, guid: da4bed61e39840578f44f64f6582c603, type: 3}
+      HeadIsEyewear: 0
+      HeadIsHat: 1
     NoseWeights: {x: 1, y: 1, z: 1, w: 1}
     NoseSizeRange: {x: 0.06, y: 0.14}
     EarChance: 0.85

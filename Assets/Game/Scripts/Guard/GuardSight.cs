@@ -437,8 +437,11 @@ namespace PoliticalShift.Guard
             ShowSeen(true);
         }
 
-        /// <summary>Where the alert of the "!" is heard from (#3591): about the height of his head.</summary>
-        private const float SpottedHeight = 1.9f;
+        /// <summary>
+        /// Where the alert of the "!" is heard from (#3591): about the height of his head, this far
+        /// above his eyes - it follows his size with the eye height (#3690).
+        /// </summary>
+        private const float SpottedAboveEyes = 0.35f;
 
         /// <summary>The "!" over his head and the stern face while he sees the player - only on a change.</summary>
         private void ShowSeen(bool seen)
@@ -459,7 +462,7 @@ namespace PoliticalShift.Guard
             // The "!" comes with a short alert over his head (#3591).
             if (seen)
             {
-                PoliticalShift.Sounds.Sfx.Play(PoliticalShift.Sounds.SfxSound.Spotted, transform.position + Vector3.up * SpottedHeight);
+                PoliticalShift.Sounds.Sfx.Play(PoliticalShift.Sounds.SfxSound.Spotted, transform.position + Vector3.up * (Settings.EyeHeight + SpottedAboveEyes));
             }
 
             if (!m_ExclaimLifted && face.Bones != null && face.Bones.Exclaim != null)

@@ -18,8 +18,9 @@ namespace PoliticalShift.Sounds
      * walls: quieter by SfxOcclusion.WallFactor and, where filters work (not in WebGL, #3508),
      * duller, like every sound behind a wall (#3593). Through a door it glides over IndoorSeconds.
      *
-     * It goes into the SFX group of the settings' mixer, so the effects slider applies (in
-     * WebGL the listener carries the volume instead, #3508).
+     * It goes into the SFX group of the settings' mixer, so the effects slider applies; in
+     * WebGL, where it skips the mixer (#3508), it scales itself by master and effects slider
+     * every frame (AudioChannels, #3616).
      */
     public class StreetAmbience : MonoBehaviour
     {
@@ -187,7 +188,8 @@ namespace PoliticalShift.Sounds
                 StartCrossing(current);
             }
 
-            float volume = m_Level * IndoorFactor(m_Indoors);
+            // The SFX slider where the sources skip the mixer (WebGL, #3616); 1 into the mixer.
+            float volume = m_Level * IndoorFactor(m_Indoors) * Settings.AudioChannels.SourceFactor(Settings.AudioChannel.Sfx);
             AudioSource next = m_Sources[1 - m_Current];
             if (m_Crossing)
             {
@@ -242,9 +244,9 @@ namespace PoliticalShift.Sounds
             }
 
             m_LastClip = clips[index];
-            source.clip = clips[index];
-            source.Play();
-            source.time = Mathf.Clamp01(share) * CrossAt(source.clip.length, m_Crossfade);
+            // The place before Play, as the music does: in the browser a take started while the
+            // audio waits for the first click would otherwise stay silent (Music.StartClip).
+            Music.StartClip(source, clips[index], Mathf.Clamp01(share) * CrossAt(clips[index].length, m_Crossfade));
             return true;
         }
 

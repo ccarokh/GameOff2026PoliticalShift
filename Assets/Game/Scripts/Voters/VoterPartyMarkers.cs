@@ -55,6 +55,12 @@ namespace PoliticalShift.Voters
         private const float BalloonSide = 0.55f;
         private const float BalloonBeyondTie = 0.15f;
 
+        // Tied to a costume's little arm (#3643): how far out to the right of the tie and how far
+        // in front of it the balloon floats (kit units) - so the string runs up and away from the
+        // costume, never along it.
+        private const float BalloonOutFromTie = 0.45f;
+        private const float BalloonForwardOfTie = 0.35f;
+
         /// <summary>The markers of the voter with <paramref name="seed"/> - always the same for the same seed.</summary>
         public static Choice Roll(int seed)
         {
@@ -75,6 +81,42 @@ namespace PoliticalShift.Voters
         public static int BalloonTie(bool handsShow)
         {
             return handsShow ? HumanRig.RightHand : HumanRig.RightUpperArm;
+        }
+
+        /// <summary>
+        /// Where the balloon's string of a figure in a costume without hands is tied (#3643): a
+        /// new transform on the costume, at the point measured from its meshes
+        /// (CharacterPart.StringTie, on the T-rex the tip of its little right arm) - outside it
+        /// and moving with it. Null for any other figure, or a costume without such a point:
+        /// the shoulder (BalloonTie) stays.
+        /// </summary>
+        public static Transform TieOnCostume(CharacterAppearance appearance)
+        {
+            SlotChoice hat = appearance.Genome[CharacterSlot.Headwear];
+            List<CharacterPart> parts = appearance.Catalog != null ? appearance.Catalog.Headwear.Parts : null;
+            if (hat.IsEmpty || parts == null || hat.Part < 0 || hat.Part >= parts.Count)
+            {
+                return null;
+            }
+
+            CharacterPart part = parts[hat.Part];
+            if (part == null || !part.Costume || part.Prefab == null || part.StringTie == Vector3.zero)
+            {
+                return null;
+            }
+
+            // The costume follows the chest: its pivot, the prefab's instance in it (CharacterAppearance.BuildPart).
+            Transform pivot = appearance.Bones[HumanRig.Chest].Find(nameof(CharacterSlot.Headwear));
+            Transform instance = pivot != null ? pivot.Find(part.Prefab.name) : null;
+            if (instance == null)
+            {
+                return null;
+            }
+
+            var tie = new GameObject("Balloon Tie") { layer = appearance.gameObject.layer }.transform;
+            tie.SetParent(instance, false);
+            tie.localPosition = part.StringTie;
+            return tie;
         }
 
         /// <summary>
@@ -253,16 +295,30 @@ namespace PoliticalShift.Voters
             mesh.AddSphere(0, Vector3.zero, new Vector3(0.3f, 0.36f, 0.3f), 20, 14);
             mesh.AddCone(1, new Vector3(0f, -0.36f, 0f), Vector3.down, 0.06f, 0.07f, 10);
 
-            // Tied to a costume's side (#3605) it floats out beyond it, over the tie, so the string
-            // hangs free instead of across the costume.
-            bool handsShow = VoterNpc.HandsShow(appearance.Catalog, appearance.Genome);
-            int tie = BalloonTie(handsShow);
-            float side = handsShow ? BalloonSide : Mathf.Max(BalloonSide, appearance.TPose[tie].x + BalloonBeyondTie);
-
+            // Without hands to hold it (#3605) the string is tied to the costume's little arm and
+            // the balloon floats out and in front of that (#3643), so the string hangs free from
+            // it, outside the costume; on a costume without one point measured to the shoulder,
+            // the balloon beyond the costume's side.
             Transform visual = appearance.Bones[HumanRig.Hips].parent;
+            bool handsShow = VoterNpc.HandsShow(appearance.Catalog, appearance.Genome);
+            Transform tie = handsShow ? null : TieOnCostume(appearance);
+            Transform hold = tie != null ? tie : appearance.Bones[BalloonTie(handsShow)];
+            float height = BodyTop + BodyRadius + 0.75f + lift;
+            Vector3 home;
+            if (tie != null)
+            {
+                Vector3 at = visual.InverseTransformPoint(tie.position);
+                home = new Vector3(at.x + BalloonOutFromTie, height, at.z + BalloonForwardOfTie);
+            }
+            else
+            {
+                float side = handsShow ? BalloonSide : Mathf.Max(BalloonSide, appearance.TPose[BalloonTie(false)].x + BalloonBeyondTie);
+                home = new Vector3(side, height, -0.15f);
+            }
+
             var balloon = new GameObject("Party Balloon") { layer = appearance.gameObject.layer };
             balloon.transform.SetParent(visual, false);
-            balloon.transform.localPosition = new Vector3(side, BodyTop + BodyRadius + 0.75f + lift, -0.15f);
+            balloon.transform.localPosition = home;
             AddRenderer(owner, balloon, mesh, materials.Balloon, materials.Dark);
 
             var line = balloon.AddComponent<LineRenderer>();
@@ -272,7 +328,7 @@ namespace PoliticalShift.Voters
             line.widthMultiplier = 0.012f;
             line.numCapVertices = 0;
             line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            owner.SetBalloon(balloon.transform, line, appearance.Bones[tie]);
+            owner.SetBalloon(balloon.transform, line, hold);
         }
 
         #endregion

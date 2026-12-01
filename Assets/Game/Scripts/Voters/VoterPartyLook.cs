@@ -6,7 +6,7 @@ namespace PoliticalShift.Voters
     /**
      * Sits on a voter that wears party markers (#3506, VoterPartyMarkers.Dress): owns their
      * meshes, lets the balloon bob on its string and draws the string from the right hand - or
-     * from the side of a costume without hands to see (#3605, VoterPartyMarkers.BalloonTie).
+     * from the little arm of a costume without hands to see (#3605, #3643, VoterPartyMarkers.TieOnCostume).
      */
     public class VoterPartyLook : MonoBehaviour
     {

@@ -120,8 +120,9 @@ namespace PoliticalShift.Voters
 
         private void OnHit(VoterNpc voter, HitReaction reaction)
         {
-            GibberishMood? mood = VoterVoiceRules.MoodFor(reaction);
-            string line = VoterVoiceRules.Pick(VoterVoiceRules.LinesFor(reaction), Random.value);
+            // Running off, it sounds like the way it runs (#3678): a cry of panic, a groan, indignation.
+            GibberishMood? mood = reaction == HitReaction.Flee && voter != null ? FleeStyleRules.Mood(voter.FleeStyle) : VoterVoiceRules.MoodFor(reaction);
+            string line = VoterVoiceRules.Pick(mood.HasValue ? VoterVoiceRules.LinesFor(mood.Value) ?? VoterVoiceRules.LinesFor(reaction) : null, Random.value);
             if (mood == null || line == null)
             {
                 return;
@@ -212,9 +213,10 @@ namespace PoliticalShift.Voters
 
         /// <summary>
         /// The SFX group of the settings' mixer, looked up once; null if there is none, and
-        /// always in WebGL, where the voices go straight to the listener (#3508).
+        /// always in WebGL, where the voices go straight to the listener (#3508). The poll workers
+        /// chatting at the end of the night speak into it too (#3589).
         /// </summary>
-        private static AudioMixerGroup FindOutput()
+        public static AudioMixerGroup FindOutput()
         {
             if (s_Output != null || s_LookedForOutput)
             {

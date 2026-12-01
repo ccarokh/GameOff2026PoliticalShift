@@ -54,7 +54,7 @@ namespace PoliticalShift.Sounds
         /// <summary>A ballot on the wrong pile at the counting table: it doesn't go (#3592).</summary>
         CountWrong,
 
-        /// <summary>The time clock stamps the card when the player punches in, and rings (#3593).</summary>
+        /// <summary>The time clock stamps the card when the player punches in (#3593).</summary>
         PunchIn,
 
         /// <summary>The time clock stamps the card when the player punches out (#3593).</summary>
@@ -102,5 +102,29 @@ namespace PoliticalShift.Sounds
         PrinterPrint,
         /// <summary>The ballot printer's tray is full: a short double beep, every few seconds (#3631).</summary>
         PrinterBeep,
+
+        /// <summary>A door with a handle is opened: the handle pressed and let go (#3593, own recording).</summary>
+        HandleDoorOpen,
+
+        /// <summary>A door with a handle falls shut: its latch snaps in (#3593, own recording).</summary>
+        HandleDoorClose,
+
+        /// <summary>The stamp of a report lands on the screen, CAUGHT or INNOCENT: the thump of a stamp (#3641, UI).</summary>
+        ReportStamp,
+
+        /// <summary>A report was a hit - under the stamp's thump, the till (#3641, UI).</summary>
+        ReportCaught,
+
+        /// <summary>A report hit an honest one - under the stamp's thump, a dull "nope" (#3641, UI).</summary>
+        ReportFalse,
+
+        /// <summary>A footstep of the player on the floor (#3594, CC0 recording).</summary>
+        Footstep,
+
+        /// <summary>Suspicion went up (#3594, UI): a short falling warning tone.</summary>
+        SuspicionUp,
+
+        /// <summary>The day shift is over, the polling station closes (#3688, UI): the guards' whistle, in the background.</summary>
+        ShiftOver,
     }
 }

@@ -10,8 +10,8 @@ using UnityEditor;
  */
 public class WaterGunShopItemTests
 {
-    private const string ItemPath = "Assets/Game/Shop/Items/WaterGun.asset";
-    private const string CatalogPath = "Assets/Game/Shop/ShopCatalog.asset";
+    private const string ItemPath = "Assets/Config/Shop/Items/WaterGun.asset";
+    private const string CatalogPath = "Assets/Config/Shop/ShopCatalog.asset";
 
     [Test]
     public void Item_IsAWeaponFor25()

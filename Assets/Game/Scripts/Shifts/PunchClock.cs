@@ -71,6 +71,14 @@ namespace PoliticalShift.Shifts
         [SerializeField]
         private Camera m_NightCamera;
 
+        [Tooltip("More views of the day's fast forward (#3667): the fixed camera cuts to their place and angle now and then - the security cameras of the voting room and the entrance. Empty = the corridor camera all the time.")]
+        [SerializeField]
+        private Transform[] m_DayShots = new Transform[0];
+
+        [Tooltip("More views of the night's fast forward (#3667), like the day's.")]
+        [SerializeField]
+        private Transform[] m_NightShots = new Transform[0];
+
         [Tooltip("Where the player stands when a shift ends (in front of the clock). Empty = he stays where he is.")]
         [SerializeField]
         private Transform m_StandPoint;
@@ -83,6 +91,10 @@ namespace PoliticalShift.Shifts
         [Tooltip("Emissive parts of the lamp - switched on and off with the light.")]
         [SerializeField]
         private Renderer[] m_LampRenderers = new Renderer[0];
+
+        [Tooltip("#3692: the yellow arrow over the clock (a HintArrow), shown while the yellow line asks to punch in or out (DayGuide.AtClock). Empty = no arrow.")]
+        [SerializeField]
+        private GameObject m_Arrow;
 
         [Header("Sound")]
         [SerializeField]
@@ -120,6 +132,14 @@ namespace PoliticalShift.Shifts
 
         [SerializeField]
         private LocalizedString m_ShiftOver = new(DefaultTable, "punch_shift_over");
+
+        [Tooltip("Before the shift on day 1, while the time card still hangs on the whiteboard (#3669).")]
+        [SerializeField]
+        private LocalizedString m_NeedsTimeCard = new(DefaultTable, "punch_needs_time_card");
+
+        [Tooltip("Before the shift of the second election, while nothing has been bought at the upgrade computer (#3691).")]
+        [SerializeField]
+        private LocalizedString m_NeedsUpgrade = new(DefaultTable, "punch_needs_upgrade");
 
         /// <summary>One hint of the clock, kept in the current language (like Seat's hints).</summary>
         private sealed class Line
@@ -167,6 +187,8 @@ namespace PoliticalShift.Shifts
         private Line m_BoxesLine;
         private Line m_BoxOneLine;
         private Line m_OverLine;
+        private Line m_CardLine;
+        private Line m_UpgradeLine;
 
         private PunchState m_State = PunchState.BeforeShift;
         private ShiftKind m_Kind = ShiftKind.Day;
@@ -175,6 +197,16 @@ namespace PoliticalShift.Shifts
 
         /// <summary>The fixed camera the running fast forward watches (null while the player looks himself).</summary>
         private Camera m_CutCamera;
+
+        // The views of the fast forward (#3667): 0 = the fixed camera's own place, 1.. = the shots.
+        private Vector3 m_HomePosition;
+        private Quaternion m_HomeRotation;
+        private float m_HomeFov;
+        private int m_Shot;
+        private int m_NextShot;
+        private float m_NextCutAt;
+        private float m_CutStart = -1f;
+        private bool m_CutSwitched;
         private float m_NothingSince = -1f;
         private bool m_Alerting;
         private bool m_TimeHeld;
@@ -190,6 +222,64 @@ namespace PoliticalShift.Shifts
         /// result bar up while it does (ElectionHud).
         /// </summary>
         public static bool IsFastForwarding => s_FastForwarding != null;
+
+        /// <summary>
+        /// The player still has to take his time card off the whiteboard before he can punch in
+        /// (#3669): the first day of a campaign, until he has it. The TimeCard shows itself while
+        /// this is true.
+        /// </summary>
+        public static bool NeedsTimeCard
+        {
+            get
+            {
+                GameManager manager = GameManager.Instance;
+                return manager != null && ShiftRules.NeedsTimeCard(manager.Campaign.Day, manager.Campaign.HasTimeCard);
+            }
+        }
+
+        /// <summary>
+        /// The player still has to buy his first upgrade before he can punch in (#3691,
+        /// ShiftRules.NeedsFirstUpgrade): at the start of the second election, while he owns
+        /// nothing from the shop and something there is his to buy. The upgrade computer's arrow
+        /// shows while this is true.
+        /// </summary>
+        public static bool NeedsFirstUpgrade
+        {
+            get
+            {
+                GameManager manager = GameManager.Instance;
+                return manager != null && !manager.IsInMainMenu
+                       && ShiftRules.NeedsFirstUpgrade(manager.Election, manager.Shop.Owned.Count > 0, CanBuySomething(manager));
+            }
+        }
+
+        /// <summary>Something in the shop can be bought right now - money, unlocks and all (ShopState.Check).</summary>
+        private static bool CanBuySomething(GameManager manager)
+        {
+            PoliticalShift.Shop.ShopCatalog catalog = manager.ShopCatalog;
+            if (catalog == null || catalog.Items == null)
+            {
+                return false;
+            }
+
+            int unlocked = manager.Campaign.Completed ? PoliticalShift.Shop.ShopAvailability.AllElections : manager.Campaign.HighestElection;
+            foreach (PoliticalShift.Shop.ShopItem item in catalog.Items)
+            {
+                if (manager.Shop.Check(item, manager.Wallet, unlocked) == PoliticalShift.Shop.PurchaseResult.Bought)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// What the day guide asks of the player this frame (#3692, DayGuide) - written by the clock
+        /// of the running level, read by the booths and the mirror for their arrows. None without a
+        /// clock (the main menu, test scenes).
+        /// </summary>
+        public static DayGuideStep Guide { get; private set; }
 
         /// <summary>The settings asset, or the built-in defaults. Never null.</summary>
         public ShiftSettings Settings => m_Settings != null ? m_Settings : ShiftSettings.Default;
@@ -214,6 +304,8 @@ namespace PoliticalShift.Shifts
             m_BoxesLine = AddLine(m_PunchOutBoxes);
             m_BoxOneLine = AddLine(m_PunchOutBoxOne);
             m_OverLine = AddLine(m_ShiftOver);
+            m_CardLine = AddLine(m_NeedsTimeCard);
+            m_UpgradeLine = AddLine(m_NeedsUpgrade);
         }
 
         protected override void OnEnable()
@@ -256,6 +348,7 @@ namespace PoliticalShift.Shifts
             if (Instance == this)
             {
                 Instance = null;
+                Guide = DayGuideStep.None;
             }
         }
 
@@ -292,6 +385,9 @@ namespace PoliticalShift.Shifts
             PlayerInteractor interactor = current != null ? current.Interactor : null;
             Interactable focus = interactor != null ? interactor.Current : null;
             ShiftHud hud = ShiftHud.Instance;
+
+            // Asked once a frame (#3697): it walks the shop, and the HUD and the guide both need it.
+            bool needsFirstUpgrade = NeedsFirstUpgrade;
             if (hud != null)
             {
                 bool mine = focus == this;
@@ -299,6 +395,8 @@ namespace PoliticalShift.Shifts
                 hud.PromptLine = mine ? interactor.CurrentPrompt : string.Empty;
                 hud.ShowPunchIn = m_State == PunchState.BeforeShift && m_HoldTimeUntilPunchIn
                     && !manager.IsElectionOver && focus == null && !sitting;
+                hud.NeedsTimeCard = NeedsTimeCard;
+                hud.NeedsFirstUpgrade = needsFirstUpgrade;
             }
 
             if (m_State == PunchState.FastForward)
@@ -308,6 +406,7 @@ namespace PoliticalShift.Shifts
 
             UpdateNothingLeftToDo(manager);
             UpdateLamp();
+            UpdateGuide(manager, hud, needsFirstUpgrade);
         }
 
         #endregion
@@ -329,7 +428,9 @@ namespace PoliticalShift.Shifts
 
             if (m_State == PunchState.BeforeShift)
             {
-                return !manager.IsPaused && !manager.IsElectionOver && player.InputEnabled;
+                // Day 1: not without the time card from the whiteboard (#3669); the second
+                // election: not before the first upgrade is bought (#3691).
+                return !manager.IsPaused && !manager.IsElectionOver && player.InputEnabled && !NeedsTimeCard && !NeedsFirstUpgrade;
             }
 
             ElectionSchedule schedule = manager.Schedule;
@@ -338,7 +439,8 @@ namespace PoliticalShift.Shifts
         }
 
         /// <summary>
-        /// Why the clock refuses: outside of both windows the shift is over; at night it refuses
+        /// Why the clock refuses: on day 1 before the shift, the time card still hangs on the
+        /// whiteboard (#3669); outside of both windows the shift is over; at night it refuses
         /// as long as ballot boxes are still waiting to be counted (#3521.8) and names how many.
         /// </summary>
         public override string BlockedReason
@@ -346,6 +448,16 @@ namespace PoliticalShift.Shifts
             get
             {
                 GameManager manager = GameManager.Instance;
+                if (manager != null && m_State == PunchState.BeforeShift && NeedsTimeCard && !manager.IsElectionOver && !manager.IsPaused)
+                {
+                    return Text(m_CardLine);
+                }
+
+                if (manager != null && m_State == PunchState.BeforeShift && NeedsFirstUpgrade && !manager.IsElectionOver && !manager.IsPaused)
+                {
+                    return Text(m_UpgradeLine);
+                }
+
                 if (manager == null || m_State != PunchState.OnShift || manager.IsElectionOver || manager.IsPaused)
                 {
                     return string.Empty;
@@ -551,6 +663,7 @@ namespace PoliticalShift.Shifts
 
             // The factor may have been reset by something else (a scene load, a debug tool).
             manager.Speed.SetFactor(Settings.FastForwardFactor);
+            UpdateShots(manager);
 
             PlayerController player = manager.Player;
             if (player == null)
@@ -630,6 +743,46 @@ namespace PoliticalShift.Shifts
             if (!ShiftFlags.SeenPunchOutCard && hud != null && hud.OpenCard(Settings.CardHoldSeconds))
             {
                 ShiftFlags.MarkPunchOutCardSeen();
+            }
+        }
+
+        /// <summary>
+        /// The day guide (#3692): what the yellow line asks on shift (vote, change clothes - each
+        /// until it was done once) and the clock's own arrow, which hangs while the line asks for
+        /// the clock - before the shift and when there is nothing left to do but punch out.
+        /// <paramref name="needsFirstUpgrade"/>: NeedsFirstUpgrade as Update read it this frame.
+        /// </summary>
+        private void UpdateGuide(GameManager manager, ShiftHud hud, bool needsFirstUpgrade)
+        {
+            if (Instance != this)
+            {
+                return;
+            }
+
+            bool running = !manager.IsElectionOver && !manager.IsPaused;
+            DisguiseState disguise = manager.Disguise;
+            Guide = running && disguise != null
+                ? DayGuide.Step(m_State == PunchState.OnShift, manager.IsPollingStationOpen, IsPlayerBusy(manager),
+                    disguise.IsRecognized, disguise.CostumesLeft,
+                    PoliticalShift.Savegame.SeenCards.IsSeen(DayGuide.BoothLearntKey),
+                    PoliticalShift.Savegame.SeenCards.IsSeen(DayGuide.MirrorLearntKey))
+                : DayGuideStep.None;
+
+            if (hud != null)
+            {
+                hud.Guide = Guide;
+            }
+
+            if (m_Arrow == null)
+            {
+                return;
+            }
+
+            bool punchInDue = m_State == PunchState.BeforeShift && m_HoldTimeUntilPunchIn && running;
+            bool show = DayGuide.AtClock(punchInDue, NeedsTimeCard, needsFirstUpgrade, m_Alerting && m_State == PunchState.OnShift);
+            if (m_Arrow.activeSelf != show)
+            {
+                m_Arrow.SetActive(show);
             }
         }
 
@@ -761,7 +914,19 @@ namespace PoliticalShift.Shifts
                     view.enabled = false;
                 }
 
+                // Its own place is the first view; the others come in now and then (#3667).
+                m_HomePosition = m_CutCamera.transform.position;
+                m_HomeRotation = m_CutCamera.transform.rotation;
+                m_HomeFov = m_CutCamera.fieldOfView;
+                m_Shot = 0;
+                m_CutStart = -1f;
+                m_NextCutAt = manager != null ? manager.Clock.ElapsedMinutes + NextCutIn() : 0f;
                 return;
+            }
+
+            if (ShiftHud.Instance != null)
+            {
+                ShiftHud.Instance.CutFade = 0f;
             }
 
             if (view != null)
@@ -771,9 +936,106 @@ namespace PoliticalShift.Shifts
 
             if (m_CutCamera != null)
             {
+                // Back to its own place, for the next fast forward and for anybody else using it.
+                m_CutCamera.transform.SetPositionAndRotation(m_HomePosition, m_HomeRotation);
+                m_CutCamera.fieldOfView = m_HomeFov;
                 m_CutCamera.enabled = false;
                 m_CutCamera.gameObject.SetActive(false);
                 m_CutCamera = null;
+            }
+
+            m_CutStart = -1f;
+        }
+
+        /// <summary>Game minutes to the next cut, somewhere between the settings' shortest and longest gap.</summary>
+        private float NextCutIn()
+        {
+            return ShiftRules.NextCutIn(Random.value, Settings.CutEveryMinMinutes, Settings.CutEveryMaxMinutes);
+        }
+
+        /// <summary>The views of the running shift besides the fixed camera's own place (missing ones left out).</summary>
+        private List<Transform> Shots(GameManager manager)
+        {
+            Transform[] shots = m_Kind == ShiftKind.Night ? m_NightShots : m_DayShots;
+            var list = new List<Transform>();
+            if (shots != null)
+            {
+                foreach (Transform shot in shots)
+                {
+                    if (shot != null)
+                    {
+                        list.Add(shot);
+                    }
+                }
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// Now and then - every 2-3 game hours, never the same view twice in a row - the fixed
+        /// camera dips to black, moves to the place and angle of another view (a security camera
+        /// of the voting room, the entrance, the counting table) and comes up again (#3667). The
+        /// dip runs on real time, so it is just as smooth at x8.
+        /// </summary>
+        private void UpdateShots(GameManager manager)
+        {
+            if (m_CutCamera == null)
+            {
+                return;
+            }
+
+            List<Transform> shots = Shots(manager);
+            int count = shots.Count + 1;
+            if (count < 2)
+            {
+                return;
+            }
+
+            float fade = Settings.CutFadeSeconds;
+            if (m_CutStart < 0f)
+            {
+                if (manager.Clock.ElapsedMinutes < m_NextCutAt)
+                {
+                    return;
+                }
+
+                m_CutStart = Time.unscaledTime;
+                m_CutSwitched = false;
+                m_NextShot = ShiftRules.NextShot(m_Shot, count, Random.value);
+            }
+
+            float t = Time.unscaledTime - m_CutStart;
+            if (ShiftHud.Instance != null)
+            {
+                ShiftHud.Instance.CutFade = ShiftRules.CutCover(t, fade);
+            }
+
+            if (!m_CutSwitched && t >= fade)
+            {
+                m_CutSwitched = true;
+                m_Shot = m_NextShot;
+                if (m_Shot == 0)
+                {
+                    m_CutCamera.transform.SetPositionAndRotation(m_HomePosition, m_HomeRotation);
+                    m_CutCamera.fieldOfView = m_HomeFov;
+                }
+                else
+                {
+                    Transform shot = shots[m_Shot - 1];
+                    m_CutCamera.transform.SetPositionAndRotation(shot.position, shot.rotation);
+                    m_CutCamera.fieldOfView = shot.TryGetComponent(out Camera lens) ? lens.fieldOfView : m_HomeFov;
+                }
+            }
+
+            if (t >= 2f * fade)
+            {
+                m_CutStart = -1f;
+                m_NextCutAt = manager.Clock.ElapsedMinutes + NextCutIn();
+                if (ShiftHud.Instance != null)
+                {
+                    ShiftHud.Instance.CutFade = 0f;
+                }
             }
         }
 
@@ -963,7 +1225,7 @@ namespace PoliticalShift.Shifts
         {
             if (m_Sound != null && clip != null)
             {
-                m_Sound.PlayOneShot(clip);
+                m_Sound.PlayOneShot(clip, global::Settings.AudioChannels.SourceFactor(global::Settings.AudioChannel.Sfx));
                 return;
             }
 

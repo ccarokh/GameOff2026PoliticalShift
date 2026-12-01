@@ -232,6 +232,17 @@ namespace PoliticalShift.Guard
         }
 
         /// <summary>
+        /// Whether a guard goes after the player for a hit on a voter (PlayerWeapons.VoterAttacked):
+        /// while he is watching, the player not arrested yet and in his view. What the hit did to
+        /// the voter has no say (#3658) - squirting one who is wet already, darting one who is
+        /// nerfed already, a blow at one on the floor: he sees an attack all the same.
+        /// </summary>
+        public static bool ChasesSeenAttack(bool watching, bool arrested, bool playerInView)
+        {
+            return watching && !arrested && playerInView;
+        }
+
+        /// <summary>
         /// Where a running guard heads for: the player while he sees them, else the place he saw
         /// them last - he does not know where they went once they are out of his sight.
         /// </summary>

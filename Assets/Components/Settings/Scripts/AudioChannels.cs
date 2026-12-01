@@ -14,12 +14,14 @@ namespace Settings
      * How loud a channel's sources play by the player's sliders (#3616). On the desktop every
      * source goes into its group of the settings' mixer, and the mixer carries master and
      * channel: the sources stay at their own level (factor 1). In WebGL the sources skip the
-     * mixer (#3508): the listener carries only the master volume (SettingsManager.ListenerVolume)
-     * and every source is scaled by its own channel's slider - so the four sliders act on their
-     * own, as on the desktop, and none of them silences the others.
+     * mixer (#3508), so every source is scaled by the master and its own channel's slider -
+     * the four sliders act on their own, as on the desktop, and none of them silences the
+     * others. The master is not left to the listener there: AudioListener.volume did not
+     * reach every sound in the browser, at 0 the effects that started went on being heard.
      *
      * A source multiplies its volume with SourceFactor when it starts; one that plays on asks
-     * again as it goes (the music every frame, a loop at every wall check).
+     * again as it goes (the music and the street every frame, a loop at every wall check).
+     * AudioChannelsCoverageTests checks that every script making a source asks.
      */
     public static class AudioChannels
     {
@@ -32,8 +34,8 @@ namespace Settings
 
         /// <summary>
         /// The factor of a source of <paramref name="channel"/>: 1 where it goes into the mixer
-        /// (<paramref name="routesToMixer"/>) or without settings, otherwise the channel's slider,
-        /// 0 to 1 - a source can't go above full.
+        /// (<paramref name="routesToMixer"/>) or without settings, otherwise the master times the
+        /// channel's slider, each 0 to 1 - a source can't go above full.
         /// </summary>
         public static float SourceFactorOn(bool routesToMixer, SettingsData data, AudioChannel channel)
         {
@@ -49,7 +51,7 @@ namespace Settings
                 _ => data.SFXVolume,
             };
 
-            return Mathf.Clamp01(volume);
+            return Mathf.Clamp01(data.MainVolume) * Mathf.Clamp01(volume);
         }
     }
 }

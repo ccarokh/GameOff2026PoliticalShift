@@ -13,16 +13,18 @@ namespace Settings
     public class SettingsData
     {
         /// <summary>
-        /// Volumes every channel starts on before the player ever touches a slider -
-        /// a fresh install or a wiped save comes up quiet on purpose. The master sits
-        /// at full volume on purpose: it is chained in front of the other channels in
-        /// the mixer, so a master default of 0.1 stacked with a channel default of 0.1
-        /// came out at 1% (-40 dB) - a fresh install was inaudible.
+        /// Volumes every channel starts on before the player ever touches a slider - a
+        /// fresh install, a wiped save and "Restore defaults"; saved volumes stay as they
+        /// are. The effects are louder than the music (#3648): the game is heard in what
+        /// happens - blows, ballots, voices - and the music lies under it; the menu sounds
+        /// sit between the two. The master sits at full volume on purpose: it is chained
+        /// in front of the other channels, so a master default of 0.1 stacked with a
+        /// channel default of 0.1 came out at 1% (-40 dB) - a fresh install was inaudible.
         /// </summary>
         public const float DefaultMainVolume = 1.0f;
-        public const float DefaultSFXVolume = 0.1f;
-        public const float DefaultMusicVolume = 0.3f;
-        public const float DefaultUIVolume = 0.1f;
+        public const float DefaultSFXVolume = 0.8f;
+        public const float DefaultMusicVolume = 0.5f;
+        public const float DefaultUIVolume = 0.7f;
 
         public float MainVolume = DefaultMainVolume;
 

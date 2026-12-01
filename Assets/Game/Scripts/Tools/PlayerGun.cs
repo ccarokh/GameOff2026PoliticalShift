@@ -423,7 +423,13 @@ namespace PoliticalShift.Tools
         /// </summary>
         protected VoterNpc FindVoter(Transform view, float radius, float range, out RaycastHit hit, out bool hitSomething)
         {
-            return PlayerWeapons.FindVoter(transform, view.position, view.forward, radius, range, m_Hits, out hit, out hitSomething);
+            return FindVoter(view, radius, range, out hit, out hitSomething, out _);
+        }
+
+        /// <summary>As above; <paramref name="lying"/> is the first knocked-out voter passed on the way (#3658, PlayerWeapons.FindVoter).</summary>
+        protected VoterNpc FindVoter(Transform view, float radius, float range, out RaycastHit hit, out bool hitSomething, out VoterNpc lying)
+        {
+            return PlayerWeapons.FindVoter(transform, view.position, view.forward, radius, range, m_Hits, out hit, out hitSomething, out lying);
         }
 
         /// <summary>The stream started (true) or stopped (false) - only a gun with StreamPerSecond > 0.</summary>

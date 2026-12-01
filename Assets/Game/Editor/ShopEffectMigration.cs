@@ -7,7 +7,7 @@ using UnityEngine;
 
 /**
  * Moves the shop items from the effect number of the old enum to the effect assets (#3560):
- * makes the missing ShopEffectDefinition asset of every ShopEffect id (Assets/Game/Shop/Effects)
+ * makes the missing ShopEffectDefinition asset of every ShopEffect id (Assets/Config/Shop/Effects)
  * and gives every ShopItem without a definition the one its old number stood for.
  *
  * Safe to run again: an item that already points to the right effect is left alone. An item
@@ -19,7 +19,7 @@ using UnityEngine;
  */
 public static class ShopEffectMigration
 {
-    public const string EffectsFolder = "Assets/Game/Shop/Effects";
+    public const string EffectsFolder = "Assets/Config/Shop/Effects";
 
     private const string MenuPath = "Tools/Political Shift/Migrate Shop Effects (#3560)";
 
@@ -189,7 +189,7 @@ public static class ShopEffectMigration
 
             if (!AssetDatabase.IsValidFolder(EffectsFolder))
             {
-                AssetDatabase.CreateFolder("Assets/Game/Shop", "Effects");
+                AssetDatabase.CreateFolder("Assets/Config/Shop", "Effects");
             }
 
             var definition = ScriptableObject.CreateInstance<ShopEffectDefinition>();

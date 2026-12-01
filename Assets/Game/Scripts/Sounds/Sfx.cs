@@ -21,7 +21,8 @@ namespace PoliticalShift.Sounds
      * starts, for a loop every quarter second.
      *
      * The knock-out needs no call: a voter the player's weapons knock out (PlayerWeapons.
-     * VoterAttacked, HitReaction.KnockOut) bonks by itself.
+     * VoterAttacked, HitReaction.KnockOut) bonks by itself. Neither do the doors with a handle
+     * (Doors.Door.Swung, #3593): the handle as one opens, the latch as it falls shut.
      *
      * The sounds of the menus (#3594, SfxEntry.Ui) are 2D and go into the UI group instead,
      * heard in the pause as well. In WebGL their source carries the UI slider (AudioChannels).
@@ -221,10 +222,24 @@ namespace PoliticalShift.Sounds
             s_Last.Clear();
             Tools.PlayerWeapons.VoterAttacked -= OnVoterAttacked;
             Tools.PlayerWeapons.VoterAttacked += OnVoterAttacked;
+            global::Doors.Door.Swung -= OnDoorSwung;
+            global::Doors.Door.Swung += OnDoorSwung;
         }
 
+        /// <summary>A door with a handle opens or falls shut: the handle, the latch, at the height of the handle (#3593).</summary>
+        private static void OnDoorSwung(global::Doors.Door door, bool opening)
+        {
+            if (door != null)
+            {
+                Play(opening ? SfxSound.HandleDoorOpen : SfxSound.HandleDoorClose, door.transform.position + Vector3.up * DoorHandleHeight);
+            }
+        }
+
+        /// <summary>How high (m) the handle of a door is: where its sounds come from.</summary>
+        public const float DoorHandleHeight = 1.05f;
+
         /// <summary>A voter the player knocked out bonks where he is hit, at about his chest (#3590).</summary>
-        private static void OnVoterAttacked(Voters.VoterNpc voter, Voters.HitReaction reaction, Vector3 playerEye)
+        private static void OnVoterAttacked(Voters.VoterNpc voter, Voters.HitReaction reaction, Vector3 playerEye, Tools.PlayerAttack attack)
         {
             if (voter != null && reaction == Voters.HitReaction.KnockOut)
             {

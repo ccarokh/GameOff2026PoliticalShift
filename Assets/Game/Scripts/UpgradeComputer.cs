@@ -13,6 +13,10 @@ using UnityEngine;
  *
  * What is sold comes from the catalog asset (ShopCatalog); buying goes through the
  * GameManager's shop and wallet.
+ *
+ * At the start of the second election, while the player has not bought anything yet, a yellow
+ * arrow hangs over the computer and the punch clock waits for the first purchase (#3691,
+ * PunchClock.NeedsFirstUpgrade).
  */
 public class UpgradeComputer : Interactable
 {
@@ -33,6 +37,10 @@ public class UpgradeComputer : Interactable
     [SerializeField]
     private float m_CameraTransitionDuration = 0.6f;
 
+    [Tooltip("#3691: the yellow arrow over the computer, shown while the player still has to buy his first upgrade. Empty = none.")]
+    [SerializeField]
+    private GameObject m_FirstUpgradeArrow;
+
     private PlayerController m_Player;
     private bool m_Closed;
 
@@ -44,6 +52,21 @@ public class UpgradeComputer : Interactable
     private void Reset()
     {
         Button = InteractionButton.Use;
+    }
+
+    private void Update()
+    {
+        if (m_FirstUpgradeArrow == null)
+        {
+            return;
+        }
+
+        // Not while the shop is open: the camera stands right in front of the monitor then.
+        bool show = PoliticalShift.Shifts.PunchClock.NeedsFirstUpgrade && !IsInUse;
+        if (m_FirstUpgradeArrow.activeSelf != show)
+        {
+            m_FirstUpgradeArrow.SetActive(show);
+        }
     }
 
     #endregion

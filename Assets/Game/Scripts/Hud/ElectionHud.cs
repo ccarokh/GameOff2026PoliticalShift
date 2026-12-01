@@ -5,6 +5,7 @@ using Player;
 using PoliticalShift.BallotMiniGame;
 using PoliticalShift.Counting;
 using PoliticalShift.Health;
+using PoliticalShift.Sounds;
 using PoliticalShift.Tools;
 using TimeSystem;
 using UnityEngine;
@@ -63,6 +64,19 @@ namespace PoliticalShift.Hud
 
         /// <summary>How far the slot bar moves up while the ticker shows (canvas units).</summary>
         public const float SlotLift = 38f;
+
+        /// <summary>
+        /// Where the stamp of a report stands (#3641): 150 above the middle - clear of the
+        /// crosshair, the prompt and the face of the one reported, and under the warning and
+        /// "seen" lines at the top.
+        /// </summary>
+        public const float ReportStampY = 150f;
+
+        /// <summary>How long the stamp of a report is up: down in 0.22 s, about 1.8 s standing, then it fades.</summary>
+        public const float ReportStampSeconds = 2.3f;
+
+        /// <summary>How long it takes to fade at the end of that.</summary>
+        public const float ReportStampFade = 0.25f;
 
         /// <summary>
         /// How a popup card reads (#3582). The first two are the channel's own words; the third
@@ -143,6 +157,16 @@ namespace PoliticalShift.Hud
         private bool m_AccompliceCardSeen;
         private bool m_AccompliceCardDue;
         private const string AccompliceCardKey = "card_accomplice";
+
+        /// <summary>
+        /// The card that explains the opponent's forger in the counting room (#3691) - the night's
+        /// twin of the smuggler card, shown once per player the first time the forger really wears
+        /// his yellow "?" over a box he is rewriting.
+        /// </summary>
+        private HudCard m_ForgerCard;
+        private bool m_ForgerCardSeen;
+        private bool m_ForgerCardDue;
+        private const string ForgerCardKey = "card_forger";
         private CountingCentre m_Centre;
 
         private bool m_Subscribed;
@@ -171,6 +195,12 @@ namespace PoliticalShift.Hud
         private Text m_LiveText;
         private Text m_Time;
         private GameObject m_SpeedChip;
+
+        /// <summary>The stamp of a report while walking (#3641): CAUGHT or INNOCENT.</summary>
+        private HudStamp m_ReportStamp;
+
+        /// <summary>What sounds under the report stamp when it lands.</summary>
+        private SfxSound m_ReportSound;
 
         /// <summary>"Click to play" in the middle of the screen (browser only, #3527).</summary>
         private GameObject m_ClickToPlay;
@@ -223,6 +253,9 @@ namespace PoliticalShift.Hud
         /// <summary>The ready-made ballots in the expanded HUD (#3631): pocket and printer tray.</summary>
         private HudFader m_PaperFader;
         private Image m_PaperBox;
+
+        /// <summary>The paper chip showed the egg when it was last visible (#3660): it fades out reading 0/1, not 1/1.</summary>
+        private bool m_PaperShowedEgg;
         private Text m_PaperText;
         // Enough for the More Costumes upgrade (5) and some room; only CostumeCount of them are shown.
         private readonly Image[] m_Dots = new Image[8];
@@ -314,6 +347,10 @@ namespace PoliticalShift.Hud
             m_AccompliceCardSeen = PoliticalShift.Savegame.SeenCards.IsSeen(AccompliceCardKey);
             m_AccompliceCard = new HudCard(cards.transform, "Accomplice Explanation", 2, Heavy, Font,
                 new[] { HudColors.Ink, HudColors.Red });
+            // The forger's card (#3691) looks like the smuggler's: the yellow ?, then the report.
+            m_ForgerCardSeen = PoliticalShift.Savegame.SeenCards.IsSeen(ForgerCardKey);
+            m_ForgerCard = new HudCard(cards.transform, "Forger Explanation", 2, Heavy, Font,
+                new[] { HudColors.Amber, HudColors.Red });
             PoliticalShift.Savegame.SeenCards.Cleared += OnCardsCleared;
 
             // "Warn your man [G]" while one of the player's own people shows the red "!" (#3582).
@@ -356,6 +393,7 @@ namespace PoliticalShift.Hud
         {
             m_SmugglerCardSeen = false;
             m_AccompliceCardSeen = false;
+            m_ForgerCardSeen = false;
         }
 
         private void Update()
@@ -374,7 +412,8 @@ namespace PoliticalShift.Hud
             }
 
             float dt = Time.unscaledDeltaTime;
-            bool canShow = CanShow();
+            bool scoreShown = CanShowScore();
+            bool canShow = scoreShown && !m_Player.IsCameraFocused;
             m_Root.alpha = Mathf.MoveTowards(m_Root.alpha, canShow ? 1f : 0f,
                 m_Settings.FadeSeconds > 0f ? dt / m_Settings.FadeSeconds : 1f);
 
@@ -394,16 +433,22 @@ namespace PoliticalShift.Hud
                 m_Mode.Update(time);
 
                 m_Messages.Tick(dt);
-                m_Fund.Tick(dt);
                 m_ProjectionLeft = Mathf.Max(0f, m_ProjectionLeft - dt);
-                if (!m_Fund.IsBusy)
-                {
-                    m_FundAfterLeft = Mathf.Max(0f, m_FundAfterLeft - dt);
-                }
             }
             else if (m_Mode.IsPressed || m_Mode.Holding)
             {
                 m_Mode.Cancel();
+            }
+
+            // The fund counts wherever the score bug shows it (#3640): a purchase at the upgrade PC
+            // counts down right away, not only once the player has stepped back from the monitor.
+            if (HudRules.FundTicks(scoreShown, m_Player != null && m_Player.IsCameraFocused))
+            {
+                m_Fund.Tick(dt);
+                if (!m_Fund.IsBusy)
+                {
+                    m_FundAfterLeft = Mathf.Max(0f, m_FundAfterLeft - dt);
+                }
             }
 
             bool expanded = m_Mode.Expanded;
@@ -433,10 +478,14 @@ namespace PoliticalShift.Hud
                 RefreshTicker();
             }
 
+            // The stamp of a report is seen with the rest of the walking HUD; the time goes on,
+            // and so does its sound wherever the camera looks.
+            m_ReportStamp.Tick(canShow);
             ApplyMessage();
             ApplyScore();
             UpdateSmugglerCard();
             UpdateAccompliceCard();
+            UpdateForgerCard();
 
             // One card, one occupant (#3542): the time windows have it while no message does. They used
             // to slide out of the message's way, which only worked because both were one line tall.
@@ -541,6 +590,10 @@ namespace PoliticalShift.Hud
             m_ClickToPlayText = HudUi.Chip("Text", click.transform, Heavy, 28, HudColors.Ink, HudColors.Paper, 18);
             m_ClickToPlay = click.gameObject;
             m_ClickToPlay.SetActive(false);
+
+            // --- The stamp of a report (#3641), the look of SIGNED at the counting table.
+            m_ReportStamp = HudStamp.Create("Report Stamp", root, Heavy, Bold, new Vector2(0f, ReportStampY));
+            m_ReportStamp.Landed += OnReportStampLanded;
         }
 
         /// <summary>
@@ -691,25 +744,37 @@ namespace PoliticalShift.Hud
             m_PaperFader = Fader(row.gameObject, new Vector2(28f, 0f));
         }
 
-        /// <summary>The paper chip: only in the expanded HUD and only once a printer is owned or the pocket holds some.</summary>
+        /// <summary>
+        /// The paper chip: only in the expanded HUD and only once a printer is owned or the pocket
+        /// holds some - ballots or the egg (#3660, "Egg 1/1" beside the ballots).
+        /// </summary>
         private void RefreshPaper(bool expanded)
         {
             PoliticalShift.Printing.PaperStock paper = m_Manager.Paper;
             int level = m_Manager.PrinterLevel;
-            bool show = expanded && (level > 0 || paper.Pocket > 0);
+            bool egg = m_Manager.Egg.HasEgg;
+            bool ballots = level > 0 || paper.Pocket > 0;
+            bool show = expanded && (ballots || egg);
             m_PaperFader.Visible = show;
-            if (!show || !m_Texts.IsReady)
+            bool eggGone = !show && m_PaperShowedEgg && !egg;
+            if ((!show && !eggGone) || !m_Texts.IsReady)
             {
                 return;
             }
 
+            // Written once more as the egg goes into the microwave, then left to fade.
+            m_PaperShowedEgg = show && egg;
+
             int tray = m_Manager.Printer.TrayCapacity;
             bool full = level > 0 && paper.IsTrayFull(tray);
-            string pocket = m_Texts.Get("paper_pocket", paper.Pocket, m_Manager.PocketSize);
+            string pocket = ballots ? m_Texts.Get("paper_pocket", paper.Pocket, m_Manager.PocketSize) : string.Empty;
+            string eggs = egg || eggGone
+                ? (ballots ? "  ·  " : string.Empty) + m_Texts.Get(PoliticalShift.GuardRoom.EggTexts.PocketChipKey, egg ? 1 : 0, PoliticalShift.GuardRoom.EggRules.PocketSize)
+                : string.Empty;
             string printer = level <= 0 ? string.Empty
                 : full ? "  ·  " + m_Texts.Get("paper_printer_full")
                 : "  ·  " + m_Texts.Get("paper_printer", paper.Tray, tray);
-            m_PaperText.text = pocket + printer;
+            m_PaperText.text = pocket + eggs + printer;
             m_PaperBox.color = full ? HudColors.Red : HudColors.PanelSoft;
         }
 
@@ -881,6 +946,7 @@ namespace PoliticalShift.Hud
             m_Manager.Disguise.Changed += OnDisguiseChanged;
             VotingBooth.VisitEnded += OnVisitEnded;
             PoliticalShift.Printing.BallotPrinter.TrayFilled += OnPrinterFull;
+            PoliticalShift.GuardRoom.EggCarton.Delivered += OnEggsDelivered;
 
             m_LastBalance = m_Manager.Wallet.Balance;
             m_Fund.SetImmediate(m_LastBalance);
@@ -942,6 +1008,7 @@ namespace PoliticalShift.Hud
 
             VotingBooth.VisitEnded -= OnVisitEnded;
             PoliticalShift.Printing.BallotPrinter.TrayFilled -= OnPrinterFull;
+            PoliticalShift.GuardRoom.EggCarton.Delivered -= OnEggsDelivered;
             if (m_Health != null)
             {
                 m_Health.StoodUp -= OnStoodUp;
@@ -952,6 +1019,12 @@ namespace PoliticalShift.Hud
         private void OnPrinterFull()
         {
             Info("msg_printer_full");
+        }
+
+        /// <summary>Eggs bought while the level runs (#3660): a LIVE line where the carton stands.</summary>
+        private void OnEggsDelivered()
+        {
+            Info(PoliticalShift.GuardRoom.EggTexts.DeliveredKey);
         }
 
         private string Now => m_Manager != null ? m_Manager.Clock.TimeOfDay.ToString() : "08:00";
@@ -1027,6 +1100,47 @@ namespace PoliticalShift.Hud
             }
         }
 
+        /// <summary>
+        /// The forger card (#3691): up the first time the opponent's man among the poll workers
+        /// wears his yellow "?", so the player reads what it means while it hangs over a head in
+        /// the counting room - the smuggler card of the night. Time stands still while it is open.
+        /// </summary>
+        private void UpdateForgerCard()
+        {
+            if (m_ForgerCard == null)
+            {
+                return;
+            }
+
+            if (!m_ForgerCardSeen && m_Texts.IsReady && !m_Manager.IsElectionOver && ForgerShowsSign())
+            {
+                m_ForgerCardSeen = true;
+                m_ForgerCardDue = true;
+            }
+
+            TickCard(m_ForgerCard, ref m_ForgerCardDue, ForgerCardKey, "forger_card");
+        }
+
+        /// <summary>The opponent's forger wears his yellow "?" right now.</summary>
+        private static bool ForgerShowsSign()
+        {
+            CountingCentre centre = CountingCentre.Instance;
+            if (centre == null || !centre.IsNight)
+            {
+                return false;
+            }
+
+            foreach (CountingHelper helper in centre.Helpers)
+            {
+                if (helper != null && helper.ShowsForgerSign)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>One of the opponent's smugglers is in a booth with his bundle right now.</summary>
         private static bool SmugglerInABooth()
         {
@@ -1076,16 +1190,41 @@ namespace PoliticalShift.Hud
 
         /// <summary>
         /// What one of the player's own doings came to (#3582): a card that says whether it
-        /// worked and what it changed - "Smuggler reported. He had 3 ballots in his hand - they
-        /// never count. +10 EUR", or "She was voting honestly. +10 suspicion".
+        /// worked and what it changed - a complice warned in time, or one exposed and what he cost.
         ///
-        /// Every interaction of the automation reports through here, because a number moving in
-        /// the score bug does not say what the player caused. It jumps the queue like an alert:
-        /// the answer to a key the player just pressed may not wait behind a headline.
+        /// The interactions of the automation report through here, because a number moving in
+        /// the score bug does not say what the player caused - all but the reports of voters and
+        /// poll workers, which get their stamp instead (ReportStamp, #3641). It jumps the queue
+        /// like an alert: the answer to a key the player just pressed may not wait behind a
+        /// headline.
         /// </summary>
         public void Report(bool hit, string key, params object[] args)
         {
             m_Messages.Enqueue(new Message { Key = key, Args = args, Tone = Tone.Verdict, Hit = hit }, true);
+        }
+
+        /// <summary>
+        /// The answer to a report (#3641): a voter in a booth or a poll worker at his table.
+        /// A stamp slams in over the middle - CAUGHT in green or INNOCENT in red, with what it
+        /// brought or cost - and when it lands, the thump of the stamp with the till or a "nope".
+        ///
+        /// It takes the place of the verdict card (Report) for reports: one key, one answer,
+        /// and the numbers are on the stamp. The game runs on; nothing waits for it.
+        /// </summary>
+        public void ReportStamp(ReportVerdict verdict)
+        {
+            m_ReportSound = verdict.Sound;
+            m_ReportStamp.Show(verdict.Hit ? HudColors.GreenText : HudColors.RedText, m_Texts.Get(verdict.TitleKey),
+                m_Texts.Get(verdict.SubKey, verdict.Args), ReportStampSeconds, ReportStampFade);
+        }
+
+        /// <summary>The report stamp (for tests and probes).</summary>
+        public HudStamp ReportStampView => m_ReportStamp;
+
+        private void OnReportStampLanded()
+        {
+            Sfx.PlayUi(SfxSound.ReportStamp);
+            Sfx.PlayUi(m_ReportSound);
         }
 
         /// <summary>Puts the headline of <paramref name="key"/> (Hud table) on top of the ticker.</summary>
@@ -1121,7 +1260,9 @@ namespace PoliticalShift.Hud
 
         /// <summary>
         /// What is printed on the ballots (BallotLayout): the title and hint in the current
-        /// language, the candidates' names and colours, in the HUD's heavy font.
+        /// language, the candidates' names and colours, in the HUD's heavy font. No faces (#3664,
+        /// replaces the portraits of #3619): the two candidates of a duel always have different
+        /// names - in the mirror duel Tsar Vlad against Comrade Vlad.
         /// </summary>
         private void PrintBallots()
         {
@@ -1339,7 +1480,7 @@ namespace PoliticalShift.Hud
                     Headline("head_caught_counting");
                     break;
                 case CountingNews.CaughtBox:
-                    Alert("msg_caught_box", value, penalty);
+                    Alert("msg_caught_box", penalty);
                     Headline("head_caught_counting");
                     break;
                 default:
@@ -1358,6 +1499,13 @@ namespace PoliticalShift.Hud
                 ? m_Manager.Player.GetComponent<PoliticalShift.Health.PlayerHealth>()
                 : null;
             Info(health != null && health.WasTasered ? "msg_tasered" : "msg_knocked_out", Now);
+
+            // And what the guard took off him while he lay there (#3677).
+            if (m_Manager != null && m_Manager.Confiscated.TryTakeNews(out PoliticalShift.Tools.PlayerAttack weapon))
+            {
+                Info(PoliticalShift.Tools.ConfiscatedWeapons.NewsKey(weapon));
+            }
+
             Headline("head_wake_up");
         }
 

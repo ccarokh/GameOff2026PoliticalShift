@@ -15,17 +15,18 @@ namespace PoliticalShift.Voters
     }
 
     /**
-     * What a squirt of the water pistol does to a voter (#3548), as pure functions for
-     * EditMode tests. Unlike the hammer, which knocks voters over, water drives them away:
-     * a wet voter walks home and its vote is lost. A voter is soaked only once - already
-     * wet, it only flinches at more water (#3609), with nothing else following.
+     * What a squirt of the water pistol shows on a voter (#3548, #3609), as pure functions
+     * for EditMode tests: the flinch, the shaking off and the step back. What it does to the
+     * voter is damage on the scale of every weapon since #3678 (BonkRules, WeaponDamage) -
+     * a wet voter no longer walks home at once. It gets wet once; wet already, it only
+     * flinches at more water.
      */
     public static class SplashRules
     {
         /// <summary>Seconds a voter flinches when the water hits it first (#3609): arms up in front of its face, it stands.</summary>
         public const float FlinchSeconds = 0.8f;
 
-        /// <summary>Seconds it shakes the water off after the flinch (#3609), still standing, before it walks home.</summary>
+        /// <summary>Seconds it shakes the water off after the flinch (#3609), still standing, before it carries on.</summary>
         public const float ShakeSeconds = 0.75f;
 
         /// <summary>Seconds an already wet voter flinches at another squirt (#3609) - only the arms, no second effect.</summary>
@@ -102,21 +103,6 @@ namespace PoliticalShift.Voters
             }
 
             return since < FlinchSeconds + ShakeSeconds ? SplashPhase.ShakeOff : SplashPhase.None;
-        }
-
-        /// <summary>Soaked, unless the voter is already wet or lies knocked out (then Ignored).</summary>
-        public static HitReaction ReactionTo(bool wet, VoterState state)
-        {
-            return wet || state == VoterState.KnockedOut ? HitReaction.Ignored : HitReaction.Soaked;
-        }
-
-        /// <summary>
-        /// Whether a voter soaked in <paramref name="state"/> turns for home. One already on
-        /// its way out (leaving, fleeing) just carries on.
-        /// </summary>
-        public static bool GoesHome(VoterState state)
-        {
-            return state != VoterState.KnockedOut && !VoterStateMachine.IsHeadingOut(state);
         }
     }
 }

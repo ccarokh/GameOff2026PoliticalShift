@@ -22,6 +22,9 @@ using Debug = UnityEngine.Debug;
  *   Unity -batchmode -quit -projectPath <checkout> -buildTarget Win64 \
  *         -executeMethod PlatformBuild.BuildWindows [-platformBuildOutput <folder>]
  *
+ * The main menu's backdrop (#3636, MenuBackdropBuild): add -menuBackdrop video|live; without
+ * it the checkout's setting counts (a fresh checkout: live). The report names it.
+ *
  * Each build goes to <output>/<Platform>/<yyyyMMdd-HHmm>_<short commit hash>/ and is
  * packed next to it as a ZIP with the build at its top level (for itch.io: index.html
  * at the root). The default output is the Builds folder of the checkout.
@@ -144,9 +147,15 @@ public static class PlatformBuild
 
         BuildReport report;
         var profile = AssetDatabase.LoadAssetAtPath<BuildProfile>(profilePath);
+        if (!MenuBackdropBuild.TryResolveForThisBuild(out PoliticalShift.Menus.MenuBackdropKind backdrop, out string backdropError))
+        {
+            Debug.LogError($"{nameof(PlatformBuild)}: {backdropError}");
+            return false;
+        }
 
-        // The version line in the main menu (#3533) - written after the dirty check.
+        // The version line in the main menu (#3533) and its backdrop (#3636) - written after the dirty check.
         BuildVersionFile.Write(commit, dirty, buildTime);
+        MenuBackdropBuild.Write(backdrop);
         try
         {
             if (profile != null)
@@ -174,14 +183,17 @@ public static class PlatformBuild
         finally
         {
             BuildVersionFile.Remove();
+            MenuBackdropBuild.Remove();
         }
 
         BuildSummary summary = report.summary;
         bool succeeded = summary.result == BuildResult.Succeeded;
+        string backdropLine = succeeded ? MenuBackdropBuild.Finish(backdrop, folder) : $"Menu backdrop: {PoliticalShift.Menus.MenuBackdrop.Name(backdrop)}";
         string text = $"{nameof(PlatformBuild)} {platformName}: {(succeeded ? "Succeeded" : $"Failed ({summary.result})")}\n"
             + $"  Commit: {commit}{(dirty ? " (dirty)" : string.Empty)}\n"
             + $"  Duration: {summary.totalTime.TotalSeconds:0.0} s, errors: {summary.totalErrors}, warnings: {summary.totalWarnings}\n"
             + $"  Scripting backend: {PlayerSettings.GetScriptingBackend(NamedBuildTarget.FromBuildTargetGroup(BuildPipeline.GetBuildTargetGroup(target)))}\n"
+            + $"  {backdropLine}\n"
             + $"  Output: {folder}";
 
         if (succeeded)

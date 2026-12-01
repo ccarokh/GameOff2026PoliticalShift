@@ -11,7 +11,7 @@ namespace PoliticalShift.Tools
      * the water pistol and the dart blaster at the top of their grip, the barrel along +Z;
      * a foam dart at its tail, along +Z; a fist at its wrist, punching along +Z. Also here:
      * the material of the water effects (WaterEffects, also the darts' trail), so it is part
-     * of every build, and the settings of the fists (#3552).
+     * of every build, the settings of the fists (#3552) and the damage of every weapon (#3678).
      *
      * The models in the player's hands go on the first-person layer (FirstPersonLayer, #3552),
      * which the dressing mirror doesn't show.
@@ -62,6 +62,10 @@ namespace PoliticalShift.Tools
         [SerializeField]
         private PoliticalShift.Voters.FistSettings m_Fists = new();
 
+        [Tooltip("What one hit of each weapon does to a voter (#3678), in points of its health (60 small to 140 big).")]
+        [SerializeField]
+        private WeaponDamage m_Damage = new();
+
         [Tooltip("The squeaks of the squeaky hammer (#3569, the team's own recording): one of them at random on every hit.")]
         [SerializeField]
         private AudioClip[] m_HammerSqueaks = new AudioClip[0];
@@ -95,6 +99,9 @@ namespace PoliticalShift.Tools
         public PoliticalShift.Characters.CharacterPartCatalog PlayerCatalog => m_PlayerCatalog;
 
         public PoliticalShift.Voters.FistSettings Fists => m_Fists;
+
+        /// <summary>The damage of one hit of every weapon (#3678).</summary>
+        public WeaponDamage Damage => m_Damage;
 
         public GameObject FoamDart => m_FoamDart;
 

@@ -1,4 +1,7 @@
 using System;
+using Hud;
+using PoliticalShift.Hud;
+using PoliticalShift.Menus;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UI;
@@ -9,6 +12,11 @@ namespace PoliticalShift.Shop
      * One line of the shop screen: name, description and price of an item, and the
      * buy button. The ShopScreen clones a hidden template row per catalog entry of the
      * open tab and tells it what to show (Show). Owned and coming soon rows are dimmed.
+     *
+     * Look (#3674, concept #3629 "Shop"): a dark panel with a thin border and an edge on the
+     * left whose colour says the state - green owned, red too little money, dark locked - and
+     * the buy button as a block in the same language (yellow: press now). ApplyLook styles the
+     * template once; its clones carry the look along.
      */
     public class ShopRow : MonoBehaviour
     {
@@ -30,6 +38,12 @@ namespace PoliticalShift.Shop
         [Tooltip("Dims owned and coming soon rows. Optional.")]
         [SerializeField]
         private CanvasGroup m_Group;
+
+        /// <summary>The coloured edge on the left (#3674), made by ApplyLook; serialized so clones keep theirs.</summary>
+        [SerializeField, HideInInspector]
+        private Image m_Edge;
+
+        private static readonly Color PoorButton = new Color32(0x3A, 0x22, 0x26, 0xFF);
 
         private ShopItem m_Item;
         private Action<ShopItem> m_OnBuy;
@@ -77,6 +91,7 @@ namespace PoliticalShift.Shop
         {
             m_BuyLabel.text = label;
             m_Buy.interactable = state == PurchaseResult.Bought;
+            ShowState(state);
             if (m_Group != null)
             {
                 m_Group.alpha = state == PurchaseResult.ComingSoon ? 0.45f
@@ -121,9 +136,119 @@ namespace PoliticalShift.Shop
             m_Price.text = price;
         }
 
+        /// <summary>
+        /// The CTV look on this row (#3674): panel, border, edge, Barlow, the buy button as a block.
+        /// Called once on the template, before it is cloned.
+        /// </summary>
+        public void ApplyLook()
+        {
+            if (TryGetComponent(out Image back))
+            {
+                back.sprite = HudUi.White;
+                back.type = Image.Type.Simple;
+                back.color = MenuLook.Row;
+            }
+
+            var rect = (RectTransform)transform;
+            MenuLook.Frame("Border", rect, MenuLook.Border, 1.5f);
+            m_Edge = HudUi.Image("Edge", transform, MenuLook.Border);
+            m_Edge.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            RectTransform edge = m_Edge.rectTransform;
+            edge.anchorMin = new Vector2(0f, 0f);
+            edge.anchorMax = new Vector2(0f, 1f);
+            edge.pivot = new Vector2(0f, 0.5f);
+            edge.sizeDelta = new Vector2(8f, 0f);
+            edge.anchoredPosition = Vector2.zero;
+            if (TryGetComponent(out HorizontalLayoutGroup layout))
+            {
+                layout.padding.left += 10;
+            }
+
+            Style(m_Title, MenuLook.Heavy, 30, HudColors.Paper);
+            Style(m_Description, MenuLook.Body, 22, MenuLook.TextSoft);
+            Style(m_Price, MenuLook.Heavy, 30, HudColors.Paper);
+            Style(m_BuyLabel, MenuLook.Heavy, 24, HudColors.Ink);
+
+            if (m_Buy != null && m_Buy.targetGraphic is Image button)
+            {
+                Block(m_Buy, button, HudColors.Yellow);
+                MenuFocus.Add(m_Buy, MenuLook.Frame("Focus", button.rectTransform, HudColors.Ink, 5f));
+            }
+        }
+
+        /// <summary>
+        /// A button as a flat block of <paramref name="color"/>: no sprite edges, no tint - its state
+        /// colours are set as they are, also while it can't be pressed. Shared with the back button.
+        /// </summary>
+        public static void Block(Button button, Image image, Color color)
+        {
+            image.sprite = HudUi.White;
+            image.type = Image.Type.Simple;
+            image.color = color;
+            button.transition = Selectable.Transition.ColorTint;
+            ColorBlock colors = button.colors;
+            colors.normalColor = colors.highlightedColor = colors.selectedColor = colors.disabledColor = Color.white;
+            colors.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+            button.colors = colors;
+        }
+
         #endregion
 
         #region Private Methods
+
+        /// <summary>The colours of <paramref name="state"/>: edge, panel and buy button (concept "Shop").</summary>
+        private void ShowState(PurchaseResult state)
+        {
+            if (m_Edge == null)
+            {
+                return;
+            }
+
+            bool locked = state == PurchaseResult.Locked || state == PurchaseResult.ComingSoon;
+            m_Edge.color = state switch
+            {
+                PurchaseResult.Bought => HudColors.Yellow,
+                PurchaseResult.AlreadyOwned => HudColors.GreenText,
+                PurchaseResult.ComingSoon or PurchaseResult.Locked => MenuLook.BorderLocked,
+                _ => HudColors.RedText,
+            };
+
+            if (TryGetComponent(out Image back))
+            {
+                back.color = locked ? MenuLook.RowLocked : MenuLook.Row;
+            }
+
+            if (m_Buy.targetGraphic is Image button)
+            {
+                button.color = state switch
+                {
+                    PurchaseResult.Bought => HudColors.Yellow,
+                    PurchaseResult.AlreadyOwned => HudColors.GreenBox,
+                    PurchaseResult.ComingSoon or PurchaseResult.Locked => MenuLook.LockChip,
+                    _ => PoorButton,
+                };
+            }
+
+            m_BuyLabel.color = state switch
+            {
+                PurchaseResult.Bought => HudColors.Ink,
+                PurchaseResult.AlreadyOwned => HudColors.White,
+                PurchaseResult.ComingSoon or PurchaseResult.Locked => MenuLook.LockInk,
+                _ => HudColors.RedText,
+            };
+        }
+
+        private static void Style(Text text, Font font, int size, Color color)
+        {
+            if (text == null)
+            {
+                return;
+            }
+
+            text.font = font;
+            text.fontSize = size;
+            text.color = color;
+        }
 
         private void Unbind()
         {

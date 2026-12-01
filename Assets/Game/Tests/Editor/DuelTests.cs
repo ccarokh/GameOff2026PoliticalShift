@@ -23,7 +23,7 @@ using UnityEngine.TestTools;
  */
 public class DuelTests
 {
-    private const string SettingsPath = "Assets/Game/Settings/GameSettings.asset";
+    private const string SettingsPath = "Assets/Config/Game/GameSettings.asset";
     private const string CorridorPath = "Assets/Game/Prefabs/Rooms/Room_Corridor.prefab";
     private const string ManagementPath = "Assets/Game/Prefabs/Rooms/Room_Management.prefab";
     private static readonly string[] Locales = { "en", "de" };
@@ -323,11 +323,11 @@ public class DuelTests
     }
 
     [Test]
-    public void TheGame_HasTheSevenDuels()
+    public void TheGame_HasTheEightDuels()
     {
         GameSettings settings = GameSettingsAsset();
         CollectionAssert.AreEquivalent(
-            new[] { "don-joey", "don-rocket", "fritz-olaf", "fritz-mutti", "vlad", "pong-bear", "don-vlad" },
+            new[] { "don-joey", "don-rocket", "fritz-olaf", "fritz-mutti", "vlad", "pong-bear", "don-vlad", "zlaude-chatgbt" },
             settings.Duels.Select(d => d.Id));
     }
 

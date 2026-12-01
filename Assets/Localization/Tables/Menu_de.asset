@@ -39,7 +39,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 628723715
-    m_Localized: Neu starten
+    m_Localized: Tag neu starten
     m_Metadata:
       m_Items: []
   - m_Id: 628723716
@@ -686,9 +686,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3853060702478337
-    m_Localized: 'Leg eins in die Mikrowelle im Wachraum und verschwinde: Wenn es
-      platzt, putzt der Wahlaufseher eine halbe Stunde und sieht nichts vom Flur.
-      Lass dich nur nicht dabei erwischen.'
+    m_Localized: 'Kommen im Karton auf die Palette in der Verwaltung. Nimm eins,
+      leg es in die Mikrowelle im Wachraum und verschwinde: Wenn es platzt, putzt
+      der Wahlaufseher eine halbe Stunde und sieht nichts vom Flur. Nicht erwischen
+      lassen.'
     m_Metadata:
       m_Items: []
   - m_Id: 5628877010997248
@@ -1102,8 +1103,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5798365635383332
     m_Localized: "Political Shift ist unser Beitrag zum GitHub Game Off 2026. Code,
-      Szenen, Oberfl\xE4che und alle Sounds hat das Team gemacht \u2013 alles andere
-      steht unten mit Quelle und Lizenz."
+      Szenen, Oberfl\xE4che und die Sounds hat das Team gemacht \u2013 was nicht
+      von uns ist und welche Samples in einigen unserer Sounds stecken, steht unten
+      mit Quelle und Lizenz. Die Lizenztexte folgen am Ende."
     m_Metadata:
       m_Items: []
   - m_Id: 5798365635383333
@@ -1179,8 +1181,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5798365635383348
-    m_Localized: "Alle Soundeffekte stammen vom Team: von unseren Skripten erzeugt
-      oder selbst aufgenommen. Alle Rechte vorbehalten \u2013 nur f\xFCr dieses Projekt."
+    m_Localized: "Alle Soundeffekte stammen vom Team: von unseren Skripten erzeugt,
+      von uns auf Synthesizern gespielt (Surge XT, Dexed, fluidsynth) oder selbst
+      aufgenommen. Alle Rechte vorbehalten \u2013 nur f\xFCr dieses Projekt."
     m_Metadata:
       m_Items: []
   - m_Id: 5798365635383349
@@ -1220,13 +1223,335 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5937841737048064
-    m_Localized: "Das Team \u2013 Namen folgen"
+    m_Localized: Benjamin "Arokh" Hempel, Justin Schmidt
     m_Metadata:
       m_Items: []
   - m_Id: 5937841737048065
     m_Localized: "Alles, was das Team selbst gemacht hat \u2013 Code, Szenen, Oberfl\xE4che,
-      Sounds, Texturen und Modelle: Alle Rechte vorbehalten \u2013 nur f\xFCr dieses
-      Projekt."
+      Sounds, Texturen und Modelle: Copyright 2026 Benjamin \"Arokh\" Hempel, Justin
+      Schmidt. Alle Rechte vorbehalten. Erlaubt ist, es anzusehen, daraus zu lernen
+      und sich davon anregen zu lassen sowie dieses Projekt aus dem Quelltext zu
+      bauen und auszuf\xFChren \u2013 sonst nichts. Die meisten Texturen und Modelle
+      des Wahllokals wurden mit KI-Werkzeugen erstellt und danach vom Team \xFCberarbeitet.
+      Teile des Codes und der Werkzeuge wurden mit Hilfe von KI-Assistenten geschrieben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780142768128
+    m_Localized: 'Spielen auf itch.io: https://ccarokh.itch.io/political-shift'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128256
+    m_Localized: "Archivo Black by The Archivo Black Project Authors (Omnibus-Type)
+      \u2013 SIL Open Font License 1.1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128257
+    m_Localized: "Legacy Runtime font \u2013 built into Unity"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128258
+    m_Localized: "Die Pfeife der Wachen, die Men\xFC-Klicks, die Kasse und die Jingles
+      sind mit Samples des FluidR3_GM-Soundfonts von Frank Wen gespielt \u2013 MIT-Lizenz,
+      siehe Lizenzen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128259
+    m_Localized: "Surge XT, Dexed und fluidsynth \u2013 die Synthesizer, auf denen
+      wir unsere Sounds gespielt haben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128260
+    m_Localized: Lizenzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128261
+    m_Localized: "SIL Open Font License 1.1 \u2013 Barlow Condensed, Liberation Sans,
+      Archivo Black and Political Shift Symbols:\nCopyright 2017 The Barlow Project
+      Authors (https://github.com/jpt/barlow)\nDigitized data copyright (c) 2010
+      Google Corporation with Reserved Font Arimo, Tinos and Cousine. Copyright (c)
+      2012 Red Hat, Inc. with Reserved Font Name Liberation.\nCopyright 2017 The
+      Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack)\nPolitical
+      Shift Symbols, a few signs from Adwaita Sans:\nCopyright (c) 2016, The Inter
+      Project Authors (https://github.com/rsms/inter)\nCopyright (c) 2015-2025, Renzhi
+      Li (aka. Belleve Invis, belleve@typeof.net)\nCopyright (c) 2025, Jamie Gravendeel
+      (https://jamie.garden)\nCopyright (c) 2025, Florian M\xFCllner\nThis Font Software
+      is licensed under the SIL Open Font License, Version 1.1 \u2013 the licence
+      follows below."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128262
+    m_Localized: 'SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+
+
+      PREAMBLE
+      The goals of the Open Font License (OFL) are to stimulate worldwide development
+      of collaborative font projects, to support the font creation efforts of academic
+      and linguistic communities, and to provide a free and open framework in which
+      fonts may be shared and improved in partnership with others.
+
+
+      The OFL
+      allows the licensed fonts to be used, studied, modified and redistributed freely
+      as long as they are not sold by themselves. The fonts, including any derivative
+      works, can be bundled, embedded, redistributed and/or sold with any software
+      provided that any reserved names are not used by derivative works. The fonts
+      and derivatives, however, cannot be released under any other type of license.
+      The requirement for fonts to remain under this license does not apply to any
+      document created using the fonts or their derivatives.
+
+
+      DEFINITIONS
+      "Font Software" refers to the set of files released by the Copyright Holder(s)
+      under this license and clearly marked as such. This may include source files,
+      build scripts and documentation.
+
+
+      "Reserved Font Name" refers to any
+      names specified as such after the copyright statement(s).
+
+
+      "Original
+      Version" refers to the collection of Font Software components as distributed
+      by the Copyright Holder(s).
+
+
+      "Modified Version" refers to any derivative
+      made by adding to, deleting, or substituting -- in part or in whole -- any
+      of the components of the Original Version, by changing formats or by porting
+      the Font Software to a new environment.
+
+
+      "Author" refers to any designer,
+      engineer, programmer, technical writer or other person who contributed to the
+      Font Software.
+
+
+      PERMISSION & CONDITIONS Permission is hereby granted,
+      free of charge, to any person obtaining a copy of the Font Software, to use,
+      study, copy, merge, embed, modify, redistribute, and sell modified and unmodified
+      copies of the Font Software, subject to the following conditions:
+
+
+      1)
+      Neither the Font Software nor any of its individual components, in Original
+      or Modified Versions, may be sold by itself.
+
+
+      2) Original or Modified
+      Versions of the Font Software may be bundled, redistributed and/or sold with
+      any software, provided that each copy contains the above copyright notice and
+      this license. These can be included either as stand-alone text files, human-readable
+      headers or in the appropriate machine-readable metadata fields within text
+      or binary files as long as those fields can be easily viewed by the user.
+
+
+      3)
+      No Modified Version of the Font Software may use the Reserved Font Name(s)
+      unless explicit written permission is granted by the corresponding Copyright
+      Holder. This restriction only applies to the primary font name as presented
+      to the users.
+
+
+      4) The name(s) of the Copyright Holder(s) or the Author(s)
+      of the Font Software shall not be used to promote, endorse or advertise any
+      Modified Version, except to acknowledge the contribution(s) of the Copyright
+      Holder(s) and the Author(s) or with their explicit written permission.
+
+
+      5)
+      The Font Software, modified or unmodified, in part or in whole, must be distributed
+      entirely under this license, and must not be distributed under any other license.
+      The requirement for fonts to remain under this license does not apply to any
+      document created using the Font Software.
+
+
+      TERMINATION This license
+      becomes null and void if any of the above conditions are not met.
+
+
+      DISCLAIMER
+      THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+      OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
+      FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+      TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
+      FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL,
+      INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT,
+      TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT
+      SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128263
+    m_Localized: 'FluidR3_GM soundfont - samples in some of our sounds - MIT License:
+
+      Copyright
+      (c) 2000-2002, 2008 Frank Wen <getfrank@gmail.com>
+
+
+      Permission is hereby
+      granted, free of charge, to any person obtaining a copy of this software and
+      associated documentation files (the "Software"), to deal in the Software without
+      restriction, including without limitation the rights to use, copy, modify,
+      merge, publish, distribute, sublicense, and/or sell copies of the Software,
+      and to permit persons to whom the Software is furnished to do so, subject to
+      the following conditions:
+
+
+      The above copyright notice and this permission
+      notice shall be included in all copies or substantial portions of the Software.
+
+
+      THE
+      SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+      INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR
+      A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+      COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+      IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+      WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128264
+    m_Localized: 'Creative Commons Attribution 4.0 (the music): https://creativecommons.org/licenses/by/4.0/
+
+      CC0
+      1.0 (the animations): https://creativecommons.org/publicdomain/zero/1.0/
+
+      Unity
+      Companion License (Unity and its packages): https://unity.com/legal/licenses/unity-companion-license
+
+      Unity
+      Asset Store EULA (the 3D models): https://unity.com/legal/as-terms'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6008476072943616
+    m_Localized: '"Presenterator" Kevin MacLeod (incompetech.com)
+
+      Licensed
+      under Creative Commons: By Attribution 4.0 License
+
+      http://creativecommons.org/licenses/by/4.0/'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6008476114886656
+    m_Localized: '"Airport Lounge" Kevin MacLeod (incompetech.com)
+
+      Licensed
+      under Creative Commons: By Attribution 4.0 License
+
+      http://creativecommons.org/licenses/by/4.0/'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6008476114886657
+    m_Localized: '"Sneaky Snitch" Kevin MacLeod (incompetech.com)
+
+      Licensed
+      under Creative Commons: By Attribution 4.0 License
+
+      http://creativecommons.org/licenses/by/4.0/'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097553828880384
+    m_Localized: "Political Shift Symbols, einige Zeichen aus Adwaita Sans von The
+      Inter Project Authors, Renzhi Li, Jamie Gravendeel und Florian M\xFCllner \u2013
+      SIL Open Font License 1.1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228102209536
+    m_Localized: Die Uhr steht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228156735488
+    m_Localized: "Pause \xB7 {0} \xB7 Tag {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228156735489
+    m_Localized: Gleich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228156735490
+    m_Localized: "zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228156735491
+    m_Localized: fragt nach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228156735492
+    m_Localized: "Achtung \xB7 Der laufende Tag geht verloren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994321465344
+    m_Localized: Dein Charakter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825472
+    m_Localized: Hautfarbe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825473
+    m_Localized: Frisur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825474
+    m_Localized: Haarfarbe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825475
+    m_Localized: Augen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825476
+    m_Localized: Augenbrauen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825477
+    m_Localized: Nase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825478
+    m_Localized: Mund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825479
+    m_Localized: Brille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825480
+    m_Localized: Kopfbedeckung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825481
+    m_Localized: Oberteil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825482
+    m_Localized: Hose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825483
+    m_Localized: "Gr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825484
+    m_Localized: Statur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825485
+    m_Localized: Ohne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825486
+    m_Localized: Zufall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825487
+    m_Localized: Kampagne starten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825488
+    m_Localized: "Links/rechts oder < > \xE4ndert die Zeile, R w\xFCrfelt alles neu.
+      Die Vorschau dreht sich - mit der Maus ziehen oder Q/E dreht sie von Hand.\n\nDiesen
+      Charakter spielst du die ganze Kampagne. Am Spiegel ziehst du dir nur Kost\xFCme
+      \xFCber."
     m_Metadata:
       m_Items: []
   references:

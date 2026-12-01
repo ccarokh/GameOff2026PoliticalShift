@@ -74,7 +74,7 @@ public class MusicTests
         }
 
         float half = Run(Music.MenuLevel, Music.DayLevel, 0.5f, 1f / 60f);
-        Assert.Greater(half, Music.DayLevel + 0.2f, "half a second after the menu: still on the way");
+        Assert.Greater(half - Music.DayLevel, 0.5f * (Music.MenuLevel - Music.DayLevel), "half a second after the menu: still on the way");
         Assert.Less(half, Music.MenuLevel);
         Assert.AreEqual(Music.DayLevel, Run(Music.MenuLevel, Music.DayLevel, Music.FadeSeconds * 2.5f, 1f / 60f), 0.003f, "arrived");
 
@@ -102,9 +102,8 @@ public class MusicTests
     }
 
     /// <summary>
-    /// In WebGL the listener carries the master volume and the music's sources the music slider
-    /// (#3616): at every place and with any SFX setting it sounds as on the desktop, where the
-    /// Music group of the mixer carries the slider.
+    /// In WebGL the music's sources carry master and music slider (#3616): at every place and
+    /// with any SFX setting it sounds as on the desktop, where the mixer carries them.
     /// </summary>
     [TestCase(0.1f, 0.3f)]
     [TestCase(0.05f, 1f)]
@@ -119,7 +118,7 @@ public class MusicTests
         foreach (float level in new[] { Music.MenuLevel, Music.DayLevel, Music.NightLevel })
         {
             float desktop = Music.SourceVolume(level, 1f, 1f) * music * data.MainVolume;
-            float browser = Music.SourceVolume(level, channel, 1f) * Settings.SettingsManager.ListenerVolume(data.MainVolume);
+            float browser = Music.SourceVolume(level, channel, 1f);
             Assert.AreEqual(desktop, browser, 1e-5f, $"level {level}");
         }
 
@@ -133,5 +132,94 @@ public class MusicTests
         StringAssert.Contains("\"Local Forecast - Elevator\" Kevin MacLeod (incompetech.com)", credits);
         StringAssert.Contains("Licensed under Creative Commons: By Attribution 4.0", credits);
         StringAssert.Contains("https://creativecommons.org/licenses/by/4.0/", credits);
+    }
+
+    // #3646: a track for each place - the menu, the day by turns, the night.
+    private static readonly MusicTrack[] s_All = { Music.Elevator, Music.Presenterator, Music.AirportLounge, Music.SneakySnitch };
+
+    [Test]
+    public void EveryPlace_HasItsTracks_TheDayTwoByTurns()
+    {
+        Assert.AreEqual(MusicPlace.Menu, Music.PlaceFor(true, false));
+        Assert.AreEqual(MusicPlace.Day, Music.PlaceFor(false, false));
+        Assert.AreEqual(MusicPlace.Night, Music.PlaceFor(false, true));
+        CollectionAssert.AreEqual(new[] { "Presenterator" }, Music.TracksFor(MusicPlace.Menu).Select(t => t.Title));
+        CollectionAssert.AreEqual(new[] { "Local Forecast - Elevator", "Airport Lounge" }, Music.TracksFor(MusicPlace.Day).Select(t => t.Title));
+        CollectionAssert.AreEqual(new[] { "Sneaky Snitch" }, Music.TracksFor(MusicPlace.Night).Select(t => t.Title));
+        Assert.AreEqual(1, Music.NextTrack(0, 2));
+        Assert.AreEqual(0, Music.NextTrack(1, 2), "and back again");
+        Assert.AreEqual(0, Music.NextTrack(0, 1));
+    }
+
+    [Test]
+    public void EveryTrack_IsInTheResources_AndRunsPastItsLoopAndItsChange()
+    {
+        foreach (MusicTrack track in s_All)
+        {
+            var clip = Resources.Load<AudioClip>(track.Resource);
+            Assert.IsNotNull(clip, track.Title);
+            Assert.AreEqual(2, clip.channels, track.Title);
+            Assert.Less(track.LoopStart, track.LoopEnd - 30f, $"{track.Title}: a loop of half a minute at least");
+            Assert.Greater(clip.length, track.LoopEnd + Music.Crossfade * 0.5f, $"{track.Title}: the crossing needs the tune past the loop's end");
+            Assert.GreaterOrEqual(clip.length, Music.ChangeAt(track, clip.length) + Music.ChangeSeconds, $"{track.Title}: the change ends before the clip");
+            Assert.Less(clip.length, 180f, $"{track.Title}: cut short for the build");
+            Assert.That(track.Gain, Is.InRange(0.3f, 1f), $"{track.Title}: evened out, never boosted past the loudest");
+            Assert.AreEqual(track.LoopStart, Music.Wrapped(track.LoopEnd, track), 1e-4f, track.Title);
+
+            var importer = (AudioImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(clip));
+            Assert.AreEqual(AudioClipLoadType.CompressedInMemory, importer.defaultSampleSettings.loadType, track.Title);
+            Assert.AreEqual(AudioCompressionFormat.Vorbis, importer.defaultSampleSettings.compressionFormat, track.Title);
+            Assert.LessOrEqual(importer.defaultSampleSettings.quality, 0.5f, $"{track.Title}: the build size");
+            Assert.IsTrue(importer.loadInBackground, track.Title);
+        }
+    }
+
+    [Test]
+    public void ADifferentTune_ComesIn_AtEqualPower()
+    {
+        for (float p = 0f; p <= 1f; p += 0.25f)
+        {
+            float a = Music.ChangeWeight(1f - p), b = Music.ChangeWeight(p);
+            Assert.AreEqual(1f, a * a + b * b, 1e-4f, $"at {p}: two different tunes keep the loudness");
+        }
+
+        Assert.AreEqual(0.5f * 0.5f * 0.53f, Music.SourceVolume(0.5f, 1f, 1f, 0.53f), 1e-5f, "the track's gain on top");
+    }
+
+    [Test]
+    public void TheCredits_NameEveryTrack_AsTheAuthorAsks()
+    {
+        string credits = File.ReadAllText(Path.Combine(Application.dataPath, "..", "CREDITS.md"));
+        foreach (MusicTrack track in s_All)
+        {
+            StringAssert.Contains($"\"{track.Title}\" Kevin MacLeod (incompetech.com)", credits, track.Title);
+        }
+
+        StringAssert.Contains("http://creativecommons.org/licenses/by/4.0/", credits);
+    }
+
+    // #3662: the watch on the start - a track that stands is started again, but only when it may play.
+    [Test]
+    public void TheWatch_FindsATrackThatStands()
+    {
+        float seconds = MusicWatch.Seconds;
+        Assert.IsTrue(MusicWatch.Stuck(true, true, true, 0f, 0f, seconds), "says it plays, at 0:00, for good");
+        Assert.IsTrue(MusicWatch.Stuck(true, true, false, 0f, 0f, seconds), "doesn't play at all");
+        Assert.IsTrue(MusicWatch.Stuck(true, true, true, 3f, 3.2f, seconds), "hardly moves");
+        Assert.IsFalse(MusicWatch.Stuck(true, true, true, 3f, 3f + seconds, seconds), "runs");
+        Assert.IsFalse(MusicWatch.Stuck(false, true, true, 0f, 0f, seconds), "the browser lets nothing play before the first click or key: no touching it then");
+        Assert.IsFalse(MusicWatch.Stuck(true, false, true, 0f, 0f, seconds), "the clip still loads");
+        Assert.IsFalse(MusicWatch.Stuck(true, true, true, 0f, 0f, seconds * 0.5f), "not looked long enough");
+    }
+
+    [Test]
+    public void TheWatch_LooksAfterTheFirstPress_TheLoad_AndTheReturn()
+    {
+        string text = File.ReadAllText("Assets/Game/Scripts/Sounds/Music.cs");
+        StringAssert.Contains("InputSystem.onAnyButtonPress.CallOnce", text, "after the first click or key");
+        StringAssert.Contains("load == AudioDataLoadState.Loaded && m_LoadState != AudioDataLoadState.Loaded", text, "after the clip has loaded");
+        StringAssert.Contains("private void OnApplicationFocus(bool focus)", text, "after the window is back");
+        StringAssert.Contains("CheckWatch(current);", text, "looked at every frame");
+        StringAssert.Contains("Application.platform != RuntimePlatform.WebGLPlayer || m_Pressed", text, "in the browser only after the first click or key");
     }
 }

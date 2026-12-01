@@ -52,6 +52,7 @@ namespace PoliticalShift.Characters
         HumanPart m_HumanParts;
         Transform[] m_Bones;
         Vector3[] m_TPose;
+        float m_BodyTop;
         Avatar m_Avatar;
         Transform m_Visual;
         Transform m_EyesPivot;
@@ -86,6 +87,14 @@ namespace PoliticalShift.Characters
 
         /// <summary>The bone positions of the T-pose the skeleton was built in (Visual space, HumanRig order); null for a kit body.</summary>
         public IReadOnlyList<Vector3> TPose => m_TPose;
+
+        /// <summary>
+        /// The top of the skinned body standing (Visual space, kit units, #3630): head and hair -
+        /// not the face's effects, which wait folded away above the head (the "!", the stars), and
+        /// which are why neither the renderer's bounds nor a baked mesh give the height. Hats and
+        /// costumes are renderers of their own. 0 for a kit body.
+        /// </summary>
+        public float BodyTop => m_BodyTop;
 
         /// <summary>The humanoid avatar from the last BuildAvatar, null before that or for a kit body.</summary>
         public Avatar Avatar => m_Avatar;
@@ -206,7 +215,7 @@ namespace PoliticalShift.Characters
 
                 // The head piece of an outfit is worn instead of a hat (the bat cowl) or instead of the glasses.
                 OutfitSettings worn = genome.Human.Enabled ? m_Catalog.Human?.FindOutfit(genome.Human.Outfit) : null;
-                if (worn != null && (slot == CharacterSlot.Headwear && worn.HasCowl || slot == CharacterSlot.Eyewear && worn.HasGlasses))
+                if (worn != null && (slot == CharacterSlot.Headwear && (worn.HasCowl || worn.HasHat) || slot == CharacterSlot.Eyewear && worn.HasGlasses))
                     continue;
 
                 // The procedural face (#3516) replaces the kit's eyes and mouth - all but a moustache, which stays as a beard.
@@ -243,11 +252,12 @@ namespace PoliticalShift.Characters
             CharacterPart hat = PartOf(genome, CharacterSlot.Headwear);
             OutfitSettings outfit = m_Catalog.Human?.FindOutfit(look.Outfit);
             bool cowl = outfit != null && outfit.HasCowl;
-            if (cowl)
+            bool outfitHat = outfit != null && outfit.HasHat;
+            if (cowl || outfitHat)
                 hat = null;
             bool hidesEars = cowl || hat != null && hat.HidesEars;
             bool hidesHair = cowl || hat != null && hat.HidesHair;
-            bool hidesHairTop = hat != null && (hat.HidesHairTop || hat.HidesHair) || look.Capped;
+            bool hidesHairTop = hat != null && (hat.HidesHairTop || hat.HidesHair) || look.Capped || outfitHat;
 
             // All human parts share the palette material and become ONE skinned mesh with one
             // renderer (#3494): every renderer is drawn again for the shadows, the mirror and
@@ -280,6 +290,16 @@ namespace PoliticalShift.Characters
             if (look.Hair != HairStyle.Bald && !hidesHair)
                 AddHair(rigid, temporary, look, hidesHairTop, up);
 
+            // Under the gat the hair is tied into a topknot: it shows through the mesh of the crown.
+            if (look.Outfit == Outfit.Hanbok && outfitHat && look.Hair != HairStyle.Bald)
+            {
+                float top = CapsuleTopY + CapsuleRadius;
+                AddRigid(rigid, temporary, HumanMeshBuilder.BuildSphere(look.HairColor, "Topknot"), up + new Vector3(0f, top + 0.07f, 0f),
+                    new Vector3(0.2f, 0.26f, 0.2f));
+                AddRigid(rigid, temporary, HumanMeshBuilder.BuildSphere(look.HairColor, "Topknot Base"), up + new Vector3(0f, top - 0.02f, 0f),
+                    new Vector3(0.26f, 0.1f, 0.26f));
+            }
+
             // The kit parts (eyes, mouth, headwear, eyewear) stand on the legs as well.
             var kitParts = new List<Transform>();
             foreach (Transform child in m_Visual)
@@ -305,6 +325,11 @@ namespace PoliticalShift.Characters
             FaceRig.Bones faceBones = FaceRig.Build(look, m_Bones[HumanRig.Head], m_Visual, faceMesh, ears);
 
             // A costume may bring hands of its own (#3536): gloves in its colour, or none.
+            // The outfit lies on the body bands - but not under a costume around the whole body.
+            // Its body piece becomes part of the skinned mesh and bends with the body.
+            bool wearsOutfit = outfit != null && !(hat != null && hat.Costume);
+            bool outfitInSkin = wearsOutfit && AddOutfitToSkin(rigid, outfit.Body, up + Vector3.up * look.ShirtTop);
+
             CostumeHands hands = hat != null && hat.Costume ? hat.Hands : CostumeHands.Normal;
             Mesh mesh = HumanRig.BuildMesh(look, settings, m_TPose, rigid, faceMesh, hands, hat != null ? hat.HandColour : default);
             foreach (Mesh part in temporary)
@@ -314,6 +339,15 @@ namespace PoliticalShift.Characters
             m_Face = m_Visual.gameObject.AddComponent<CharacterFace>();
             m_Face.Initialize(faceBones);
 
+            // A costume that bends with the body (#3675): skinned on the capsule's bones while they
+            // still stand in the T-pose, so the belly can't come out of it in the walk.
+            if (hat != null && hat.Costume && hat.BendsWithBody)
+            {
+                Transform costume = kitParts.Find(part => part.name == nameof(CharacterSlot.Headwear));
+                if (costume != null)
+                    SkinCostume(costume, look.LegLift);
+            }
+
             // The face and the headwear follow the head - a costume around the whole body follows the chest.
             foreach (Transform kitPart in kitParts)
             {
@@ -321,10 +355,11 @@ namespace PoliticalShift.Characters
                 kitPart.SetParent(m_Bones[costume ? HumanRig.Chest : HumanRig.Head], true);
             }
 
-            // The outfit lies on the body bands - but not under a costume around the whole body.
-            if (outfit != null && !(hat != null && hat.Costume))
+            if (wearsOutfit)
             {
-                AttachOutfit(outfit.Body, "Outfit Body", HumanRig.Chest, up + Vector3.up * look.ShirtTop);
+                // A body piece whose meshes can't be read stays a rigid part on the chest.
+                if (!outfitInSkin)
+                    AttachOutfit(outfit.Body, "Outfit Body", HumanRig.Chest, up + Vector3.up * look.ShirtTop);
                 AttachOutfit(outfit.Head, "Outfit Head", HumanRig.Head, outfit.HeadIsEyewear ? up + Vector3.up * FaceRig.EyeHeight(look) : up);
             }
 
@@ -339,6 +374,89 @@ namespace PoliticalShift.Characters
             m_Anchors[(int)HumanAnchor.HipRight] = m_Bones[HumanRig.RightUpperLeg];
 
             ApplyRestPose();
+        }
+
+        /// <summary>
+        /// Turns the meshes of a costume into skinned meshes on the skeleton (#3675): every vertex
+        /// weighted like the capsule at its height (HumanRig.SkinOnCapsule), so the costume bends
+        /// with hips, spine and chest instead of the belly coming out of it. Called in the T-pose.
+        /// The renderer stays one per mesh, the materials stay the costume's. A mesh that can't be
+        /// read stays rigid (Read/Write off in its import settings).
+        /// </summary>
+        void SkinCostume(Transform costume, float legLift)
+        {
+            foreach (MeshFilter filter in costume.GetComponentsInChildren<MeshFilter>(true))
+            {
+                Mesh source = filter.sharedMesh;
+                if (source == null || !source.isReadable || !filter.TryGetComponent(out MeshRenderer rigid))
+                    continue;
+
+                Matrix4x4 meshToWorld = filter.transform.localToWorldMatrix;
+                Mesh mesh = HumanRig.SkinOnCapsule(source, m_Visual.worldToLocalMatrix * meshToWorld, legLift);
+                var bindposes = new Matrix4x4[m_Bones.Length];
+                for (int i = 0; i < m_Bones.Length; i++)
+                    bindposes[i] = m_Bones[i].worldToLocalMatrix * meshToWorld;
+                mesh.bindposes = bindposes;
+                m_Meshes.Add(mesh);
+
+                // Its own object under the mesh's: a renderer of either kind per object.
+                var part = new GameObject(filter.name + " (skinned)") { layer = filter.gameObject.layer };
+                part.transform.SetParent(filter.transform, false);
+                var skinned = part.AddComponent<SkinnedMeshRenderer>();
+                skinned.sharedMesh = mesh;
+                skinned.bones = m_Bones;
+                skinned.rootBone = m_Bones[HumanRig.Hips];
+                skinned.quality = SkinQuality.Bone2;
+                skinned.skinnedMotionVectors = false;
+                skinned.sharedMaterials = rigid.sharedMaterials;
+                skinned.shadowCastingMode = rigid.shadowCastingMode;
+
+                // Bounds around the hips (root bone space), with room for the bending.
+                Matrix4x4 toRoot = m_Bones[HumanRig.Hips].worldToLocalMatrix * meshToWorld;
+                Bounds own = source.bounds;
+                var bounds = new Bounds(toRoot.MultiplyPoint3x4(own.center), Vector3.zero);
+                for (int corner = 0; corner < 8; corner++)
+                {
+                    Vector3 offset = new((corner & 1) == 0 ? -1f : 1f, (corner & 2) == 0 ? -1f : 1f, (corner & 4) == 0 ? -1f : 1f);
+                    bounds.Encapsulate(toRoot.MultiplyPoint3x4(own.center + Vector3.Scale(own.extents, offset)));
+                }
+
+                bounds.Expand(0.3f);
+                skinned.localBounds = bounds;
+
+                rigid.enabled = false;
+                DestroyUnityObject(rigid);
+                DestroyUnityObject(filter);
+            }
+        }
+
+        /// <summary>
+        /// Adds the meshes of <paramref name="prefab"/> at <paramref name="position"/> (visual
+        /// space) to the parts of the skinned body, weighted like the body under them. False if
+        /// it has no meshes or one can't be read (Read/Write off in its import settings).
+        /// </summary>
+        static bool AddOutfitToSkin(List<HumanRig.RigidPart> rigid, GameObject prefab, Vector3 position)
+        {
+            if (prefab == null)
+                return false;
+
+            MeshFilter[] filters = prefab.GetComponentsInChildren<MeshFilter>(true);
+            if (filters.Length == 0)
+                return false;
+            foreach (MeshFilter filter in filters)
+            {
+                if (filter.sharedMesh == null || !filter.sharedMesh.isReadable)
+                    return false;
+            }
+
+            Matrix4x4 toVisual = Matrix4x4.Translate(position) * prefab.transform.worldToLocalMatrix;
+            foreach (MeshFilter filter in filters)
+            {
+                // Not a temporary mesh: it belongs to the prefab.
+                rigid.Add(new HumanRig.RigidPart { Mesh = filter.sharedMesh, Transform = toVisual * filter.transform.localToWorldMatrix, OnCapsule = true });
+            }
+
+            return true;
         }
 
         /// <summary><paramref name="position"/> in the space of the visual; the bones carry no rotation in the T-pose.</summary>
@@ -381,6 +499,10 @@ namespace PoliticalShift.Characters
             var part = new GameObject("Body") { layer = gameObject.layer };
             part.transform.SetParent(m_Visual, false);
 
+            // The first child of Visual: whoever looks for the figure's skinned renderer finds the
+            // body first - a costume that bends with it is skinned too (#3675).
+            part.transform.SetAsFirstSibling();
+
             // The skeleton's bones first (the mesh counts them from 0), the face's after them.
             var bones = new Transform[m_Bones.Length + faceBones.Count];
             m_Bones.CopyTo(bones, 0);
@@ -398,14 +520,39 @@ namespace PoliticalShift.Characters
             // vectors pass - every skinned voter is drawn again for shadows, mirror and CCTV.
             skinned.quality = SkinQuality.Bone2;
             skinned.skinnedMotionVectors = false;
+            m_BodyTop = SkeletonTop(mesh, m_Bones.Length);
+
             // The T-pose bounds around the hips (root bone space), deeper so swinging arms and
-            // legs stay inside; the height stays exact - VoterNpc measures the top with it.
+            // legs stay inside. They hold the face's effects over the head too: the height of the
+            // figure is BodyTop (#3630).
             Bounds tPose = mesh.bounds;
             tPose.center -= m_TPose[HumanRig.Hips];
             tPose.Expand(new Vector3(0.1f, 0f, 0.8f));
             skinned.localBounds = tPose;
             if (m_Catalog.PaletteMaterial != null)
                 skinned.sharedMaterial = m_Catalog.PaletteMaterial;
+        }
+
+        /// <summary>
+        /// The highest vertex of <paramref name="mesh"/> in its own space that follows a bone of
+        /// the skeleton (the first <paramref name="skeletonBones"/> bones, #3630) - the face's
+        /// bones after them (eyes, brows, effects) don't count: they lie on the head or are folded
+        /// away above it.
+        /// </summary>
+        public static float SkeletonTop(Mesh mesh, int skeletonBones)
+        {
+            var vertices = new List<Vector3>(mesh.vertexCount);
+            var weights = new List<BoneWeight>(mesh.vertexCount);
+            mesh.GetVertices(vertices);
+            mesh.GetBoneWeights(weights);
+            float top = float.NegativeInfinity;
+            for (int i = 0; i < vertices.Count && i < weights.Count; i++)
+            {
+                if (weights[i].boneIndex0 < skeletonBones)
+                    top = Mathf.Max(top, vertices[i].y);
+            }
+
+            return float.IsNegativeInfinity(top) ? 0f : top;
         }
 
         void AddHair(List<HumanRig.RigidPart> rigid, List<Mesh> temporary, HumanLook look, bool underHat, Vector3 up)
@@ -570,6 +717,7 @@ namespace PoliticalShift.Characters
             m_HumanParts = HumanPart.None;
             m_Bones = null;
             m_TPose = null;
+            m_BodyTop = 0f;
             DestroyAvatar();
             DestroyMaterials();
             DestroyMeshes();

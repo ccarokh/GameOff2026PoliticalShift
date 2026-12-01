@@ -12,7 +12,15 @@ namespace PoliticalShift.Tools
      * - Fists: the figure takes the pose of the player's invisible body (PlayerFistBody) -
      *   guard, jab, cross - bone for bone (CopiedBones: spine, head and arms, their local
      *   rotations; both skeletons come from the same generator, built without rotation, so
-     *   that carries over; its legs keep their own idle).
+     *   that carries over; its legs keep their own idle). Its arms then box as a figure seen
+     *   from the front does (#3579, BoxArms): that pose is made for the first-person view - fists
+     *   low left and right, the punch going in at a slant with the elbow bent - and on the
+     *   capsule body, its shoulders low, the arms hung out sideways and the punching one stayed
+     *   bent. So the fists come up by the chin, as the voters' guard (HumanEmote, HandPose.Fists),
+     *   and each punches straight ahead, the arm nearly straight - as far out as the body's own
+     *   fist is just then (PunchExtension), so the mirror keeps the timing of the punch.
+     *   Guard and punch never go into the round belly (#3579, InFrontOfBody): the fists stay in
+     *   front of the body at every width - corrected by where the mitten really came out.
      * - Hammer, water pistol, dart blaster (#3579): a copy of the model on the mirror's layer
      *   hangs from the very pivot the first-person model hangs from (HeldPivot), so it is
      *   where that one is - same place, size and aim, with every swing, kick and reload: the
@@ -48,6 +56,24 @@ namespace PoliticalShift.Tools
         private readonly Transform[] m_FigureBones = new Transform[CopiedBones.Length];
         private readonly Transform[] m_BodyBones = new Transform[CopiedBones.Length];
         private Animator m_PoseSource;
+
+        // The body's fists in guard and at the end of a punch, how far from their shoulders
+        // (#3579): a punch counts from the one to the other.
+        private readonly float[] m_GuardDistance = { -1f, -1f };
+        private readonly float[] m_PeakDistance = { -1f, -1f };
+
+        /// <summary>Until the body has punched once: its punch taken to reach this share of the way from the guard to a straight arm.</summary>
+        public const float FirstPeakShare = 0.8f;
+
+        /// <summary>How far out the punching wrist goes in the mirror (#3579): this share of the arm's reach - the elbow nearly straight (about 157°).</summary>
+        public const float PunchReachShare = 0.98f;
+
+        /// <summary>
+        /// How far the middle of a fist stays off the body's axis beyond its radius (#3579): the
+        /// mitten's own radius (HumanRig, 0.17 wide) and a little air - its guard and punches
+        /// stay in front of the round belly, not in it.
+        /// </summary>
+        public const float FistClearance = 0.1f;
 
         /// <summary>The bones whose pose the figure takes from the player's body (#3552): not the hips and legs - it stands.</summary>
         public static readonly HumanBodyBones[] CopiedBones =
@@ -221,6 +247,159 @@ namespace PoliticalShift.Tools
                 if (m_FigureBones[i] != null && m_BodyBones[i] != null)
                     m_FigureBones[i].localRotation = m_BodyBones[i].localRotation;
             }
+
+            BoxArms(source, body.PunchNormalized >= 0f);
+        }
+
+        /// <summary>
+        /// How much of a punch an arm shows, from 0 (its guard) to 1 (the fist all the way out,
+        /// #3579): by how far its fist is from its shoulder - <paramref name="distance"/> - between
+        /// the guard's <paramref name="guardDistance"/> and <paramref name="peakDistance"/>, as far
+        /// as the punch goes. The body's own punch never quite straightens the arm.
+        /// </summary>
+        public static float PunchExtension(float distance, float guardDistance, float peakDistance)
+        {
+            return peakDistance - guardDistance > 1e-4f ? Mathf.Clamp01((distance - guardDistance) / (peakDistance - guardDistance)) : 0f;
+        }
+
+        /// <summary>
+        /// Where the punching fist (the middle of the mitten) of the arm at
+        /// <paramref name="shoulder"/> goes, all the way out (#3579, the figure's Visual space):
+        /// straight ahead, towards the middle at the height of <paramref name="chin"/>, the wrist
+        /// PunchReachShare of <paramref name="reach"/> from the shoulder and the mitten beyond it.
+        /// </summary>
+        public static Vector3 PunchGoal(Vector3 shoulder, float reach, Vector3 chin)
+        {
+            Vector3 aim = new Vector3(0f, chin.y, Mathf.Max(shoulder.z, chin.z) + 3f * Mathf.Max(0.1f, reach));
+            Vector3 direction = (aim - shoulder).normalized;
+            return shoulder + direction * (reach * PunchReachShare + HumanRig.MittenOffset);
+        }
+
+        /// <summary>
+        /// <paramref name="fist"/> (the middle of a fist, in the chest bone's space: the body's
+        /// axis along y, the front along +z) moved in front of the body if it is in it (#3579):
+        /// forward until it is <paramref name="radius"/> + FistClearance off the axis. On the capsule
+        /// the guard's fists - by the chin, a little in from the shoulders - came out at 0.43 from
+        /// the axis, deep in the 0.5 of the body, and so did every punch as it started.
+        /// </summary>
+        public static Vector3 InFrontOfBody(Vector3 fist, float radius)
+        {
+            float need = radius + FistClearance;
+            if (new Vector2(fist.x, fist.z).sqrMagnitude >= need * need)
+                return fist;
+
+            if (fist.z < 0f)
+            {
+                // Behind the shoulders (never in the boxing, but safe): straight out to the side.
+                return new Vector3(Mathf.Sign(fist.x == 0f ? 1f : fist.x) * need, fist.y, fist.z);
+            }
+
+            return new Vector3(fist.x, fist.y, Mathf.Sqrt(need * need - fist.x * fist.x));
+        }
+
+        /// <summary>The figure's arms boxing (#3579): fists by the chin, the punching one straight out as far as the body's is.</summary>
+        private void BoxArms(Animator body, bool punching)
+        {
+            Transform visual = m_Animator.transform;
+            Transform head = m_Animator.GetBoneTransform(HumanBodyBones.Head);
+            Transform chest = m_Animator.GetBoneTransform(HumanBodyBones.Chest);
+            Transform hips = m_Animator.GetBoneTransform(HumanBodyBones.Hips);
+            if (head == null || chest == null || hips == null)
+                return;
+
+            var landmarks = new HumanEmote.Landmarks
+            {
+                RightShoulder = Local(visual, m_Animator.GetBoneTransform(HumanBodyBones.RightUpperArm)),
+                LeftShoulder = Local(visual, m_Animator.GetBoneTransform(HumanBodyBones.LeftUpperArm)),
+                Chest = Local(visual, chest),
+                Hips = Local(visual, hips),
+            };
+            Transform eyes = head.Find("Eyes");
+            landmarks.Eyes = eyes != null ? Local(visual, eyes) : Local(visual, head) + new Vector3(0f, 0.24f, HumanMeshBuilder.Radius);
+
+            for (int s = 0; s < 2; s++)
+            {
+                bool right = s == 1;
+                float side = right ? 1f : -1f;
+                Transform upper = m_Animator.GetBoneTransform(right ? HumanBodyBones.RightUpperArm : HumanBodyBones.LeftUpperArm);
+                Transform lower = m_Animator.GetBoneTransform(right ? HumanBodyBones.RightLowerArm : HumanBodyBones.LeftLowerArm);
+                Transform hand = m_Animator.GetBoneTransform(right ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand);
+                if (upper == null || lower == null || hand == null)
+                    continue;
+
+                Vector3 shoulder = Local(visual, upper);
+                float reach = Vector3.Distance(shoulder, Local(visual, lower)) + Vector3.Distance(Local(visual, lower), Local(visual, hand));
+                landmarks.Reach = reach;
+                if (!HumanEmote.HandFor(HandPose.Fists, side, landmarks, Time.time, out Vector3 goal, out Vector3 hint))
+                    continue;
+
+                float extension = BodyExtension(body, right, punching);
+                if (extension > 0f)
+                    goal = Vector3.Lerp(goal, PunchGoal(shoulder, reach, landmarks.Eyes + Vector3.down * 0.3f), extension);
+
+                // Never in the belly, at any width: in front of the body, where the chest is now.
+                goal = visual.InverseTransformPoint(chest.TransformPoint(InFrontOfBody(chest.InverseTransformPoint(visual.TransformPoint(goal)), HumanMeshBuilder.Radius)));
+                Reach(visual, upper, lower, hand, shoulder, goal, hint);
+
+                // The mitten sits along the forearm, not along the line from the shoulder: where it
+                // came out, it may still touch the body - then further out by as much, and again.
+                for (int pass = 0; pass < 3; pass++)
+                {
+                    Vector3 mitten = chest.InverseTransformPoint(hand.TransformPoint(new Vector3(side * HumanRig.MittenOffset, 0f, 0f)));
+                    Vector3 shift = InFrontOfBody(mitten, HumanMeshBuilder.Radius) - mitten;
+                    if (shift.sqrMagnitude < 1e-6f)
+                        break;
+                    goal += visual.InverseTransformVector(chest.TransformVector(shift));
+                    Reach(visual, upper, lower, hand, shoulder, goal, hint);
+                }
+            }
+        }
+
+        /// <summary>The arm at <paramref name="shoulder"/> reaching for <paramref name="goal"/> (the middle of the fist; Visual space).</summary>
+        private static void Reach(Transform visual, Transform upper, Transform lower, Transform hand, Vector3 shoulder, Vector3 goal, Vector3 hint)
+        {
+            // The mitten sits beyond the wrist (HumanRig.MittenOffset): the wrist stops short of the goal.
+            Vector3 toGoal = goal - shoulder;
+            Vector3 wrist = toGoal.sqrMagnitude > 1e-6f ? goal - toGoal.normalized * HumanRig.MittenOffset : goal;
+            HumanActions.SolveArm(shoulder, Local(visual, lower), Local(visual, hand), wrist, hint, out Vector3 elbow, out Vector3 reached);
+            Turn(visual, upper, Local(visual, lower) - shoulder, elbow - shoulder);
+            Turn(visual, lower, Local(visual, hand) - Local(visual, lower), reached - Local(visual, lower));
+        }
+
+        /// <summary>How far the body's fist on that side is out (PunchExtension); the guard's distance is learnt while it does not punch.</summary>
+        private float BodyExtension(Animator body, bool right, bool punching)
+        {
+            Transform upper = body.GetBoneTransform(right ? HumanBodyBones.RightUpperArm : HumanBodyBones.LeftUpperArm);
+            Transform lower = body.GetBoneTransform(right ? HumanBodyBones.RightLowerArm : HumanBodyBones.LeftLowerArm);
+            Transform hand = body.GetBoneTransform(right ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand);
+            if (upper == null || lower == null || hand == null)
+                return 0f;
+
+            float reach = Vector3.Distance(upper.position, lower.position) + Vector3.Distance(lower.position, hand.position);
+            float distance = Vector3.Distance(upper.position, hand.position);
+            int index = right ? 1 : 0;
+            if (!punching || m_GuardDistance[index] < 0f)
+                m_GuardDistance[index] = distance;
+
+            float guard = m_GuardDistance[index];
+            if (m_PeakDistance[index] < 0f)
+                m_PeakDistance[index] = guard + (reach - guard) * FirstPeakShare;
+            if (punching)
+                m_PeakDistance[index] = Mathf.Max(m_PeakDistance[index], distance);
+
+            return PunchExtension(distance, guard, m_PeakDistance[index]);
+        }
+
+        private static Vector3 Local(Transform visual, Transform bone)
+        {
+            return visual.InverseTransformPoint(bone.position);
+        }
+
+        /// <summary>Turns <paramref name="bone"/> so that <paramref name="from"/> points along <paramref name="to"/> (both Visual space).</summary>
+        private static void Turn(Transform visual, Transform bone, Vector3 from, Vector3 to)
+        {
+            Quaternion delta = Quaternion.FromToRotation(from, to);
+            bone.rotation = visual.rotation * (delta * (Quaternion.Inverse(visual.rotation) * bone.rotation));
         }
 
         private static void FindBones(Animator animator, Transform[] bones)

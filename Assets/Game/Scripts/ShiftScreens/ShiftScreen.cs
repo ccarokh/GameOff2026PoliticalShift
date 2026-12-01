@@ -11,15 +11,20 @@ namespace PoliticalShift.ShiftScreens
      * room behind, a Capsule TV band over the lower third - and differ only in what the band says
      * and which room stands behind it (ShiftRoom).
      *
-     * It comes up with the "lights on" intro: the room is dark, the light stutters on in a few
-     * steps, then the band slides up from below. Game time stands still while it is up
-     * (GameSpeed.Hold) and the player closes it by holding - the left mouse button for a second
-     * or Space, the same rule as the explanation cards (HoldToConfirm). A click does nothing on
-     * purpose: this is the one briefing of the shift and no stray click may skip it.
+     * It comes up like the TV of the main menu switching on (#3688, TvSwitch): out of black a
+     * white line grows, opens into the picture, then the band slides up from below. Game time
+     * stands still while it is up (GameSpeed.Hold) and the player closes it by holding - the
+     * left mouse button for a second or Space, the same rule as the explanation cards
+     * (HoldToConfirm). A click does nothing on purpose: this is the one briefing of the shift
+     * and no stray click may skip it. Closed, the picture switches off again; Closed comes
+     * when the screen is black, and ShiftScreenCue switches the game on.
      *
      * Built from code like the end screen, in the artifact's own measurements: everything is
      * written in the 1280 x 720 of the design and scaled to the 1920 x 1080 of the HUD by
-     * <see cref="Scale"/>. Texts come from the string table "Hud" (HudTexts); only "CTV 24" is
+     * <see cref="Scale"/>. The room keeps that 1920 x 1080 and is scaled up evenly until it covers
+     * the screen of any shape (#3695, CoverScale) - pinned to the top, so a wide screen loses a strip
+     * of floor under the band and a narrow one the room's outer edges. Texts come from the
+     * string table "Hud" (HudTexts); only "CTV 24" is
      * the same in every language. Spawned by ShiftScreenCue; it dies when it is closed.
      */
     public sealed class ShiftScreen : MonoBehaviour
@@ -29,6 +34,9 @@ namespace PoliticalShift.ShiftScreens
 
         /// <summary>The design is 1280 x 720, the HUD canvas 1920 x 1080.</summary>
         private const float Scale = 1.5f;
+
+        /// <summary>The room's own size in canvas units: the design's 1280 x 720, scaled.</summary>
+        private static readonly Vector2 StageSize = new(1280f * Scale, 720f * Scale);
 
         private const float BandHeight = 240f;
 
@@ -41,8 +49,9 @@ namespace PoliticalShift.ShiftScreens
         /// its own fixed height.
         /// </summary>
         private const float RowMiddle = (Divider + BandHeight) * 0.5f;
-        private const float IntroSeconds = 1.3f;
-        private const float BandDelay = 0.9f;
+
+        /// <summary>The band comes once the switched-on picture has opened (TvSwitchMotion.On opens by 0.45 s).</summary>
+        private const float BandDelay = 0.5f;
         private const float BandSeconds = 0.55f;
 
         private readonly HoldToConfirm m_Confirm = new();
@@ -55,13 +64,16 @@ namespace PoliticalShift.ShiftScreens
         private ShiftRoom m_Room;
 
         private Canvas m_Canvas;
+
+        /// <summary>Everything of the screen, squashed as one picture when the TV switches (#3688).</summary>
+        private RectTransform m_Picture;
         private RectTransform m_Stage;
         private RectTransform m_Band;
-        private Image m_Dim;
         private Image m_HoldFill;
         private Text m_HoldLabel;
         private RectTransform m_HoldBox;
-        private float m_Opened;
+        /// <summary>Seconds the screen has been up, counted in steps no longer than TvSwitch.MaxStep.</summary>
+        private float m_Age;
         private bool m_Closing;
 
         /// <summary>The clock line in the station bug - rebuilt with the band when the texts arrive (#3625).</summary>
@@ -79,7 +91,7 @@ namespace PoliticalShift.ShiftScreens
             m_Texts.Changed += OnTextsChanged;
             m_Moment = moment;
             m_Facts = ShiftFacts.Capture(m_Manager, moment, m_Texts);
-            m_Opened = Time.unscaledTime;
+            m_Age = 0f;
             Build();
             if (m_Manager != null)
             {
@@ -88,6 +100,10 @@ namespace PoliticalShift.ShiftScreens
 
             // Over everything: no card opens under it, and its own Space press closes no card (#3621).
             PoliticalShift.Hud.CardSlot.Cover(this);
+
+            // In like a TV switching on, out of the black the level or the day's end left (#3688).
+            TvSwitch.Instance.SwitchOn(m_Picture, null);
+            Intro(0f);
         }
 
         #region Unity Event Functions
@@ -99,9 +115,24 @@ namespace PoliticalShift.ShiftScreens
                 return;
             }
 
-            float t = Time.unscaledTime - m_Opened;
+            // Its own time, in steps no longer than the TV's (#3688): the long first frames of a
+            // freshly loaded level must not put the band up before the picture has opened. It
+            // starts once the black between off and on is over.
+            if (!TvSwitch.IsBlack)
+            {
+                m_Age += Mathf.Min(Time.unscaledDeltaTime, TvSwitch.MaxStep);
+            }
+
+            float t = m_Age;
+            FitStage();
             Intro(t);
             m_Room?.Tick(t);
+
+            // Closed only once it is all there: a hold begun in the black would switch it off half open.
+            if (TvSwitch.IsBusy)
+            {
+                return;
+            }
 
             if (m_Confirm.TickFromDevices())
             {
@@ -143,47 +174,45 @@ namespace PoliticalShift.ShiftScreens
             float y = m_Band.anchoredPosition.y;
             Destroy(m_Band.gameObject);
             m_Facts = ShiftFacts.Capture(m_Manager, m_Moment, m_Texts);
-            BuildBand(m_Canvas.GetComponent<RectTransform>());
+            BuildBand(m_Picture);
             m_Band.anchoredPosition = new Vector2(0f, y);
             // The bug's clock line and the room's sign are words too (#3625): on the very first
             // screen the table arrives after they were built and they stayed English.
             ApplyBugLine();
             ApplyRoomTexts();
-            m_Dim.transform.SetAsLastSibling();
         }
 
         #endregion
 
         #region Intro and closing
 
-        /// <summary>
-        /// "Lights on": a black sheet over everything drops in steps, as a tube that cannot make
-        /// up its mind, and the band slides up behind it.
-        /// </summary>
+        /// <summary>The band slides up from below once the TV has switched the picture on (TvSwitch does the picture).</summary>
         private void Intro(float t)
         {
-            float lit = t / IntroSeconds;
-            float dim = lit >= 0.60f ? 0f
-                : lit >= 0.48f ? 0.70f
-                : lit >= 0.40f ? 0.12f
-                : lit >= 0.24f ? 0.90f
-                : lit >= 0.18f ? 0.25f
-                : 1f;
-            Color color = m_Dim.color;
-            color.a = dim;
-            m_Dim.color = color;
-
             float band = Mathf.Clamp01((t - BandDelay) / BandSeconds);
             band = 1f - (1f - band) * (1f - band) * (1f - band);
             m_Band.anchoredPosition = new Vector2(0f, (band - 1f) * BandHeight * Scale);
         }
 
+        /// <summary>
+        /// The picture switches off (#3688); once the screen is black, Closed comes and the
+        /// screen goes. Time and cards stay held until then - ShiftScreenCue takes over the hold
+        /// for the switch back on into the game.
+        /// </summary>
         private void Close()
         {
             m_Closing = true;
-            PoliticalShift.Hud.CardSlot.Uncover(this);
-            Closed?.Invoke();
-            Destroy(gameObject);
+            TvSwitch.Instance.SwitchOff(m_Picture, () =>
+            {
+                // Gone already when the level was left in the meantime.
+                if (this == null)
+                {
+                    return;
+                }
+
+                Closed?.Invoke();
+                Destroy(gameObject);
+            });
         }
 
         #endregion
@@ -244,20 +273,35 @@ namespace PoliticalShift.ShiftScreens
             m_Canvas = HudUi.Canvas("Shift Screen", SortingOrder, transform);
             RectTransform root = m_Canvas.GetComponent<RectTransform>();
 
-            Image back = HudUi.Image("Back", root, new Color32(0x0A, 0x0F, 0x1A, 0xFF));
+            // One picture for the TV to squash (#3688): its pivot in the middle, like the menu's.
+            m_Picture = HudUi.Rect("Picture", root);
+            HudUi.Fill(m_Picture);
+
+            Image back = HudUi.Image("Back", m_Picture, new Color32(0x0A, 0x0F, 0x1A, 0xFF));
             HudUi.Fill(back.rectTransform);
             back.raycastTarget = true;
 
-            m_Stage = HudUi.Rect("Stage", root);
-            HudUi.Fill(m_Stage);
+            // The room at its own size, top middle; FitStage scales it over the whole picture (#3695).
+            m_Stage = HudUi.Rect("Stage", m_Picture);
+            HudUi.Place(m_Stage, new Vector2(0.5f, 1f), Vector2.zero, StageSize);
+            FitStage();
             m_Room = ShiftRoom.Build(m_Facts, m_Stage);
             ApplyRoomTexts();
 
-            BuildBug(root);
-            BuildBand(root);
+            BuildBug(m_Picture);
+            BuildBand(m_Picture);
+        }
 
-            m_Dim = HudUi.Image("Dim", root, new Color(0.02f, 0.03f, 0.05f, 1f));
-            HudUi.Fill(m_Dim.rectTransform);
+        /// <summary>Scales the room over the picture, whatever shape the screen has now (#3695).</summary>
+        private void FitStage()
+        {
+            if (m_Stage == null || m_Picture == null)
+            {
+                return;
+            }
+
+            float scale = CoverScale(m_Picture.rect.size, StageSize);
+            m_Stage.localScale = new Vector3(scale, scale, 1f);
         }
 
         /// <summary>The station bug top left: the logo, the recording light and the clock line.</summary>
@@ -374,6 +418,20 @@ namespace PoliticalShift.ShiftScreens
 
         /// <summary>The smallest a line may shrink to fit (share of its full size) - below that it would stop reading as a headline.</summary>
         private const float MinFit = 0.55f;
+
+        /// <summary>
+        /// The even scale that makes <paramref name="design"/> cover <paramref name="area"/> (#3695):
+        /// the larger of the two ratios, so neither side leaves a gap. 1 while either size is unknown.
+        /// </summary>
+        public static float CoverScale(Vector2 area, Vector2 design)
+        {
+            if (area.x <= 0f || area.y <= 0f || design.x <= 0f || design.y <= 0f)
+            {
+                return 1f;
+            }
+
+            return Mathf.Max(area.x / design.x, area.y / design.y);
+        }
 
         /// <summary>The share of its size a row of <paramref name="width"/> keeps to fit into <paramref name="room"/> (#3626). Pure rule.</summary>
         public static float FitFactor(float width, float room)

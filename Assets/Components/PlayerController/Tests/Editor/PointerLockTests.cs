@@ -54,6 +54,8 @@ namespace Player.Tests
             Assert.IsFalse(BrowserPointerLock.TakeRequest());
             Assert.IsFalse(BrowserPointerLock.IsLocked);
             BrowserPointerLock.Release();
+            BrowserPointerLock.Request(); // the direct request (#3696) is silent here too
+            Assert.IsFalse(BrowserPointerLock.IsLocked);
             BrowserPointerLock.SetArmed(false, false);
         }
     }

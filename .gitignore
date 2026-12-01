@@ -77,7 +77,7 @@ Desktop.ini
 # Local editor tool configuration
 /.mcp.json
 
-# Build version, written by CommitBuild / PlatformBuild only for the duration of a build (#3533)
+# Build version, written by CommitBuild / PlatformBuild only for the duration of a build
 /[Aa]ssets/Components/BuildVersion/Resources/
 /[Aa]ssets/Components/BuildVersion/Resources.meta
 
@@ -91,3 +91,7 @@ Desktop.ini
 # Python caches of the model tools
 __pycache__/
 .vsconfig
+
+# The main menu's backdrop of a build, written by CommitBuild / PlatformBuild only for the duration of a build
+/[Aa]ssets/MainMenu/Resources/
+/[Aa]ssets/MainMenu/Resources.meta

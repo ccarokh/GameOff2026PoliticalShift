@@ -48,6 +48,12 @@ namespace Settings
         /// <summary>Writes the settings to their storage now.</summary>
         public abstract void Save();
 
+        /// <summary>
+        /// A folder of its own for the settings file instead of Application.persistentDataPath
+        /// (#3685) - for tests: the editor's settings are the user's. Null = the usual place.
+        /// </summary>
+        public static string FolderOverride { get; set; }
+
         /// <summary>The settings file of the editor or of a build - never the same one.</summary>
         public static string FileNameFor(bool editor)
         {
@@ -60,12 +66,12 @@ namespace Settings
         /// </summary>
         public static SettingsStore Create(IEnumerable<string> floatKeys, IEnumerable<string> intKeys, IEnumerable<string> stringKeys)
         {
-            if (Application.platform == RuntimePlatform.WebGLPlayer)
+            if (Application.platform == RuntimePlatform.WebGLPlayer && FolderOverride == null)
             {
                 return new PlayerPrefsSettingsStore();
             }
 
-            var store = new FileSettingsStore(Path.Combine(Application.persistentDataPath, FileNameFor(Application.isEditor)));
+            var store = new FileSettingsStore(Path.Combine(FolderOverride ?? Application.persistentDataPath, FileNameFor(Application.isEditor)));
             if (!store.Existed)
             {
                 store.ImportFrom(new PlayerPrefsSettingsStore(), floatKeys, intKeys, stringKeys);

@@ -15,6 +15,7 @@ public class SfxBuildingTests
     {
         SfxSound.PunchIn, SfxSound.PunchOut, SfxSound.ClockAlert, SfxSound.DoorOpen, SfxSound.DoorClose,
         SfxSound.CoinIn, SfxSound.CanDrop, SfxSound.CanOpen, SfxSound.MicrowaveHum, SfxSound.EggPop,
+        SfxSound.HandleDoorOpen, SfxSound.HandleDoorClose,
     };
 
     [Test]
@@ -72,5 +73,51 @@ public class SfxBuildingTests
         Assert.AreEqual((false, false), AutomaticDoor.SoundsFor(DoorSides.Left, DoorSides.None, 0f, 0f), "already shut: no sound");
         Assert.AreEqual((false, false), AutomaticDoor.SoundsFor(DoorSides.None, DoorSides.Right, 0f, 1f), "already open: no sound");
         Assert.AreEqual((true, true), AutomaticDoor.SoundsFor(DoorSides.Left, DoorSides.Right, 1f, 0f), "one leaf shuts, the other opens");
+    }
+
+    // #3593: the doors with a handle sound by themselves - Sfx listens to every Door.
+    [Test]
+    public void ADoorWithAHandle_SoundsAtItsHandle()
+    {
+        var played = new System.Collections.Generic.List<(SfxSound sound, Vector3 at)>();
+        void OnPlayed(SfxSound sound, int index, float pitch, Vector3 at) => played.Add((sound, at));
+        var go = new GameObject("Door (#3593 test)");
+        go.transform.position = new Vector3(3f, 0f, 4f);
+        var door = go.AddComponent<Doors.Door>();
+        var swung = typeof(Sfx).GetMethod("OnDoorSwung", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        Sfx.Played += OnPlayed;
+        try
+        {
+            swung.Invoke(null, new object[] { door, true });
+            swung.Invoke(null, new object[] { door, false });
+        }
+        finally
+        {
+            Sfx.Played -= OnPlayed;
+            Object.DestroyImmediate(go);
+        }
+
+        Assert.AreEqual(SfxSound.HandleDoorOpen, played[0].sound);
+        Assert.AreEqual(SfxSound.HandleDoorClose, played[1].sound);
+        Assert.AreEqual(new Vector3(3f, Sfx.DoorHandleHeight, 4f), played[0].at);
+    }
+
+    // #3593: the desk phone rings with the recording of a real phone, a ring and its pause, looped.
+    [Test]
+    public void TheDeskPhone_RingsWithTheRecording()
+    {
+        var room = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Prefabs/Rooms/Room_GuardRoom.prefab");
+        var phone = room.GetComponentInChildren<PoliticalShift.GuardRoom.DeskPhone>(true);
+        Assert.IsNotNull(phone);
+        AudioClip ring = phone.RingSound;
+        Assert.IsNotNull(ring, "the recorded ring");
+        Assert.AreEqual(1, ring.channels, "mono, at the phone");
+        Assert.That(ring.length, Is.InRange(2f, 5f), "one ring and its pause");
+        var data = new float[ring.samples];
+        Assert.IsTrue(ring.GetData(data, 0));
+        float tail = 0f;
+        for (int i = data.Length - ring.frequency / 2; i < data.Length; i++)
+            tail = Mathf.Max(tail, Mathf.Abs(data[i]));
+        Assert.Less(tail, 0.02f, "it ends in the pause, so the loop has no seam");
     }
 }

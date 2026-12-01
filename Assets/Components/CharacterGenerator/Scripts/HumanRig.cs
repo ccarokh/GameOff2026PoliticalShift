@@ -143,6 +143,13 @@ namespace PoliticalShift.Characters
             public Mesh Mesh;
             public Matrix4x4 Transform;
             public int Bone;
+
+            /// <summary>
+            /// Clothes on the body (an outfit's coat, braces): every vertex gets the weight the
+            /// capsule has at its height instead of <see cref="Bone"/>, so the part bends with
+            /// the body under it and the body never comes through.
+            /// </summary>
+            public bool OnCapsule;
         }
 
         /// <summary>
@@ -199,7 +206,12 @@ namespace PoliticalShift.Characters
             DestroyTemporary(body);
 
             foreach (RigidPart part in rigidParts)
-                skin.AddMesh(part.Mesh, part.Transform, _ => One(part.Bone));
+            {
+                if (part.OnCapsule)
+                    skin.AddMesh(part.Mesh, part.Transform, v => CapsuleWeight(v.y - look.LegLift));
+                else
+                    skin.AddMesh(part.Mesh, part.Transform, _ => One(part.Bone));
+            }
 
             // Arms: sleeve colour, then skin below the sleeve edge (short sleeves). None at all in
             // a costume with arms of its own (#3536): its bones still move, nothing shows.
@@ -235,6 +247,25 @@ namespace PoliticalShift.Characters
                 skin.AddFace(face, BoneCount);
 
             return skin.Finish("Human Body (skinned)");
+        }
+
+        /// <summary>
+        /// A copy of <paramref name="mesh"/> whose every vertex carries the weight the capsule has
+        /// at its height (#3675): a costume around the whole body bends with the body inside it
+        /// instead of hanging rigid on the chest while hips and belly move under it.
+        /// <paramref name="toVisual"/> leads from the mesh's space into Visual space (T-pose); the
+        /// bone indices are the skeleton's (<see cref="BoneCount"/>), the bind poses are the caller's.
+        /// </summary>
+        public static Mesh SkinOnCapsule(Mesh mesh, Matrix4x4 toVisual, float legLift)
+        {
+            Mesh skinned = UnityEngine.Object.Instantiate(mesh);
+            skinned.name = mesh.name + " (skinned)";
+            Vector3[] vertices = mesh.vertices;
+            var weights = new BoneWeight[vertices.Length];
+            for (int i = 0; i < vertices.Length; i++)
+                weights[i] = CapsuleWeight(toVisual.MultiplyPoint3x4(vertices[i]).y - legLift);
+            skinned.boneWeights = weights;
+            return skinned;
         }
 
         /// <summary>

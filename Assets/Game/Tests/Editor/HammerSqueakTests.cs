@@ -89,7 +89,7 @@ public class HammerSqueakTests
     [Test]
     public void TheSixSqueaks_AreInToolModels_MonoAndDecompressedOnLoad()
     {
-        var models = AssetDatabase.LoadAssetAtPath<ToolModels>("Assets/Game/Resources/ToolModels.asset");
+        var models = AssetDatabase.LoadAssetAtPath<ToolModels>("Assets/Config/Tools/Resources/ToolModels.asset");
         Assert.IsNotNull(models);
         Assert.AreEqual(6, models.HammerSqueaks.Length);
         for (int i = 0; i < 6; i++)

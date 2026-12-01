@@ -46,6 +46,12 @@ namespace PoliticalShift.Characters
             m_Lettering = lettering;
         }
 
+        /// <summary>For code that creates another helper in the shirt of <paramref name="model"/> (#3652): before Build.</summary>
+        public void Initialize(HelperShirt model)
+        {
+            Initialize(model.m_Colour, model.m_LongSleeves, model.m_Lettering);
+        }
+
         /// <summary>Builds the helper (again): the figure in the shirt, then the lettering on its chest.</summary>
         public void Build()
         {
@@ -102,6 +108,9 @@ namespace PoliticalShift.Characters
             look.ShirtBottom = Mathf.Min(look.ShirtBottom, look.ShirtTop - MinLength);
             look.LongSleeves = longSleeves;
             genome.Human = look;
+
+            // Out of the rolled outfit: the eyes for the hat worn now (#3679).
+            CharacterGenome.FitEyesToHeadwear(catalog, genome);
         }
     }
 }

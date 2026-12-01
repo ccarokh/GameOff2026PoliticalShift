@@ -28,6 +28,9 @@ namespace PoliticalShift.Guard
         /// <summary>Seconds the subtitle stays after he has said the line.</summary>
         public const float SubtitleLinger = 1.2f;
 
+        /// <summary>How close (m) the player reads his curses (#3614): the room he is in, not the corridor outside. GuardDaySettings.CurseSubtitleRadius.</summary>
+        public const float DefaultSubtitleRadius = 9f;
+
         /// <summary>How he says it: lower, fast and loud.</summary>
         public const GibberishMood Mood = GibberishMood.Angry;
 
@@ -47,12 +50,29 @@ namespace PoliticalShift.Guard
         public static int NextLine(int previous, double roll) => Tools.HammerSqueak.NextIndex(LineCount, previous, roll);
 
         /// <summary>
-        /// Whether the subtitle shows: while he says a line or shortly after, and only to a player
-        /// in earshot (<paramref name="distance"/> to the ear within <paramref name="hearing"/>).
+        /// Whether the player reads him (#3614): within <paramref name="radius"/> of him
+        /// (<paramref name="distance"/> to the ear) and with nothing of the building between -
+        /// no wall, no closed door. His voice carries further; the subtitle doesn't.
         /// </summary>
-        public static bool ShowsSubtitle(bool saying, float sinceLine, float distance, float hearing)
+        public static bool InEarshot(float distance, float radius, bool behindWall)
         {
-            return (saying || sinceLine <= SubtitleLinger) && distance <= hearing;
+            return distance <= radius && !behindWall;
+        }
+
+        /// <summary>
+        /// Whether the player still follows the line he is saying: he was in earshot as it began
+        /// and has been ever since (<paramref name="followed"/>), and is now. Who comes into
+        /// earshot in the middle of a line reads the next one, not the rest of this.
+        /// </summary>
+        public static bool FollowsLine(bool followed, bool inEarshot) => followed && inEarshot;
+
+        /// <summary>
+        /// Whether the subtitle shows: while he says a line or shortly after, and only to a player
+        /// who follows it (FollowsLine) - out of earshot it goes at once.
+        /// </summary>
+        public static bool ShowsSubtitle(bool saying, float sinceLine, bool follows)
+        {
+            return (saying || sinceLine <= SubtitleLinger) && follows;
         }
 
         /// <summary>
@@ -75,7 +95,8 @@ namespace PoliticalShift.Guard
      * microwave (#3567): now and then, never in a steady beat, a short, grumpy line in gibberish
      * in a deep, gruff voice of his own (GibberishSpeaker), an annoyed face with it (the vein and
      * rolled eyes, steam while he curses). The lines are harmless and silly, from the "Hud"
-     * table; a player in earshot reads them as a subtitle.
+     * table; a player in earshot reads them as a subtitle - within GuardDaySettings'
+     * CurseSubtitleRadius of him and with no wall between, from the line on he first hears.
      *
      * The voice is 3D at his head, into the SFX group like every effect (in WebGL scaled by the
      * SFX slider, AudioChannels, #3616), and quieter and duller behind a wall (SfxOcclusion,
@@ -105,6 +126,8 @@ namespace PoliticalShift.Guard
         private Canvas m_Subtitle;
         private Text m_SubtitleText;
         private string m_Line = string.Empty;
+        private bool m_Follows;
+        private float m_SubtitleRadius = SupervisorCurseRules.DefaultSubtitleRadius;
         private int m_LastLine = -1;
         private bool m_Busy;
         private float m_Next;
@@ -161,6 +184,10 @@ namespace PoliticalShift.Guard
             if (TryGetComponent(out ElectionSupervisor supervisor))
             {
                 m_Sight = supervisor.Sight;
+                if (supervisor.DaySettings != null)
+                {
+                    m_SubtitleRadius = supervisor.DaySettings.CurseSubtitleRadius;
+                }
             }
 
             CharacterAppearance appearance = GetComponentInChildren<CharacterAppearance>();
@@ -231,6 +258,9 @@ namespace PoliticalShift.Guard
             m_LastLine = index;
             m_Line = line;
             m_SinceLine = 0f;
+
+            // Only who hears him as the line begins reads it (#3614).
+            m_Follows = InEarshot();
 
             // Quieter and duller behind a wall, checked as the line starts (#3593).
             bool behindWall = Sounds.SfxOcclusion.BehindWall(m_Speaker.transform.position);
@@ -309,11 +339,26 @@ namespace PoliticalShift.Guard
             m_Face.Show(m_Annoyed.Face, m_Annoyed.Eyes, SupervisorCurseRules.EffectsFor(cursing, m_Annoyed.Effects), false);
         }
 
-        private void UpdateSubtitle()
+        /// <summary>The player is close enough to read him, with no wall between (#3614).</summary>
+        private bool InEarshot()
         {
             Transform ear = Sounds.SfxOcclusion.Ear;
-            float distance = ear != null ? Vector3.Distance(ear.position, m_Speaker.transform.position) : float.MaxValue;
-            bool show = SupervisorCurseRules.ShowsSubtitle(m_Speaker.IsSpeaking, m_SinceLine, distance, m_Speaker.MaxDistance);
+            if (ear == null)
+            {
+                return false;
+            }
+
+            Vector3 mouth = m_Speaker.transform.position;
+            float distance = Vector3.Distance(ear.position, mouth);
+            return SupervisorCurseRules.InEarshot(distance, m_SubtitleRadius,
+                distance <= m_SubtitleRadius && Sounds.SfxOcclusion.Blocked(mouth, ear.position));
+        }
+
+        private void UpdateSubtitle()
+        {
+            // Out of earshot the line is gone for him; the next one he hears comes again.
+            m_Follows = SupervisorCurseRules.FollowsLine(m_Follows, InEarshot());
+            bool show = SupervisorCurseRules.ShowsSubtitle(m_Speaker.IsSpeaking, m_SinceLine, m_Follows);
             if (!show)
             {
                 if (m_Subtitle != null)

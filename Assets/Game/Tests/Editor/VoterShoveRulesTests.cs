@@ -1,12 +1,17 @@
+using System.Linq;
 using NUnit.Framework;
 using PoliticalShift.Voters;
+using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /**
  * Voters shoving the player out of their way (#3499): when the player counts as "in the
  * way too often" (PlayerBlockTracker), when it blocks at all, where the shove goes and
  * when there is no shove, and stepping round the player standing on the path.
- * Start values: 2 blocks within 5 s or 1 s in one go; touching counts as a block.
+ * Start values: 2 blocks within 5 s or 1 s in one go; touching counts as a block. A player
+ * staying in the way is shoved after 0.35 s (#3642); one walking across is not.
  */
 public class VoterShoveRulesTests
 {
@@ -198,18 +203,116 @@ public class VoterShoveRulesTests
         Assert.AreEqual(0.4f, VoterShoveRules.Gap(Vector3.zero, 0.3f, new Vector3(1f, 5f, 0f), 0.3f), 1e-5f);
     }
 
-    /// <summary>Feeds the tracker <paramref name="seconds"/> of blocked frames; true if any frame said shove.</summary>
-    private bool Block(float seconds) => Run(true, seconds);
+    // #3642: a player staying in the way is shoved in a third of a second.
+    [Test]
+    public void StayingInTheWay_ShovedAfterAThirdOfASecond()
+    {
+        Assert.IsFalse(Stand(0.3f), "not yet");
+        Assert.IsTrue(Stand(0.15f), "0.35 s in the way");
+        Assert.Less(m_Settings.InWaySecondsToShove, m_Settings.BlockedSecondsToShove * 0.5f, "much sooner than walking about in the way");
+    }
 
-    private bool Free(float seconds) => Run(false, seconds);
+    [Test]
+    public void WalkingAcrossTheWay_IsNotShovedQuickly()
+    {
+        // Blocked for half a second while walking across (not standing): only the old rules apply.
+        Assert.IsFalse(Block(0.5f));
+        Assert.IsFalse(Free(1f));
+        Assert.AreEqual(1, m_Tracker.Blocks, "one block, no shove");
+    }
 
-    private bool Run(bool blocked, float seconds)
+    [Test]
+    public void CrossingAndStoppingBriefly_IsNoShove()
+    {
+        // Across the way, a short stop in front of the voter, and on.
+        Assert.IsFalse(Block(0.2f));
+        Assert.IsFalse(Stand(0.2f));
+        Assert.IsFalse(Block(0.2f));
+        Assert.IsFalse(Free(3f));
+        Assert.AreEqual(1, m_Tracker.Blocks, "it counts as one block, not as a shove");
+    }
+
+    [Test]
+    public void InTheWayWithShortGaps_StillShovedSoon()
+    {
+        // The avoidance blinks the block off for a frame or two: the clock runs on.
+        Assert.IsFalse(Stand(0.2f));
+        Assert.IsFalse(Free(0.1f));
+        Assert.IsTrue(Stand(0.15f), "0.2 + 0.1 + 0.15 s since the player stood in the way");
+    }
+
+    [Test]
+    public void InWayRuleOff_BackToTheSecond()
+    {
+        m_Settings.InWaySecondsToShove = 0f;
+        Assert.IsFalse(Stand(0.9f));
+        Assert.IsTrue(Stand(0.2f), "the old second");
+    }
+
+    [Test]
+    public void StaysInTheWay_UnlessCrossingIt()
+    {
+        Vector3 walk = Vector3.forward;
+        Assert.IsTrue(VoterShoveRules.StaysInTheWay(Vector3.zero, walk, 0.8f), "standing");
+        Assert.IsTrue(VoterShoveRules.StaysInTheWay(new Vector3(0f, 0f, -3f), walk, 0.8f), "walking into the voter");
+        Assert.IsTrue(VoterShoveRules.StaysInTheWay(new Vector3(0.3f, -5f, 1f), walk, 0.8f), "dawdling ahead of it, falling doesn't count");
+        Assert.IsFalse(VoterShoveRules.StaysInTheWay(new Vector3(1.5f, 0f, 0f), walk, 0.8f), "walking across");
+        Assert.IsFalse(VoterShoveRules.StaysInTheWay(new Vector3(-2f, 0f, 1f), walk, 0.8f), "across at a slant");
+    }
+
+    [Test]
+    public void PickShove_TheOtherSide_WhenTheFloorEndsOnThePlayers()
+    {
+        Vector3 own = Vector3.right, other = Vector3.left;
+        Assert.AreEqual(own, VoterShoveRules.PickShove(own, other, 1f), "room on the player's side");
+        Assert.AreEqual(other, VoterShoveRules.PickShove(own * 0.1f, other, 1f), "wall beside the player: the other way");
+        Assert.AreEqual(own * 0.1f, VoterShoveRules.PickShove(own * 0.1f, other * 0.05f, 1f), "no room either way: the little there is");
+        Assert.AreEqual(own * 0.6f, VoterShoveRules.PickShove(own * 0.6f, other, 1f), "more than half: stays on the player's side");
+    }
+
+    [Test]
+    public void TheShove_IsQuick()
+    {
+        Assert.LessOrEqual(m_Settings.ShoveSeconds, 0.2f, "a jolt, not a slide");
+        Assert.GreaterOrEqual(m_Settings.ShoveDistance, 0.8f, "out of the way");
+    }
+
+    [Test]
+    public void GameScene_TheSpawnerUsesTheQuickShove()
+    {
+        Scene scene = EditorSceneManager.OpenScene("Assets/Game/Scenes/GameScene.unity", OpenSceneMode.Additive);
+        try
+        {
+            VoterSpawner spawner = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<VoterSpawner>(true)).Single();
+            var shove = new SerializedObject(spawner).FindProperty("m_Shove");
+            float standing = shove.FindPropertyRelative("InWaySecondsToShove").floatValue;
+            Assert.GreaterOrEqual(standing, 0.3f, "no shove for brushing past");
+            Assert.LessOrEqual(standing, 0.4f, "soon for one standing in the way");
+            Assert.Greater(shove.FindPropertyRelative("CrossingSpeed").floatValue, 0.2f);
+            Assert.LessOrEqual(shove.FindPropertyRelative("ShoveSeconds").floatValue, 0.2f);
+            Assert.Greater(shove.FindPropertyRelative("SidestepShare").floatValue, 0f, "stepping round stays, where there is room");
+        }
+        finally
+        {
+            EditorSceneManager.CloseScene(scene, true);
+        }
+    }
+
+    /// <summary>Feeds the tracker <paramref name="seconds"/> of blocked frames, the player walking; true if any frame said shove.</summary>
+    private bool Block(float seconds) => Run(true, false, seconds);
+
+    /// <summary>Blocked frames with the player staying in the way (standing, not crossing).</summary>
+    private bool Stand(float seconds) => Run(true, true, seconds);
+
+    private bool Free(float seconds) => Run(false, false, seconds);
+
+    private bool Run(bool blocked, bool standing, float seconds)
     {
         bool shove = false;
         for (float t = 0f; t < seconds - 1e-4f; t += Frame)
         {
             m_Now += Frame;
-            shove |= m_Tracker.Update(blocked, m_Now, m_Settings);
+            shove |= m_Tracker.Update(blocked, standing, m_Now, m_Settings);
         }
 
         return shove;

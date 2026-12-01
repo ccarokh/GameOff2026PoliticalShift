@@ -1159,6 +1159,158 @@ MonoBehaviour:
     m_Key: CreditsTeam02
     m_Metadata:
       m_Items: []
+  - m_Id: 6003780142768128
+    m_Key: CreditsTeam03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128256
+    m_Key: CreditsFonts03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128257
+    m_Key: CreditsFonts04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128258
+    m_Key: CreditsSounds02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128259
+    m_Key: CreditsTools02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128260
+    m_Key: CreditsLicencesHead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128261
+    m_Key: CreditsLicences01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128262
+    m_Key: CreditsLicences02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128263
+    m_Key: CreditsLicences03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6003780172128264
+    m_Key: CreditsLicences04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6008476072943616
+    m_Key: CreditsMusic02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6008476114886656
+    m_Key: CreditsMusic03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6008476114886657
+    m_Key: CreditsMusic04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6097553828880384
+    m_Key: CreditsFonts05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228102209536
+    m_Key: PauseClockStopped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228156735488
+    m_Key: PauseKicker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228156735489
+    m_Key: PauseTitleRed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228156735490
+    m_Key: PauseTitleWhite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228156735491
+    m_Key: PauseAsksFirst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6417228156735492
+    m_Key: PauseWarning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994321465344
+    m_Key: CharacterTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825472
+    m_Key: CharacterSkin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825473
+    m_Key: CharacterHair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825474
+    m_Key: CharacterHairColor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825475
+    m_Key: CharacterEyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825476
+    m_Key: CharacterBrows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825477
+    m_Key: CharacterNose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825478
+    m_Key: CharacterMouth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825479
+    m_Key: CharacterGlasses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825480
+    m_Key: CharacterHat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825481
+    m_Key: CharacterShirt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825482
+    m_Key: CharacterPants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825483
+    m_Key: CharacterHeight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825484
+    m_Key: CharacterWidth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825485
+    m_Key: CharacterNone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825486
+    m_Key: CharacterRandom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825487
+    m_Key: CharacterStart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6538994350825488
+    m_Key: CharacterHint
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

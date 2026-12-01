@@ -29,17 +29,17 @@ namespace PoliticalShift.Guard
         [Min(0f)]
         public float HesitateSeconds = 0.8f;
 
-        [Tooltip("How far (m) he walks towards a noise at most, counted from where he set off - then he stops and looks around.")]
+        [Tooltip("How far (m) he walks towards a noise at most, counted from where he set off - then he stops and looks around. 7 m (#3577, was 4): far enough to come and see.")]
         [Min(0f)]
-        public float WalkDistance = 4f;
+        public float WalkDistance = 7f;
 
-        [Tooltip("His pace towards the noise as a share of his normal walk: 0.4 = a cautious look, not a chase.")]
+        [Tooltip("His pace towards the noise as a share of his normal walk: 0.65 (#3577, was 0.4) = he means to see what it was, but it is not a chase.")]
         [Range(0.1f, 1f)]
-        public float WalkSpeedFactor = 0.4f;
+        public float WalkSpeedFactor = 0.65f;
 
-        [Tooltip("He stops at least this far (m) short of where the noise was.")]
+        [Tooltip("He stops at least this far (m) short of where the noise was. 0.75 m (#3577, was 1).")]
         [Min(0f)]
-        public float StopShort = 1f;
+        public float StopShort = 0.75f;
 
         [Tooltip("Seconds he looks around where he stopped, before he walks back to his post or his round.")]
         [Min(0f)]
@@ -468,7 +468,7 @@ namespace PoliticalShift.Guard
      * sees while he looks counts as always - an attack in his view is a chase (#3539).
      *
      * A guard that walks over (WalksToNoise - the supervisor; a guard on a post only if his
-     * post says so) then walks slowly towards it along the NavMesh, at most WalkDistance and
+     * post says so) then walks towards it along the NavMesh, below his own pace, at most WalkDistance and
      * never through a door (Doors.Door) - no other room, no closed door - and no closer than
      * StopShort; looks around there and walks back to where he set off, at his own pace. His
      * view goes with him, so whatever he sees on the way counts as always.

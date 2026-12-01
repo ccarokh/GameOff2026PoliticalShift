@@ -12,8 +12,9 @@ using UnityEngine;
  * the thresholds decide what that work costs him: a shove back while they are fresh, a fight
  * in the middle, and a runner near the end.
  *
- * The numbers here are the starting values of the ticket: 60 to 140 health, the hammer at 25
- * damage, 18 % fearful, 30 % of the rest stayers, push above 80 %, flight below 20 %.
+ * Since #3678 the scale is the damage TAKEN: under 30 % a shove (annoyed at a distance), from
+ * 30 % a fight, from 80 % a runner, at 100 % down - for every weapon. The numbers here: 60 to
+ * 140 health, the hammer at 16 damage, 18 % fearful, 30 % of the rest stayers.
  */
 public class BonkRulesTests
 {
@@ -75,12 +76,12 @@ public class BonkRulesTests
     }
 
     [Test]
-    public void TheBatTakes_ThreeBlowsForASmallVoter_AndSixForABigOne()
+    public void TheHammerTakes_FourBlowsForASmallVoter_AndNineForABigOne()
     {
-        // The feel the ticket asks for, in numbers: the same swing is twice the work on the
-        // biggest voter in the room as on the smallest.
-        Assert.AreEqual(3, Mathf.CeilToInt(MinHp / (float)BatDamage));
-        Assert.AreEqual(6, Mathf.CeilToInt(MaxHp / (float)BatDamage));
+        // The feel #3484 asks for, in numbers (#3678): the same swing is more than twice the
+        // work on the biggest voter in the room as on the smallest.
+        Assert.AreEqual(4, Mathf.CeilToInt(MinHp / (float)BatDamage));
+        Assert.AreEqual(9, Mathf.CeilToInt(MaxHp / (float)BatDamage));
     }
 
     #endregion
@@ -137,40 +138,43 @@ public class BonkRulesTests
     [Test]
     public void HardlyHurt_TheVoterShovesBackAndCarriesOn()
     {
-        Assert.AreEqual(HitReaction.Push, React(1f, VoterState.Waiting));
-        Assert.AreEqual(HitReaction.Push, React(0.9f, VoterState.WalkingToBooth));
-        Assert.AreEqual(HitReaction.Push, React(0.8f, VoterState.Voting), "the threshold itself still pushes");
+        Assert.AreEqual(HitReaction.Push, React(0f, VoterState.Waiting));
+        Assert.AreEqual(HitReaction.Push, React(0.1f, VoterState.WalkingToBooth));
+        Assert.AreEqual(HitReaction.Push, React(0.29f, VoterState.Voting), "just under 30 % still pushes");
     }
 
     [Test]
-    public void InTheMiddle_TheVoterFightsBack()
+    public void From30Percent_TheVoterFightsBack()
     {
-        Assert.AreEqual(HitReaction.FightBack, React(0.79f, VoterState.Waiting));
+        Assert.AreEqual(HitReaction.FightBack, React(0.3f, VoterState.Waiting), "the threshold itself fights");
+        Assert.AreEqual(HitReaction.FightBack, React(18f / 60f, VoterState.Waiting), "18 of 60, however the float rounds");
         Assert.AreEqual(HitReaction.FightBack, React(0.5f, VoterState.WalkingToBooth));
-        Assert.AreEqual(HitReaction.FightBack, React(0.2f, VoterState.Voting), "the flee threshold itself still fights");
+        Assert.AreEqual(HitReaction.FightBack, React(0.79f, VoterState.Voting), "just under 80 % still fights");
     }
 
     [Test]
-    public void NearTheEnd_TheVoterRuns_UnlessItIsAStayer()
+    public void From80Percent_TheVoterRuns_UnlessItIsAStayer()
     {
-        Assert.AreEqual(HitReaction.Flee, React(0.19f, VoterState.Waiting));
-        Assert.AreEqual(HitReaction.Flee, React(0.01f, VoterState.Fighting), "even out of a fight");
-        Assert.AreEqual(HitReaction.FightBack, React(0.19f, VoterState.Waiting, stayer: true));
-        Assert.AreEqual(HitReaction.CarryOn, React(0.01f, VoterState.Fighting, stayer: true), "a stayer fights on to the last point");
+        Assert.AreEqual(HitReaction.Flee, React(0.8f, VoterState.Waiting), "the threshold itself runs");
+        Assert.AreEqual(HitReaction.Flee, React(48f / 60f, VoterState.Waiting), "48 of 60, however the float rounds");
+        Assert.AreEqual(HitReaction.Flee, React(0.99f, VoterState.Fighting), "even out of a fight");
+        Assert.AreEqual(HitReaction.FightBack, React(0.8f, VoterState.Waiting, stayer: true));
+        Assert.AreEqual(HitReaction.CarryOn, React(0.99f, VoterState.Fighting, stayer: true), "a stayer fights on to the last point");
     }
 
     [Test]
-    public void NothingLeft_EverybodyGoesDown()
+    public void AllOfItTaken_EverybodyGoesDown()
     {
-        Assert.AreEqual(HitReaction.KnockOut, React(0f, VoterState.Waiting));
-        Assert.AreEqual(HitReaction.KnockOut, React(0f, VoterState.Fighting, stayer: true));
-        Assert.AreEqual(HitReaction.KnockOut, BonkRules.ReactionTo(VoterType.Fearful, 0f, VoterState.Fleeing, false));
+        Assert.AreEqual(HitReaction.KnockOut, React(1f, VoterState.Waiting));
+        Assert.AreEqual(HitReaction.KnockOut, React(1f, VoterState.Fighting, stayer: true));
+        Assert.AreEqual(HitReaction.KnockOut, BonkRules.ReactionTo(VoterType.Fearful, 1f, VoterState.Fleeing, false));
+        Assert.AreEqual(1f, BonkRules.Taken(64, 60), "more than all of it is all of it");
     }
 
     [Test]
     public void AFearfulVoter_RunsAtTheFirstHit_HoweverFreshItIs()
     {
-        Assert.AreEqual(HitReaction.Flee, BonkRules.ReactionTo(VoterType.Fearful, 0.99f, VoterState.Waiting, false));
+        Assert.AreEqual(HitReaction.Flee, BonkRules.ReactionTo(VoterType.Fearful, 0.01f, VoterState.Waiting, false));
         Assert.AreEqual(HitReaction.Flee, BonkRules.ReactionTo(VoterType.Fearful, 0.5f, VoterState.Voting, false));
         Assert.AreEqual(HitReaction.CarryOn, BonkRules.ReactionTo(VoterType.Fearful, 0.5f, VoterState.Fleeing, false),
             "already running: it just keeps running");
@@ -182,53 +186,53 @@ public class BonkRulesTests
         // No restarting a fight with every blow, and nobody stops running to shove back.
         Assert.AreEqual(HitReaction.CarryOn, React(0.5f, VoterState.Fighting));
         Assert.AreEqual(HitReaction.CarryOn, React(0.5f, VoterState.Fleeing));
-        Assert.AreEqual(HitReaction.CarryOn, React(0.95f, VoterState.Fighting), "a tap does not push somebody out of a fight");
-        Assert.AreEqual(HitReaction.CarryOn, React(0.95f, VoterState.Fleeing));
+        Assert.AreEqual(HitReaction.CarryOn, React(0.05f, VoterState.Fighting), "a tap does not push somebody out of a fight");
+        Assert.AreEqual(HitReaction.CarryOn, React(0.05f, VoterState.Fleeing));
     }
 
     [TestCase(VoterType.Normal)]
     [TestCase(VoterType.Fearful)]
     public void KnockedOut_IgnoresHits(VoterType type)
     {
-        Assert.AreEqual(HitReaction.Ignored, BonkRules.ReactionTo(type, 0f, VoterState.KnockedOut, false));
+        Assert.AreEqual(HitReaction.Ignored, BonkRules.ReactionTo(type, 1f, VoterState.KnockedOut, false));
         Assert.AreEqual(HitReaction.Ignored, BonkRules.ReactionTo(type, 0.5f, VoterState.KnockedOut, true));
     }
 
     [Test]
     public void TheThresholds_AreAdjustable()
     {
-        // Pushing switched off (the threshold at full health, which no hit leaves behind):
-        // the first hit already starts a fight.
-        Assert.AreEqual(HitReaction.FightBack, BonkRules.ReactionTo(VoterType.Normal, 0.99f, VoterState.Waiting, false, 1f, 0.2f));
-        Assert.AreEqual(HitReaction.Push, BonkRules.ReactionTo(VoterType.Normal, 1f, VoterState.Waiting, false, 5f, 0.2f),
+        // Pushing switched off (a fight from nothing taken): the first hit already starts a fight.
+        Assert.AreEqual(HitReaction.FightBack, BonkRules.ReactionTo(VoterType.Normal, 0.01f, VoterState.Waiting, false, 0f, 0.8f));
+        Assert.AreEqual(HitReaction.FightBack, BonkRules.ReactionTo(VoterType.Normal, 0.01f, VoterState.Waiting, false, -5f, 0.8f),
             "a threshold out of range is clamped, it does not invert the rule");
 
-        // Flight switched off: nobody runs, they fight down to the floor.
-        Assert.AreEqual(HitReaction.FightBack, BonkRules.ReactionTo(VoterType.Normal, 0.05f, VoterState.Waiting, false, 0.8f, 0f));
+        // Flight switched off (from all of it taken, which is the knock-out): they fight down to the floor.
+        Assert.AreEqual(HitReaction.FightBack, BonkRules.ReactionTo(VoterType.Normal, 0.95f, VoterState.Waiting, false, 0.3f, 1f));
     }
 
     [Test]
     public void TheWholeWayDown_WithTheBat()
     {
-        // A big voter, hit with the hammer over and over: push, fight, fight, fight, run, down.
+        // A big voter, hit with the hammer over and over (#3678): push, push, fight from 30 %,
+        // fighting on, runs from 80 %, keeps running, down at 100 %.
         var expected = new[]
         {
-            HitReaction.Push, HitReaction.FightBack, HitReaction.CarryOn, HitReaction.CarryOn,
-            HitReaction.Flee, HitReaction.KnockOut,
+            HitReaction.Push, HitReaction.Push, HitReaction.FightBack, HitReaction.CarryOn, HitReaction.CarryOn,
+            HitReaction.CarryOn, HitReaction.Flee, HitReaction.CarryOn, HitReaction.KnockOut,
         };
 
-        int hp = MaxHp;
+        int taken = 0;
         VoterState state = VoterState.Waiting;
         for (int i = 0; i < expected.Length; i++)
         {
-            hp = Mathf.Max(0, hp - BatDamage);
-            HitReaction reaction = BonkRules.ReactionTo(VoterType.Normal, hp / (float)MaxHp, state, false);
+            taken = Mathf.Min(MaxHp, taken + BatDamage);
+            HitReaction reaction = BonkRules.ReactionTo(VoterType.Normal, BonkRules.Taken(taken, MaxHp), state, false);
 
-            Assert.AreEqual(expected[i], reaction, $"hit {i + 1}, {hp} left");
+            Assert.AreEqual(expected[i], reaction, $"hit {i + 1}, {taken} taken");
             state = StateAfter(state, reaction);
         }
 
-        Assert.AreEqual(0, hp, "six blows and the biggest voter in the room is down");
+        Assert.AreEqual(MaxHp, taken, "nine blows and the biggest voter in the room is down");
     }
 
     #endregion
@@ -246,9 +250,9 @@ public class BonkRulesTests
         Assert.IsFalse(BonkRules.CanSwing(true, true, false, false, false, false, 0.49f, 0.5f), "cooldown");
     }
 
-    private static HitReaction React(float remaining, VoterState state, bool stayer = false)
+    private static HitReaction React(float taken, VoterState state, bool stayer = false)
     {
-        return BonkRules.ReactionTo(VoterType.Normal, remaining, state, stayer);
+        return BonkRules.ReactionTo(VoterType.Normal, taken, state, stayer);
     }
 
     /// <summary>What the voter is doing after <paramref name="reaction"/> - as VoterNpc applies it.</summary>

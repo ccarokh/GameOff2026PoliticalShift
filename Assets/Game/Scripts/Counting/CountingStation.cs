@@ -13,7 +13,14 @@ namespace PoliticalShift.Counting
      */
     public abstract class CountingStation : Interactable
     {
+        [Tooltip("#3691: the yellow arrow over the station (a HintArrow), shown while the station is where the player has to go next (ShowsArrow). Empty = no arrow.")]
+        [SerializeField]
+        private GameObject m_Arrow;
+
         protected static CountingCentre Centre => CountingCentre.Instance;
+
+        /// <summary>The arrow is up (for tests and probes).</summary>
+        public bool ArrowShown => m_Arrow != null && m_Arrow.activeSelf;
 
         /// <summary>The text of <paramref name="key"/> from the "Hud" table; empty while it loads.</summary>
         protected static string T(string key, params object[] args)
@@ -41,6 +48,25 @@ namespace PoliticalShift.Counting
         {
             Button = InteractionButton.Use;
         }
+
+        /// <summary>The arrow follows ShowsArrow, at night only - by day there is nowhere to go here.</summary>
+        protected virtual void Update()
+        {
+            if (m_Arrow == null)
+            {
+                return;
+            }
+
+            GameManager manager = GameManager.Instance;
+            bool show = IsNight && !manager.IsPaused && ShowsArrow(CarrierOf(LocalPlayer));
+            if (m_Arrow.activeSelf != show)
+            {
+                m_Arrow.SetActive(show);
+            }
+        }
+
+        /// <summary>This station is where the player has to go next (#3691): its arrow shows. None by default.</summary>
+        protected virtual bool ShowsArrow(UrnCarrier carrier) => false;
 
         /// <summary>Pressing E does something now.</summary>
         protected abstract bool CanUse(UrnCarrier carrier);

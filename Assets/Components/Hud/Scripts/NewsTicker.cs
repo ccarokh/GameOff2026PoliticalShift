@@ -8,6 +8,12 @@ namespace Hud
      * gap (two copies one after the other). SetContent replaces the line and starts it
      * from the beginning. Scrolls in real time while Running.
      *
+     * The line's width depends on the scale of its canvas: text is laid out in whole pixels at
+     * the font size times the scale, so the same line is a few percent wider or narrower once
+     * the window changes size (dragged, full screen in the browser on or off). Measured only
+     * once, the second copy then sat inside the first or left a gap (#3647). The ticker measures
+     * again whenever its canvas scales differently (Refit) and keeps its place in the line.
+     *
      * Build it on a RectTransform that is the visible window; it masks its content.
      */
     [RequireComponent(typeof(RectTransform))]
@@ -18,6 +24,9 @@ namespace Hud
         private Text m_Second;
         private float m_X;
         private float m_Width;
+
+        // The scale of the canvas the line was measured at (Refit).
+        private float m_MeasuredScale;
 
         /// <summary>Scroll speed in canvas units per second.</summary>
         public float Speed { get; set; } = 115f;
@@ -48,15 +57,34 @@ namespace Hud
 
             m_First.text = line;
             m_Second.text = line;
-            m_Width = Mathf.Max(1f, m_First.preferredWidth);
-            Size(m_First, 0f);
-            Size(m_Second, m_Width);
+            Measure();
             m_X = 0f;
             m_Track.anchoredPosition = new Vector2(m_X, 0f);
         }
 
-        private void Update()
+        /// <summary>
+        /// Measures the line again if its canvas now scales differently than when it was measured
+        /// (#3647), and puts the second copy right behind the first again. The ticker stays at the
+        /// same place in the line. Runs every frame; nothing happens while the scale is the same.
+        /// </summary>
+        public void Refit()
         {
+            if (m_First == null || m_Width <= 0f || Mathf.Approximately(CanvasScale(), m_MeasuredScale))
+            {
+                return;
+            }
+
+            float before = m_Width;
+            Measure();
+            m_X *= m_Width / before;
+            m_Track.anchoredPosition = new Vector2(m_X, 0f);
+        }
+
+        private void LateUpdate()
+        {
+            // After the canvas scaler has set the scale of this frame (in its Update).
+            Refit();
+
             if (!Running || m_Track == null || m_Width <= 1f)
             {
                 return;
@@ -69,6 +97,21 @@ namespace Hud
             }
 
             m_Track.anchoredPosition = new Vector2(m_X, 0f);
+        }
+
+        /// <summary>The line's width at the scale its canvas has now; the copies sized and placed end to end.</summary>
+        private void Measure()
+        {
+            m_MeasuredScale = CanvasScale();
+            m_Width = Mathf.Max(1f, m_First.preferredWidth);
+            Size(m_First, 0f);
+            Size(m_Second, m_Width);
+        }
+
+        private float CanvasScale()
+        {
+            Canvas canvas = m_First != null ? m_First.canvas : null;
+            return canvas != null ? canvas.scaleFactor : 1f;
         }
 
         private Text MakeCopy(string name, Font font, int fontSize, Color color)

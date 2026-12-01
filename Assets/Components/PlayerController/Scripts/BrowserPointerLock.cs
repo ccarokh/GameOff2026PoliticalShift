@@ -37,6 +37,9 @@ namespace Player
         private static extern int BrowserPointerLock_IsLocked();
 
         [DllImport("__Internal")]
+        private static extern void BrowserPointerLock_Request();
+
+        [DllImport("__Internal")]
         private static extern void BrowserPointerLock_Exit();
 
         public static bool IsAvailable => true;
@@ -48,6 +51,8 @@ namespace Player
         private static int BrowserPointerLock_TakeRequest() => 0;
 
         private static int BrowserPointerLock_IsLocked() => 0;
+
+        private static void BrowserPointerLock_Request() { }
 
         private static void BrowserPointerLock_Exit() { }
 
@@ -77,6 +82,13 @@ namespace Player
 
         /// <summary>Whether an armed click / Enter asked for the lock since the last call. Clears it.</summary>
         public static bool TakeRequest() => BrowserPointerLock_TakeRequest() != 0;
+
+        /// <summary>
+        /// Asks the browser for the lock right now, outside a user input (#3696). Granted when
+        /// the game itself let go before (e.g. for a mini game); otherwise the browser refuses
+        /// quietly and the next click takes it (armed). Does nothing outside the browser.
+        /// </summary>
+        public static void Request() => BrowserPointerLock_Request();
 
         /// <summary>Gives the pointer back, e.g. when the armed click did not press the button after all.</summary>
         public static void Release() => BrowserPointerLock_Exit();

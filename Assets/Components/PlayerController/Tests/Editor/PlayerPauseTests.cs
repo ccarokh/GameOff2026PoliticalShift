@@ -5,7 +5,7 @@ namespace Player.Tests
 {
     /**
      * EditMode tests for the pause input of PlayerController: the bindings of the
-     * pause action and when a pause may be requested.
+     * pause action, when a pause may be requested and when the player may act.
      */
     public class PlayerPauseTests
     {
@@ -34,6 +34,16 @@ namespace Player.Tests
             Assert.IsFalse(PlayerController.CanRequestPause(true, false));
             Assert.IsFalse(PlayerController.CanRequestPause(false, true));
             Assert.IsFalse(PlayerController.CanRequestPause(true, true));
+        }
+
+        [Test]
+        public void CanAct_OnlyWithInputAndRunningTime()
+        {
+            Assert.IsTrue(PlayerController.CanAct(true, 1f));
+            Assert.IsTrue(PlayerController.CanAct(true, 3f), "sped up while sitting");
+            Assert.IsFalse(PlayerController.CanAct(true, 0f), "a card holds the time - the view must not turn (#3639)");
+            Assert.IsFalse(PlayerController.CanAct(false, 1f));
+            Assert.IsFalse(PlayerController.CanAct(false, 0f));
         }
     }
 }

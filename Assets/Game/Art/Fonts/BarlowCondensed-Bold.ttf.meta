@@ -10,7 +10,9 @@ TrueTypeFontImporter:
   includeFontData: 1
   fontNames:
   - Barlow Condensed
-  fallbackFontReferences: []
+  - Political Shift Symbols
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: bbbfbff55c55c614580018c38ce51924, type: 3}
   customCharacters: 
   fontRenderingMode: 0
   ascentCalculationMode: 1

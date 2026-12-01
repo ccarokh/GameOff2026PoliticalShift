@@ -197,7 +197,7 @@ namespace PoliticalShift.Tools
                 if (m_ShotByPlayer)
                 {
                     PlayerCamera eye = ((PlayerController)m_Shooter).Camera;
-                    PlayerWeapons.ReportAttack(voter, reaction, eye != null ? eye.transform.position : from);
+                    PlayerWeapons.ReportAttack(voter, reaction, eye != null ? eye.transform.position : from, PlayerAttack.Dart);
                 }
             }
 

@@ -69,6 +69,24 @@ var BrowserPointerLockPlugin = {
         return canvas && document.pointerLockElement === canvas ? 1 : 0;
     },
 
+    // The game takes the pointer back by itself (#3696), e.g. after a mini game that freed it.
+    // Outside a user input the browser grants this only when the page itself let go with
+    // exitPointerLock() - otherwise it refuses, quietly here, and the game shows "click to play".
+    BrowserPointerLock_Request: function () {
+        var canvas = Module['canvas'];
+        if (!canvas || !canvas.requestPointerLock || document.pointerLockElement === canvas) {
+            return;
+        }
+
+        try {
+            var result = canvas.requestPointerLock();
+            if (result && typeof result.catch === 'function') {
+                result.catch(function () {});
+            }
+        } catch (e) {
+        }
+    },
+
     BrowserPointerLock_Exit: function () {
         if (document.pointerLockElement && document.exitPointerLock) {
             document.exitPointerLock();

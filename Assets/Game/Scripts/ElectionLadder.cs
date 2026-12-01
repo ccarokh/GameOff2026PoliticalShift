@@ -105,7 +105,7 @@ namespace PoliticalShift
      *
      * Every election brings its own opening hours, its own prize, its own head start for
      * the opponent and its own ballots (Stage, ElectionStage); the asset in
-     * Assets/Game/Settings holds them, the GameManager reads them (GameManager.Ladder,
+     * Assets/Config/Game holds them, the GameManager reads them (GameManager.Ladder,
      * GameManager.Stage). The factors the head start adapts with over the campaign live
      * here as well - no balancing value belongs in code.
      */

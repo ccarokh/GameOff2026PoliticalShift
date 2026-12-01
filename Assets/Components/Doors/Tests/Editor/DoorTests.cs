@@ -72,4 +72,16 @@ public class DoorTests
             Object.DestroyImmediate(go);
         }
     }
+
+    // #3593: the handle as it starts to open, the latch once it has fallen shut - nothing in between.
+    [Test]
+    public void SwingSound_AtTheStartOfOpening_AndOnceShut()
+    {
+        Assert.AreEqual(true, Door.SwingSound(0f, 0.05f), "starts to open");
+        Assert.AreEqual(false, Door.SwingSound(0.03f, 0f), "has fallen shut");
+        Assert.IsNull(Door.SwingSound(0.3f, 0.4f), "opening on");
+        Assert.IsNull(Door.SwingSound(0.6f, 0.5f), "closing on");
+        Assert.IsNull(Door.SwingSound(0f, 0f), "stays shut");
+        Assert.IsNull(Door.SwingSound(1f, 1f), "stays open");
+    }
 }

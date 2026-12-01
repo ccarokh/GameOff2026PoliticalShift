@@ -21,7 +21,8 @@ using UnityEngine.UI;
  *
  * The player has no body - he only exists in this mirror: a CharacterAppearance on
  * the MirrorOnly layer follows him with its eyes on the player camera (scaled to
- * the camera height, turned with his yaw), wearing the current outfit. The player
+ * the camera height, turned with his yaw) - his own character from the editor (#3666),
+ * in the current costume: a costume changes the clothes and the headwear only. The player
  * camera doesn't render that layer, the mirror camera does.
  *
  * The mirror camera in turn leaves out the first-person layer (ToolModels.FirstPersonLayer,
@@ -36,7 +37,10 @@ using UnityEngine.UI;
  * (unlit, U flipped) on the reflection quad. It sits at the player camera mirrored
  * on the mirror plane and looks straight through the mirror; its off-axis frustum
  * passes exactly through the edges of the quad, and an oblique near plane on the
- * mirror plane keeps the wall and everything behind it out of the picture. It only
+ * mirror plane keeps the wall and everything behind it out of the picture. The mirror
+ * camera never draws the reflection quad itself (#3694): it would read the texture it
+ * renders into, a feedback loop WebGL rejects (GL_INVALID_OPERATION) - the near plane
+ * only drops its pixels, the draw call still goes out. It only
  * renders while the mirror is in the player's view and close enough. No planar
  * reflection package, so it runs in WebGL as well.
  */
@@ -88,6 +92,11 @@ public class DressingMirror : Interactable
     [Header("Figure")]
     [SerializeField]
     private CharacterPartCatalog m_Catalog;
+
+    [Header("Guide")]
+    [Tooltip("#3692: the yellow arrow over the mirror (a HintArrow), shown while the day guide sends the player to change clothes (DayGuide.AtMirror). Empty = no arrow.")]
+    [SerializeField]
+    private GameObject m_Arrow;
 
     [Header("Texts")]
     [Tooltip("Shows costumes left / total: 3/3 at the start, 0/3 = none left. Since #3627 the number on the sign over the mirror, under the word COSTUMES (a LocalizedLabels on the sign).")]
@@ -164,7 +173,14 @@ public class DressingMirror : Interactable
     protected override void OnInteractionStarted(PlayerController player)
     {
         DisguiseState disguise = m_Disguise;
-        player.FadeThroughBlack(() => disguise.TryWearNext());
+        player.FadeThroughBlack(() =>
+        {
+            // The day guide (#3692) has taught the mirror: no more "change clothes at the mirror".
+            if (disguise.TryWearNext())
+            {
+                PoliticalShift.Savegame.SeenCards.MarkSeen(PoliticalShift.Shifts.DayGuide.MirrorLearntKey);
+            }
+        });
     }
 
     #endregion
@@ -185,6 +201,9 @@ public class DressingMirror : Interactable
         {
             m_NoOutfitsReason.StringChanged += OnNoOutfitsReasonChanged;
         }
+
+        RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
+        RenderPipelineManager.endCameraRendering += OnEndCameraRendering;
     }
 
     protected override void OnDisable()
@@ -192,6 +211,13 @@ public class DressingMirror : Interactable
         if (m_NoOutfitsReason != null)
         {
             m_NoOutfitsReason.StringChanged -= OnNoOutfitsReasonChanged;
+        }
+
+        RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
+        RenderPipelineManager.endCameraRendering -= OnEndCameraRendering;
+        if (m_Reflection != null)
+        {
+            m_Reflection.forceRenderingOff = false;
         }
 
         if (m_MirrorCamera != null)
@@ -273,6 +299,13 @@ public class DressingMirror : Interactable
 
         UpdateFog();
 
+        // The day guide (#3692): the arrow hangs while the yellow line sends the player here.
+        bool arrow = PoliticalShift.Shifts.DayGuide.AtMirror(PoliticalShift.Shifts.PunchClock.Guide);
+        if (m_Arrow != null && m_Arrow.activeSelf != arrow)
+        {
+            m_Arrow.SetActive(arrow);
+        }
+
         bool render = view != null && ShouldRender(view);
         if (m_MirrorCamera != null)
         {
@@ -288,6 +321,24 @@ public class DressingMirror : Interactable
     #endregion
 
     #region Private Methods
+
+    /// <summary>Takes the reflection quad out of the mirror camera's picture (#3694) - before culling, so no draw call reads the texture being rendered.</summary>
+    private void OnBeginCameraRendering(ScriptableRenderContext context, Camera camera)
+    {
+        if (camera == m_MirrorCamera && m_MirrorCamera != null && m_Reflection != null)
+        {
+            m_Reflection.forceRenderingOff = true;
+        }
+    }
+
+    /// <summary>Shows the reflection quad again for every other camera.</summary>
+    private void OnEndCameraRendering(ScriptableRenderContext context, Camera camera)
+    {
+        if (camera == m_MirrorCamera && m_MirrorCamera != null && m_Reflection != null)
+        {
+            m_Reflection.forceRenderingOff = false;
+        }
+    }
 
     private void CreateMirrorCamera()
     {
@@ -326,7 +377,7 @@ public class DressingMirror : Interactable
         // Not below the mirror: it walks with the player.
         var figureObject = new GameObject("MirrorFigure");
         m_Figure = figureObject.AddComponent<CharacterAppearance>();
-        m_Figure.Initialize(m_Catalog, SeedOf(DisguiseState.OwnClothes));
+        m_Figure.Initialize(m_Catalog, 0);
         m_FigureWeapons = new MirrorFigureWeapons(m_Figure, m_MirrorLayerIndex);
     }
 
@@ -353,25 +404,13 @@ public class DressingMirror : Interactable
 
         if (m_Figure != null)
         {
-            int seed = SeedOf(outfit);
-            m_Figure.Generate(seed);
+            // The player's own character (#3666), in the costume - or in the clothes from the editor.
+            m_Figure.Apply(PlayerCharacter.LookOf(m_Catalog, outfit));
             m_Figure.BuildAvatar();
             PrepareFigure();
             MeasureFigureEyes();
             m_FigureWeapons?.Rebuild(FigureVisual());
         }
-    }
-
-    /// <summary>The look of <paramref name="outfit"/>: today's plain own clothes (#3557) or the costume's.</summary>
-    private int SeedOf(int outfit)
-    {
-        GameManager manager = GameManager.Instance;
-        if (manager == null)
-        {
-            return 0;
-        }
-
-        return outfit == DisguiseState.OwnClothes ? manager.GetOwnClothesSeed(m_Catalog) : manager.GetOutfitSeed(outfit);
     }
 
     /// <summary>A soft noise texture for the mist (made at runtime - no asset to import).</summary>

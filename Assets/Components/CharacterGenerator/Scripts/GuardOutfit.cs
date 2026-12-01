@@ -63,6 +63,16 @@ namespace PoliticalShift.Characters
             m_Belt = belt;
         }
 
+        /// <summary>
+        /// For code that creates another guard in the same uniform and gear as <paramref name="model"/>
+        /// (#3652), with the face of <paramref name="seed"/>: before Build.
+        /// </summary>
+        public void Initialize(GuardOutfit model, int seed)
+        {
+            CharacterPartCatalog catalog = model.m_Catalog != null ? model.m_Catalog : model.GetComponent<CharacterAppearance>().Catalog;
+            Initialize(catalog, seed, model.m_Cap, model.m_Badge, model.m_Radio, model.m_Belt);
+        }
+
         /// <summary>Builds the guard (again): the figure in uniform, then the gear on its bones.</summary>
         public void Build()
         {

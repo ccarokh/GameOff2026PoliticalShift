@@ -86,6 +86,15 @@ namespace PoliticalShift.Hud
             return Holds(host, key) && !IsCovered(paused) && frame != m_ChangedFrame;
         }
 
+        /// <summary>
+        /// A card is open, or one was closed this very frame (#3691): a table that takes Space must
+        /// not take it now - the press belongs to the card.
+        /// </summary>
+        public bool IsBusy(int frame)
+        {
+            return !IsFree || frame == m_ChangedFrame;
+        }
+
         /// <summary><paramref name="cover"/> lies over the cards from now on (a shift screen).</summary>
         public void Cover(Object cover, int frame)
         {
@@ -122,6 +131,9 @@ namespace PoliticalShift.Hud
         public static bool CanConfirm(Object host, string key) => s_State.CanConfirm(host, key, Time.frameCount, Paused);
 
         public static void Cover(Object cover) => s_State.Cover(cover, Time.frameCount);
+
+        /// <summary>A card is open or was closed this frame (CardSlotState.IsBusy).</summary>
+        public static bool IsBusy => s_State.IsBusy(Time.frameCount);
 
         public static void Uncover(Object cover) => s_State.Uncover(cover, Time.frameCount);
     }

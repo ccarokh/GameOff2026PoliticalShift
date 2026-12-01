@@ -15,7 +15,7 @@ namespace PoliticalShift.Tools
      * The parts hang from the weapon's pivot (they show and hide with it) on the first-person
      * layer of the model: the mirror doesn't show them - the figure in the mirror holds the
      * weapon with its own hand (MirrorFigureWeapons). Laid every frame after the pivot moved
-     * (Lay); the colours follow the look the player wears (PlayerFists.LookSeed), anew after
+     * (Lay); the colours follow the look the player wears (PlayerCharacter.CurrentLook, #3666), anew after
      * every change of clothes.
      */
     public class WeaponHand
@@ -119,7 +119,7 @@ namespace PoliticalShift.Tools
             if (catalog == null || catalog.PaletteMaterial == null)
                 return;
 
-            CharacterGenome genome = CharacterGenome.Generate(catalog, PlayerFists.LookSeed(catalog));
+            CharacterGenome genome = PlayerCharacter.CurrentLook(catalog);
             (PaletteColor sleeve, PaletteColor hand) = SleeveParts.ColoursOf(genome, catalog);
             Material material = catalog.PaletteMaterial;
             m_Ball = SleeveParts.AddPart(m_Pivot, "Hand", PrimitiveType.Sphere, hand, Vector3.one * PlayerFistBody.FistDiameter, material, m_Meshes);

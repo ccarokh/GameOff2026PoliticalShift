@@ -27,11 +27,12 @@ namespace PoliticalShift.Hud
      * glance:
      * - one line under the lane always says what to do now, with what a fake is worth
      *   (+1 / +2), and the lead if the rest were counted like this;
-     * - labels sit right on the table: the key and the name on each pile (A opponent,
-     *   S invalid with its limit, D your pile) and the box, plus the count on each pile;
-     *   the ones the line talks about light up;
-     * - under the ballot what it counts for (and why it is invalid); at the mouse what a
-     *   cross there would do, or how to rub ink out;
+     * - labels sit right on the table: the key and the name under each pile (A opponent,
+     *   S invalid, D your pile, #3691) and the box, plus the count on each pile; the ones the
+     *   line talks about light up;
+     * - over the middle tray what the ballot counts for (and why it is invalid) - under the
+     *   ballot it covered a third name (#3691); at the mouse what a cross there would do, or
+     *   how to rub ink out;
      * - on the right the record: the piles, the invalid ones against the limit, how many
      *   ballots are left and Sign [Space] (#3632). It carries one more line once the player owns the
      *   ballot printer (#3631): how many ready-made ballots are in his pocket, or that it is empty
@@ -100,17 +101,12 @@ namespace PoliticalShift.Hud
         private Func<bool> m_CanShowWalking;
         private CountingTable m_Table;
         private float m_SignedAt = -10f;
-        private int m_SignedSwing;
 
-        // The verdict on one of the player's own doings (#3582), shown on the same stamp. It
+        // The verdict on one of the player's own doings (#3582) goes on the same stamp. It
         // needs its own vessel at the table: the popup card lives in the walking HUD, which
         // fades out the moment the camera focuses (ElectionHud.CanShow), so a card would be
         // invisible in exactly the place where the warning key matters most.
-        private float m_ReportAt = -10f;
-        private string m_ReportTitleKey;
-        private string m_ReportSubKey;
-        private object[] m_ReportArgs;
-        private bool m_ReportGood;
+        private bool m_StampIsReport;
         private bool m_IntroOpen;
 
         /// <summary>The table card's moment has come, but another card holds the slot (#3621).</summary>
@@ -182,10 +178,8 @@ namespace PoliticalShift.Hud
 
         /// <summary>Signed boxes this level, counted until the key hints are marked as learnt.</summary>
         private int m_SignedCount;
-        private GameObject m_Signed;
-        private Text m_SignedTitle;
-        private Text m_SignedSub;
-        private Image m_SignedFrame;
+        /// <summary>SIGNED, WARNED and EXPOSED (#3641: the HudStamp the reports share).</summary>
+        private HudStamp m_Stamp;
         private GameObject m_Intro;
         private Text m_IntroTitle;
         private readonly Text[] m_IntroHeads = new Text[IntroRows];
@@ -231,6 +225,10 @@ namespace PoliticalShift.Hud
         {
             m_Table = table;
             m_SignedAt = -10f;
+            if (!m_StampIsReport)
+            {
+                m_Stamp.Hide();
+            }
             for (int i = 0; i < 3; i++)
             {
                 m_LastPile[i] = 0;
@@ -253,8 +251,12 @@ namespace PoliticalShift.Hud
         /// </summary>
         public void ShowSigned(int swing)
         {
-            m_SignedSwing = swing;
             m_SignedAt = Time.unscaledTime;
+            m_StampIsReport = false;
+            Color color = swing > 0 ? HudColors.GreenText : swing < 0 ? HudColors.RedText : Color.white;
+            string sub = swing > 0 ? m_Texts.Get("ct_signed_gain", swing)
+                : swing < 0 ? m_Texts.Get("ct_signed_loss", swing) : m_Texts.Get("ct_signed_honest");
+            m_Stamp.Show(color, m_Texts.Get("ct_signed"), sub, SignedSeconds);
 
             // Two rows of key hints stood at the bottom of every night of the whole campaign. After the
             // third signed box the player knows them; they are remembered as learnt and stay away (#3542).
@@ -276,11 +278,8 @@ namespace PoliticalShift.Hud
         /// </summary>
         public void ShowReport(bool good, string titleKey, string subKey, params object[] args)
         {
-            m_ReportGood = good;
-            m_ReportTitleKey = titleKey;
-            m_ReportSubKey = subKey;
-            m_ReportArgs = args;
-            m_ReportAt = Time.unscaledTime;
+            m_StampIsReport = true;
+            m_Stamp.Show(good ? HudColors.GreenText : HudColors.RedText, m_Texts.Get(titleKey), m_Texts.Get(subKey, args), ReportSeconds);
         }
 
         public void End()
@@ -296,8 +295,7 @@ namespace PoliticalShift.Hud
             CardSlot.Release(this, IntroCard);
             HoldTime(m_NightOpen);
             m_SignedAt = -10f;
-            m_ReportAt = -10f;
-            m_Signed.SetActive(false);
+            m_Stamp.Hide();
             m_Intro.SetActive(false);
         }
 
@@ -336,8 +334,7 @@ namespace PoliticalShift.Hud
             GameManager manager = GameManager.Instance;
             bool night = centre != null && centre.IsNight && manager != null && !manager.IsElectionOver && !manager.IsPaused;
             bool signing = Time.unscaledTime - m_SignedAt < SignedSeconds;
-            bool reporting = Time.unscaledTime - m_ReportAt < ReportSeconds && m_ReportAt > m_SignedAt;
-            bool stamping = signing || reporting;
+            bool stamping = m_Stamp.IsUp;
             bool atTable = night && m_Table != null && (m_Table.IsInSession || stamping);
             bool walking = night && m_Table == null && m_CanShowWalking != null && m_CanShowWalking();
             float dt = Time.unscaledDeltaTime;
@@ -347,7 +344,7 @@ namespace PoliticalShift.Hud
             m_TableGroup.alpha = Mathf.MoveTowards(m_TableGroup.alpha, atTable ? 1f : 0f, fade);
 
             // Stamp and table card only while at the table (RefreshTable no longer runs after it).
-            m_Signed.SetActive(atTable && stamping);
+            m_Stamp.Tick(atTable);
             m_Intro.SetActive(atTable && m_IntroOpen);
 
             // The table's card, the first time, once no other card holds the slot (#3621).
@@ -423,7 +420,8 @@ namespace PoliticalShift.Hud
 
             // The boxes still waiting used to be a chip floating in the middle of the screen, on the
             // very same coordinates as the catch warning. It is a line of the score bug now (#3542).
-            BuildSigned(root);
+            // Where SIGNED always stood, a little over the middle (#3641: now a HudStamp).
+            m_Stamp = HudStamp.Create("Signed", root, Heavy, Bold, new Vector2(0f, 40f));
             BuildIntro(root);
             BuildNight(root);
             BuildWarnCard(root);
@@ -671,23 +669,6 @@ namespace PoliticalShift.Hud
             return label;
         }
 
-        private void BuildSigned(Transform root)
-        {
-            RectTransform rect = HudUi.Rect("Signed", root);
-            HudUi.Place(rect, new Vector2(0.5f, 0.5f), new Vector2(0f, 40f), new Vector2(640f, 170f));
-            rect.localRotation = Quaternion.Euler(0f, 0f, 5f);
-            Image box = HudUi.Image("Box", rect, new Color(0f, 0f, 0f, 0.7f));
-            HudUi.Fill(box.rectTransform);
-            m_SignedFrame = HudUi.Image("Frame", rect, HudColors.GreenText, HudUi.Frame);
-            HudUi.Fill(m_SignedFrame.rectTransform);
-            m_SignedTitle = HudUi.Text("Title", rect, Heavy, 70, HudColors.GreenText, TextAnchor.MiddleCenter);
-            HudUi.Place(m_SignedTitle.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -14f), new Vector2(620f, 86f));
-            m_SignedSub = HudUi.Text("Sub", rect, Bold, 32, Color.white, TextAnchor.MiddleCenter);
-            HudUi.Place(m_SignedSub.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 18f), new Vector2(620f, 44f));
-            m_Signed = rect.gameObject;
-            m_Signed.SetActive(false);
-        }
-
         private GameObject BuildCard(Transform root, string name, int rows, Color[] colors, Text[] heads, Text[] lines, out Text title, out HoldButton go)
         {
             Image shade = HudUi.Image(name, root, new Color(0.03f, 0.04f, 0.05f, 0.82f));
@@ -883,28 +864,9 @@ namespace PoliticalShift.Hud
             CountingMiniGameController game = m_Table.MiniGame;
             Urn urn = m_Table.CurrentUrn;
             CountingBatch batch = game.Batch;
-            game.InputBlocked = m_IntroOpen || m_IntroDue || signing;
-
-            // The stamp: the verdict on a warning or a catch (#3582) when one came in after the
-            // last signature, otherwise the one after signing.
-            if (Time.unscaledTime - m_ReportAt < ReportSeconds && m_ReportAt > m_SignedAt)
-            {
-                float p = Mathf.Clamp01((Time.unscaledTime - m_ReportAt) / 0.22f);
-                m_Signed.transform.localScale = Vector3.one * Mathf.Lerp(2f, 1f, p);
-                m_SignedTitle.color = m_SignedFrame.color = m_ReportGood ? HudColors.GreenText : HudColors.RedText;
-                m_SignedTitle.text = m_Texts.Get(m_ReportTitleKey);
-                m_SignedSub.text = m_Texts.Get(m_ReportSubKey, m_ReportArgs);
-            }
-            else if (signing)
-            {
-                float p = Mathf.Clamp01((Time.unscaledTime - m_SignedAt) / 0.22f);
-                m_Signed.transform.localScale = Vector3.one * Mathf.Lerp(2f, 1f, p);
-                Color col = m_SignedSwing > 0 ? HudColors.GreenText : m_SignedSwing < 0 ? HudColors.RedText : Color.white;
-                m_SignedTitle.color = m_SignedFrame.color = col;
-                m_SignedTitle.text = m_Texts.Get("ct_signed");
-                m_SignedSub.text = m_SignedSwing > 0 ? m_Texts.Get("ct_signed_gain", m_SignedSwing)
-                    : m_SignedSwing < 0 ? m_Texts.Get("ct_signed_loss", m_SignedSwing) : m_Texts.Get("ct_signed_honest");
-            }
+            // Every card of the game, not only this table's (#3691: the forger's card opens at the
+            // table too) - the Space that closes a card must not sign the box underneath.
+            game.InputBlocked = m_IntroOpen || m_IntroDue || signing || CardSlot.IsBusy;
 
             // The explanation card, the first time: held left mouse button or Space closes it.
             if (m_IntroOpen)
@@ -964,7 +926,7 @@ namespace PoliticalShift.Hud
 
             // The record. Nothing on it is a warning any more - no pile has a ceiling (#3574).
             bool ready = urnEmpty && batch.CanClose;
-            m_RecordTitle.text = m_Texts.Get("ct_title", urn.Id);
+            m_RecordTitle.text = m_Texts.Get("ct_title");
             SetRecordRow(0, PartyColor(own), GameManager.CandidateNameOf(own), batch.Pile((int)own).ToString(), HudColors.Ink);
             SetRecordRow(1, PartyColor(other), GameManager.CandidateNameOf(other), batch.Pile((int)other).ToString(), HudColors.Ink);
             SetRecordRow(2, InvalidColor, m_Texts.Get("ct_invalid"), batch.InvalidPile.ToString(), HudColors.Ink);
@@ -1009,7 +971,21 @@ namespace PoliticalShift.Hud
                 int vote = game.CurrentVote;
                 m_CountsAs.text = vote >= 0 ? m_Texts.Get("ct_counts_for", GameManager.CandidateNameOf((Party)vote)) : m_Texts.Get("ct_counts_invalid", InvalidReason(game));
                 m_CountsAsBox.color = vote < 0 ? InvalidColor : PartyColor((Party)vote);
-                m_CountsAsRect.anchoredPosition = ToCanvas(cam, ToWorld(game, ballot, -0.3f));
+
+                // Over the middle tray, where its label used to stand (#3691): under the ballot it
+                // covered the third name of a three-candidate ballot. The pile labels moved under
+                // their trays to make room.
+                DropZone middle = game.TrayFor(CountingBatch.Invalid);
+                if (middle != null)
+                {
+                    m_CountsAsRect.pivot = new Vector2(0.5f, 0f);
+                    m_CountsAsRect.anchoredPosition = ToCanvas(cam, EdgePoint(game, middle.transform, middle.size.y * 0.5f)) + new Vector2(0f, 6f);
+                }
+                else
+                {
+                    m_CountsAsRect.pivot = new Vector2(0.5f, 0.5f);
+                    m_CountsAsRect.anchoredPosition = ToCanvas(cam, ToWorld(game, ballot, -0.3f));
+                }
             }
 
             RefreshSwapLabel(game, cam, own, sheets, danger, pulse);
@@ -1082,7 +1058,8 @@ namespace PoliticalShift.Hud
                     title = "<color=" + HudColors.Hex(HudColors.Yellow) + ">★ " + m_Texts.Get("ct_pile_own") + "</color>  " + title;
                 }
 
-                PlaceLabel(label, cam, game, zone.transform, zone.size.y * 0.5f, keys[i], title, lit, pulse, box);
+                // Under the tray, on its near edge (#3691): over it now stands what the ballot counts for.
+                PlaceLabel(label, cam, game, zone.transform, -zone.size.y * 0.5f, keys[i], title, lit, pulse, box, true);
 
                 int count = batch.Pile(options[i]);
                 if (count != m_LastPile[i])
@@ -1100,16 +1077,27 @@ namespace PoliticalShift.Hud
 
             if (game.urnSpot != null)
             {
-                PlaceLabel(m_UrnLabel, cam, game, game.urnSpot, 0.62f, null, m_Texts.Get("ct_urn_label", urn.Id, batch.Remaining), false, pulse, HudColors.PanelStrong);
+                PlaceLabel(m_UrnLabel, cam, game, game.urnSpot, 0.62f, null, m_Texts.Get("ct_urn_label", batch.Remaining), false, pulse, HudColors.PanelStrong);
             }
         }
 
-        private void PlaceLabel(TableLabel label, Camera cam, CountingMiniGameController game, Transform anchor, float farEdge, string key, string text, bool lit, float pulse, Color box)
+        /// <summary>The point <paramref name="edge"/> along the table's depth from <paramref name="anchor"/> (+ far side, - near side), in world space.</summary>
+        private static Vector3 EdgePoint(CountingMiniGameController game, Transform anchor, float edge)
+        {
+            Vector3 local = game.transform.InverseTransformPoint(anchor.position);
+            local.z += edge;
+            return game.transform.TransformPoint(local);
+        }
+
+        /// <summary>
+        /// A label on the table: standing on the point <paramref name="edge"/> from its anchor, or
+        /// hanging under it (<paramref name="below"/>, #3691 - the pile labels under their trays).
+        /// </summary>
+        private void PlaceLabel(TableLabel label, Camera cam, CountingMiniGameController game, Transform anchor, float edge, string key, string text, bool lit, float pulse, Color box, bool below = false)
         {
             label.Root.gameObject.SetActive(true);
-            Vector3 local = game.transform.InverseTransformPoint(anchor.position);
-            local.z += farEdge;
-            label.Root.anchoredPosition = ToCanvas(cam, game.transform.TransformPoint(local)) + new Vector2(0f, 6f);
+            label.Root.pivot = new Vector2(0.5f, below ? 1f : 0f);
+            label.Root.anchoredPosition = ToCanvas(cam, EdgePoint(game, anchor, edge)) + new Vector2(0f, below ? -6f : 6f);
             label.Key.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(key));
             label.Key.text = key ?? string.Empty;
             label.KeyBox.color = lit ? Color.Lerp(HudColors.Paper, HudColors.Yellow, 0.5f + 0.5f * pulse) : HudColors.Paper;

@@ -169,13 +169,29 @@ namespace PoliticalShift.Voters
                 PoliticalShift.Sounds.Sfx.Play(PoliticalShift.Sounds.SfxSound.DoorClose, m_Center);
             }
 
-            float step = Time.deltaTime / m_OpenDuration;
+            Slide(wanted, Time.deltaTime);
+        }
+
+        /// <summary>
+        /// Slides the leaves <paramref name="seconds"/> further towards <paramref name="wanted"/>,
+        /// without a sound - also for the extras of the main menu's live backdrop (#3652), which
+        /// open it while the door itself sleeps, and shut it again (None, a long time) before
+        /// the level starts.
+        /// </summary>
+        public void Slide(DoorSides wanted, float seconds)
+        {
+            float step = Mathf.Max(0f, seconds) / m_OpenDuration;
             m_LeftOpen = Mathf.MoveTowards(m_LeftOpen, (wanted & DoorSides.Left) != 0 ? 1f : 0f, step);
             m_RightOpen = Mathf.MoveTowards(m_RightOpen, (wanted & DoorSides.Right) != 0 ? 1f : 0f, step);
 
             Place(m_LeftLeaf, m_LeftClosed, -m_Lateral * (m_SlideDistance * Mathf.SmoothStep(0f, 1f, m_LeftOpen)));
             Place(m_RightLeaf, m_RightClosed, m_Lateral * (m_SlideDistance * Mathf.SmoothStep(0f, 1f, m_RightOpen)));
         }
+
+        /// <summary>The middle between the closed leaves (#3652) - also before Awake.</summary>
+        public Vector3 Center => m_LeftClosed.Length > 0
+            ? m_Center
+            : (Average(PositionsOf(m_LeftLeaf)) + Average(PositionsOf(m_RightLeaf))) * 0.5f;
 
         /// <summary>
         /// Which sounds a change of the leaves the door wants from <paramref name="before"/> to

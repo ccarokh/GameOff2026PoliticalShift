@@ -4,55 +4,12 @@ using PoliticalShift.Voters;
 using UnityEngine;
 
 /**
- * The fists (#3552): weaker than the hammer - a punch does no damage at all, it shoves and
- * staggers, never a KO and never home; only the short-tempered hit back (since #3484 those
- * are the stayers). Left and right by turns, with a cooldown in between, and slot 1 from day
- * 1 (the hammer moves to slot 2).
+ * The fists (#3552): left and right by turns, with a cooldown in between, and slot 1 from day
+ * 1 (the hammer moves to slot 2). What a punch does to a voter is damage on the scale of
+ * every weapon since #3678 (VoterDamageTests).
  */
 public class FistRulesTests
 {
-    [TestCase(VoterType.Normal, true)]
-    [TestCase(VoterType.Normal, false)]
-    [TestCase(VoterType.Fearful, true)]
-    [TestCase(VoterType.Fearful, false)]
-    public void Punch_NeverKnocksOut_NeverSendsHome(VoterType type, bool stayer)
-    {
-        foreach (VoterState state in new[] { VoterState.Waiting, VoterState.WalkingToBooth, VoterState.Voting, VoterState.Fighting, VoterState.Leaving })
-        {
-            HitReaction reaction = FistRules.ReactionTo(type, stayer, state, true);
-            Assert.AreNotEqual(HitReaction.KnockOut, reaction, $"{type} {state}");
-            Assert.AreNotEqual(HitReaction.Flee, reaction, $"{type} {state}");
-            Assert.AreNotEqual(HitReaction.Push, reaction, $"{type} {state}", "a fist does no damage, so nobody is pushed back by one");
-            Assert.AreNotEqual(HitReaction.Nerfed, reaction, $"{type} {state}");
-            Assert.AreNotEqual(HitReaction.Soaked, reaction, $"{type} {state}");
-        }
-    }
-
-    [Test]
-    public void AShortTemperedVoter_HitsBack_UnlessAlreadyFightingOrOnTheWayOut()
-    {
-        Assert.AreEqual(HitReaction.FightBack, FistRules.ReactionTo(VoterType.Normal, true, VoterState.Waiting, true));
-        Assert.AreEqual(HitReaction.FightBack, FistRules.ReactionTo(VoterType.Normal, true, VoterState.WalkingToBooth, true));
-        Assert.AreEqual(HitReaction.CarryOn, FistRules.ReactionTo(VoterType.Normal, true, VoterState.Fighting, true));
-        Assert.AreEqual(HitReaction.CarryOn, FistRules.ReactionTo(VoterType.Normal, true, VoterState.Leaving, true));
-        Assert.AreEqual(HitReaction.CarryOn, FistRules.ReactionTo(VoterType.Normal, true, VoterState.Waiting, false), "setting off");
-    }
-
-    [Test]
-    public void OthersCarryOn()
-    {
-        Assert.AreEqual(HitReaction.CarryOn, FistRules.ReactionTo(VoterType.Normal, false, VoterState.Waiting, true),
-            "an even-tempered voter takes a punch");
-        Assert.AreEqual(HitReaction.CarryOn, FistRules.ReactionTo(VoterType.Fearful, true, VoterState.Waiting, true),
-            "a fearful voter never picks a fight, however short its fuse");
-    }
-
-    [Test]
-    public void KnockedOut_IsIgnored()
-    {
-        Assert.AreEqual(HitReaction.Ignored, FistRules.ReactionTo(VoterType.Normal, true, VoterState.KnockedOut, true));
-    }
-
     [Test]
     public void LeftAndRight_ByTurns()
     {

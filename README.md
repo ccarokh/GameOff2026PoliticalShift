@@ -6,7 +6,7 @@ Our entry for the [GitHub Game Off 2026](https://itch.io/jam/game-off-2026) (the
 
 A first-person game about rigging an election. Pick your party, red or blue, and work your shifts at the polling station: slip into the voting booth and mark ballots by hand before the poll worker checks on you, forge votes at the counting table at night, keep the election supervisor busy, and spend what you earn on upgrades, tools and helpers that automate the fraud. Win the ladder of elections before the polls close for good.
 
-Elevator music by Kevin MacLeod plays under the game, and outside the polling station you hear the street, from a recording of our own; indoors it comes through the walls.
+Music by Kevin MacLeod plays in the main menu, through the day and in the counting night, and outside the polling station you hear the street, from a recording of our own; indoors it comes through the walls.
 
 ## Team
 
@@ -108,16 +108,17 @@ The builds are written to `Builds/` (ignored by Git). **Tools > Political Shift 
 | Folder | Content |
 |---|---|
 | `Assets/Components/` | Systems that don't depend on this game: player controller, interaction, ballot mini game, character generator, doors, time system, localization, savegame, settings, HUD helpers |
-| `Assets/Game/` | Everything specific to Political Shift: scripts, prefabs, scenes, art, audio, shop data and the EditMode tests |
+| `Assets/Game/` | Everything specific to Political Shift: scripts, prefabs, scenes, art, audio, music and the EditMode tests |
+| `Assets/Config/` | The game's settings and data assets by area: game, HUD, guards, counting, distractions, shop, sound library (see [`Assets/Config/README.md`](Assets/Config/README.md)) |
 | `Assets/MainMenu/`, `Assets/PauseMenu/` | Main menu and pause menu |
 | `Assets/Localization/` | Locales (English, German) and string tables |
 | `Assets/Settings/` | URP assets and build profiles |
 | `Assets/External/` | The Asset Store packages - not in this repository, `setup.sh` puts them there (see above) |
 | `setup.sh`, `Setup/` | Setup of the Asset Store packages: the list of their files we use and our changes to them |
-| `Tools/` | Python scripts that generate our sound effects and cut the street ambience |
+| `Tools/` | Python scripts that make our sounds (synthesised, rendered on synths or cut from our own recordings), cut the street ambience and the music, and build the symbol font |
 
 The EditMode tests run with **Window > General > Test Runner**.
 
 ## Licence
 
-**All rights reserved.** This is not an open-source project: the source is published as our Game Off entry. You may look at it, learn from it and take inspiration from it, and build and run this project from it. Any other use - copying our code or content into other projects, changing it to pass it on, or passing it on - needs our permission, see [`LICENSE`](LICENSE). Everything we did not make ourselves - fonts, animations, music, Unity packages and the Asset Store packages - is listed with its source and licence in [`CREDITS.md`](CREDITS.md) and keeps its own licence.
+**All rights reserved.** This is not an open-source project: the source is published as our Game Off entry. You may look at it, learn from it and take inspiration from it, and build and run this project from it. Any other use - copying our code or content into other projects, changing it to pass it on, or passing it on - needs our permission, see [`LICENSE`](LICENSE). Everything we did not make ourselves - fonts, animations, music, Unity packages and the Asset Store packages - is listed with its source and licence in [`CREDITS.md`](CREDITS.md) and keeps its own licence. Most of the textures and models of the polling station were made with AI tools and then reworked by the team, and parts of the code and the tools were written with the help of AI assistants; see [AI-generated content](CREDITS.md#ai-generated-content).

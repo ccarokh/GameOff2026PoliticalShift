@@ -154,6 +154,22 @@ namespace PoliticalShift.Seating
             return backrestDistance > 0f ? UnityEngine.Mathf.Max(0f, bodyRadius) - backrestDistance : UnityEngine.Mathf.Max(0f, frontOffset);
         }
 
+        /// <summary>How much of the seat stays free between a sitting figure's side and the end of a bench (m, #3611).</summary>
+        public const float SitterEndClearance = 0.25f;
+
+        /// <summary>
+        /// How far from the middle of a bench <paramref name="halfLength"/> m long a figure
+        /// <paramref name="bodyRadius"/> m round may sit (#3611): never so far out that its body
+        /// covers the end of the seat - seen from the end, it sat over the bench's dark side
+        /// panel with no seat to be seen. At least the bench's own edge margin, and the middle
+        /// if the bench is too short for that.
+        /// </summary>
+        public static float SitterReach(float halfLength, float edgeMargin, float bodyRadius)
+        {
+            float keep = UnityEngine.Mathf.Max(edgeMargin, UnityEngine.Mathf.Max(0f, bodyRadius) + SitterEndClearance);
+            return UnityEngine.Mathf.Max(0f, halfLength - keep);
+        }
+
         /// <summary>
         /// The height of a sitting figure's root (#3611): its hips <paramref name="hipsAboveRoot"/>
         /// m above the root in the sitting pose, the bottom of its body

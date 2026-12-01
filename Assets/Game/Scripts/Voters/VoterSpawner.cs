@@ -184,7 +184,7 @@ namespace PoliticalShift.Voters
         [SerializeField, Min(1)]
         private int m_MinHp = BonkRules.DefaultMinHp;
 
-        [Tooltip("Health of the biggest voter of the catalog. The hammer does 25 damage, so this is about six blows.")]
+        [Tooltip("Health of the biggest voter of the catalog. What one hit of each weapon does is in the ToolModels asset (#3678, WeaponDamage).")]
         [SerializeField, Min(1)]
         private int m_MaxHp = BonkRules.DefaultMaxHp;
 
@@ -192,17 +192,17 @@ namespace PoliticalShift.Voters
         [SerializeField, Range(0f, 1f)]
         private float m_FearfulShare = BonkRules.DefaultFearfulShare;
 
-        [Tooltip("Share of the others who keep fighting below the flee threshold instead of running.")]
+        [Tooltip("Share of the others who keep fighting past the flee threshold instead of running - to the knock-out.")]
         [SerializeField, Range(0f, 1f)]
         private float m_StayerShare = BonkRules.DefaultStayerShare;
 
-        [Tooltip("From this much health left a hit only shoves the player back instead of hurting the voter.")]
+        [Tooltip("From this share of its health taken a voter fights back (#3678); below it a hit only annoys it (a shove back, or wet / a huff at a distance).")]
         [SerializeField, Range(0f, 1f)]
-        private float m_PushFrom = BonkRules.DefaultPushFrom;
+        private float m_FightFrom = BonkRules.DefaultFightFrom;
 
-        [Tooltip("Below this much health left a voter runs - unless it is a stayer.")]
+        [Tooltip("From this share of its health taken a voter runs (#3678) - unless it is a stayer. All of it taken: knocked out.")]
         [SerializeField, Range(0f, 1f)]
-        private float m_FleeBelow = BonkRules.DefaultFleeBelow;
+        private float m_FleeFrom = BonkRules.DefaultFleeFrom;
 
         [Tooltip("How far (m) a voter shoves the player back when a hit hardly scratched it.")]
         [SerializeField, Min(0f)]
@@ -305,6 +305,15 @@ namespace PoliticalShift.Voters
         /// (OutsideLeavePoint), or inside at the ExitPoint without one.
         /// </summary>
         public Transform LeavePoint => m_OutsideLeavePoint != null ? m_OutsideLeavePoint : ExitPoint;
+
+        /// <summary>The voters' parts and looks (#3652: the extras of the main menu's live backdrop look like them).</summary>
+        public CharacterPartCatalog Catalog => m_Catalog;
+
+        /// <summary>Parent of the places of the queue inside, front first (#3652).</summary>
+        public Transform QueuePlaces => m_QueuePlaces;
+
+        /// <summary>Parent of the places of the queue outside the entrance door, front first (#3652).</summary>
+        public Transform OutsidePlaces => m_OutsidePlaces;
 
         /// <summary>The far ends of the sidewalk voters come from and go back to (#3563); empty without.</summary>
         public IReadOnlyList<Transform> StreetEnds => m_StreetEnds;
@@ -618,8 +627,8 @@ namespace PoliticalShift.Voters
             voter.Type = BonkRules.RollType(m_FearfulShare, Random.value);
             voter.IsStayer = BonkRules.RollStayer(m_StayerShare, Random.value);
             voter.MaxHp = BonkRules.HpFor(voter.Size, SmallestBody, BiggestBody, m_MinHp, m_MaxHp);
-            voter.PushFrom = m_PushFrom;
-            voter.FleeBelow = m_FleeBelow;
+            voter.FightFrom = m_FightFrom;
+            voter.FleeFrom = m_FleeFrom;
             voter.PushDistance = m_PushDistance;
             voter.KnockOutSeconds = m_KnockOutSeconds;
             voter.FightSettings = m_FightBack;

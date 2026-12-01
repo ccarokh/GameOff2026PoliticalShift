@@ -97,7 +97,7 @@ namespace PoliticalShift.Voters
                 // Booked as a bounty like the forger's, or the end screen's day accounting
                 // (ElectionStats.EndMoney) would no longer match the wallet - and counted (#3622).
                 manager.Stats?.RecordSmugglerReport(reward);
-                Report(true, "msg_smuggler_caught", prevented, reward);
+                Stamp(ReportVerdict.Smuggler(prevented, reward));
 
                 // Out of the booth, so the bundle cannot go in after all. Leave() puts him on the
                 // way out, and the state change frees the booth on its own (VoterNpc).
@@ -108,7 +108,7 @@ namespace PoliticalShift.Voters
             // Wrong: the voter was honest, and the supervisor notes the accusation.
             int penalty = manager.CountingSettings.FalseReportSuspicion;
             manager.Suspicion.Add(penalty);
-            Report(false, "msg_smuggler_false", penalty);
+            Stamp(ReportVerdict.Innocent(penalty));
 
             // He is not pleased about it - the face VoterMood already has for being blocked.
             if (m_Voter != null && m_Voter.TryGetComponent(out VoterMood mood))
@@ -117,10 +117,11 @@ namespace PoliticalShift.Voters
             }
         }
 
-        private static void Report(bool hit, string key, params object[] args)
+        /// <summary>The answer: the CAUGHT or INNOCENT stamp with its sound (#3641) - no verdict card.</summary>
+        private static void Stamp(ReportVerdict verdict)
         {
             ElectionHud hud = ElectionHud.Instance;
-            hud?.Report(hit, key, args);
+            hud?.ReportStamp(verdict);
         }
 
         private static string Texts(string key)

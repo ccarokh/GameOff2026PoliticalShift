@@ -2,8 +2,9 @@ using NUnit.Framework;
 using Settings;
 
 /**
- * The volume sliders in the browser (#3616): the listener carries only the master, every source
- * its own channel - so each slider acts on its own, exactly as through the desktop's mixer.
+ * The volume sliders in the browser (#3616): every source carries the master and its own
+ * channel - so each slider acts on its own, exactly as through the desktop's mixer. The
+ * listener stays at full: in the browser it did not reach every sound.
  */
 public class AudioChannelsTests
 {
@@ -19,12 +20,12 @@ public class AudioChannelsTests
         return channel == AudioChannel.Music ? data.MusicVolume : channel == AudioChannel.Ui ? data.UIVolume : data.SFXVolume;
     }
 
-    /// <summary>What a source at <paramref name="level"/> is heard at: in the browser listener times source, on the desktop master times channel times source.</summary>
+    /// <summary>What a source at <paramref name="level"/> is heard at: in the browser its own volume, on the desktop master times channel times source.</summary>
     private static float Heard(bool desktop, SettingsData data, AudioChannel channel, float level)
     {
         return desktop
             ? data.MainVolume * Slider(data, channel) * level * AudioChannels.SourceFactorOn(true, data, channel)
-            : SettingsManager.ListenerVolume(data.MainVolume) * level * AudioChannels.SourceFactorOn(false, data, channel);
+            : level * AudioChannels.SourceFactorOn(false, data, channel);
     }
 
     [Test]
@@ -52,7 +53,6 @@ public class AudioChannelsTests
         foreach (AudioChannel off in s_Channels)
         {
             SettingsData data = Data(1f, off == AudioChannel.Sfx ? 0f : 0.6f, off == AudioChannel.Music ? 0f : 0.6f, off == AudioChannel.Ui ? 0f : 0.6f);
-            Assert.AreEqual(1f, SettingsManager.ListenerVolume(data.MainVolume), $"{off} at 0: the listener stays");
             foreach (AudioChannel channel in s_Channels)
             {
                 float factor = AudioChannels.SourceFactorOn(false, data, channel);
@@ -71,7 +71,20 @@ public class AudioChannelsTests
     [Test]
     public void TheMasterAtZero_SilencesEverything()
     {
-        Assert.AreEqual(0f, SettingsManager.ListenerVolume(0f));
+        SettingsData data = Data(0f, 1f, 1f, 1f);
+        foreach (AudioChannel channel in s_Channels)
+        {
+            Assert.AreEqual(0f, AudioChannels.SourceFactorOn(false, data, channel), channel.ToString());
+        }
+    }
+
+    [Test]
+    public void TheMaster_ScalesEveryChannel()
+    {
+        SettingsData data = Data(0.5f, 0.4f, 0.8f, 1f);
+        Assert.AreEqual(0.2f, AudioChannels.SourceFactorOn(false, data, AudioChannel.Sfx), 1e-5f);
+        Assert.AreEqual(0.4f, AudioChannels.SourceFactorOn(false, data, AudioChannel.Music), 1e-5f);
+        Assert.AreEqual(0.5f, AudioChannels.SourceFactorOn(false, data, AudioChannel.Ui), 1e-5f);
     }
 
     [Test]
@@ -104,5 +117,6 @@ public class AudioChannelsTests
     {
         Assert.AreEqual(1f, AudioChannels.SourceFactorOn(false, Data(1f, 1.5f, 1.5f, 1.5f), AudioChannel.Music));
         Assert.AreEqual(0f, AudioChannels.SourceFactorOn(false, Data(1f, -1f, -1f, -1f), AudioChannel.Sfx));
+        Assert.AreEqual(1f, AudioChannels.SourceFactorOn(false, Data(1.5f, 1.5f, 1.5f, 1.5f), AudioChannel.Ui), "nor with the master above full");
     }
 }

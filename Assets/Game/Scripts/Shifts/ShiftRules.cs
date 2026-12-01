@@ -1,4 +1,5 @@
 using System.Globalization;
+using UnityEngine;
 
 namespace PoliticalShift.Shifts
 {
@@ -36,6 +37,9 @@ namespace PoliticalShift.Shifts
 
         /// <summary>Before the shift: punch in first, then the door opens (#3532).</summary>
         PunchIn,
+
+        /// <summary>The day guide (#3692): go and vote, or change clothes at the mirror.</summary>
+        Guide,
 
         /// <summary>Nothing left to do - punch out to end the shift.</summary>
         Objective,
@@ -225,12 +229,73 @@ namespace PoliticalShift.Shifts
         }
 
         /// <summary>
+        /// The next view of the fast forward (#3667): one of <paramref name="count"/> views, never
+        /// the one shown now (<paramref name="current"/>). <paramref name="roll"/> is a random 0..1.
+        /// </summary>
+        public static int NextShot(int current, int count, float roll)
+        {
+            if (count <= 1)
+            {
+                return 0;
+            }
+
+            int pick = Mathf.Min(count - 2, Mathf.FloorToInt(Mathf.Clamp01(roll) * (count - 1)));
+            return pick >= current ? pick + 1 : pick;
+        }
+
+        /// <summary>Game minutes until the next cut: between <paramref name="min"/> and <paramref name="max"/>, <paramref name="roll"/> 0..1.</summary>
+        public static float NextCutIn(float roll, float min, float max)
+        {
+            return Mathf.Lerp(min, Mathf.Max(min, max), Mathf.Clamp01(roll));
+        }
+
+        /// <summary>
+        /// How black the picture is <paramref name="t"/> seconds into a cut: down to black over
+        /// <paramref name="fade"/>, the view changes there, back up over the same time.
+        /// </summary>
+        public static float CutCover(float t, float fade)
+        {
+            fade = Mathf.Max(0.01f, fade);
+            if (t <= 0f || t >= 2f * fade)
+            {
+                return 0f;
+            }
+
+            return t < fade ? t / fade : 2f - t / fade;
+        }
+
+        /// <summary>
+        /// The player still has to take his time card off the whiteboard before he can punch in
+        /// (#3669): only on the first day of a campaign, and only until he has it.
+        /// </summary>
+        public static bool NeedsTimeCard(int day, bool hasCard)
+        {
+            return day <= 1 && !hasCard;
+        }
+
+        /// <summary>The election whose start teaches the shop (#3691).</summary>
+        public const int FirstUpgradeElection = 2;
+
+        /// <summary>
+        /// The player still has to buy his first upgrade before he can punch in (#3691): at the
+        /// start of the second election, if he owns nothing from the shop yet - one bought on
+        /// day 1 already lets this little tutorial lapse. Never when there is nothing he could
+        /// buy (too little money, all locked): the day must not stay shut.
+        /// </summary>
+        public static bool NeedsFirstUpgrade(int election, bool ownsAnything, bool canBuySomething)
+        {
+            return election == FirstUpgradeElection && !ownsAnything && canBuySomething;
+        }
+
+        /// <summary>
         /// What the one yellow box at the bottom of the screen says this frame. There is only
         /// ever one of them: while the player looks at the clock its hint takes the place of the
         /// objective text instead of being written over it as a second line (#3521). Punching in
-        /// beats the objective, because before the shift there is nothing else to do.
+        /// beats the objective, because before the shift there is nothing else to do. The day
+        /// guide (#3692, DayGuide) comes after the punch in and before "nothing left to do" - the
+        /// two never ask at the same time, a guide step needs a booth visit or a costume left.
         /// </summary>
-        public static ShiftLine LineKind(bool prompt, bool punchIn, bool objective)
+        public static ShiftLine LineKind(bool prompt, bool punchIn, bool guide, bool objective)
         {
             if (prompt)
             {
@@ -240,6 +305,11 @@ namespace PoliticalShift.Shifts
             if (punchIn)
             {
                 return ShiftLine.PunchIn;
+            }
+
+            if (guide)
+            {
+                return ShiftLine.Guide;
             }
 
             return objective ? ShiftLine.Objective : ShiftLine.None;

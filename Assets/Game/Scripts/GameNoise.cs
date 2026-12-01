@@ -17,6 +17,12 @@ namespace PoliticalShift
         /// <summary>A hit of the player's weapons that counted (a blow, a punch, a dart, the stream).</summary>
         public const float Hit = 1f;
 
+        /// <summary>
+        /// A hit on somebody who is already wet, nerfed or lying on the floor (#3658): no cry, only
+        /// the hit itself - heard half as far.
+        /// </summary>
+        public const float RepeatHit = 0.5f;
+
         /// <summary>The squeak of the squeaky hammer - shrill, it carries a bit farther.</summary>
         public const float Squeak = 1.25f;
 

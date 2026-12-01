@@ -41,7 +41,7 @@ namespace PoliticalShift.Counting
      */
     public class CountingHelper : MonoBehaviour
     {
-        private enum State { Idle, ToPlatform, BackWithBox, Counting, ToBin, BackHome, Leaving }
+        private enum State { Idle, ToPlatform, BackWithBox, Counting, ToBin, BackHome, Waiting, Leaving }
 
         [Tooltip("Where he sits. Empty = where he stands at the start.")]
         [SerializeField]
@@ -112,6 +112,17 @@ namespace PoliticalShift.Counting
 
         private HumanActions m_Actions;
 
+        // Sitting at the table (#3668): on his chair while idle and while counting, up to fetch and hand in a box.
+        private bool m_Sitting;
+        private bool m_SatOnce;
+        private Vector3? m_SitRoot;
+        private Vector3 m_BlendFrom;
+        private Vector3 m_BlendTo;
+        private float m_BlendLeft;
+        private bool m_WorkPending;
+        private bool m_CarryPending;
+        private float m_SeatedFor;
+
         /// <summary>Whose man he is tonight (#3543). Rolled once a night by the CountingCentre.</summary>
         public HelperRole Role { get; private set; } = HelperRole.Honest;
 
@@ -121,8 +132,69 @@ namespace PoliticalShift.Counting
         /// <summary>He sits at his table with nothing to do.</summary>
         public bool IsIdle => m_State == State.Idle && m_Urn == null;
 
+        /// <summary>Where the box he is after or working on is (#3589); null if he has none.</summary>
+        public UrnPlace? BoxPlace => m_Urn != null ? m_Urn.Place : null;
+
         /// <summary>The night's work is done and he is on his way home (#3589, HelperFarewell): nothing here moves him any more.</summary>
         public bool IsLeaving => m_State == State.Leaving;
+
+        /// <summary>
+        /// Without a box and free to take one (#3589): at his table, or on his way back to it.
+        /// Not when he is out.
+        /// </summary>
+        public bool IsFree => !IsOut && IsDone;
+
+        /// <summary>No box of his and at (or on his way to) his seat: nothing to do there for now.</summary>
+        private bool IsDone => m_Urn == null && (m_State is State.Idle or State.BackHome);
+
+        /// <summary>
+        /// Nothing to do at his table and not just sitting down: he can get up and go to the middle
+        /// of the room. Also when he is off the table (#3589): a caught one doesn't stay at his empty desk.
+        /// </summary>
+        public bool CanStepOut => IsDone && !Blending;
+
+        /// <summary>
+        /// He sits at his table, counting or waiting there for a box (#3682): the only time the
+        /// player can report him. Not while he sits down or gets up, walks, waits in the middle or chats.
+        /// </summary>
+        public bool IsSeatedAtTable => m_Sitting && !Blending && m_State is (State.Idle or State.Counting);
+
+        /// <summary>Done for now, he stands in the middle of the room or walks there or back (#3589): HelperFarewell walks him.</summary>
+        public bool IsWaiting => m_State == State.Waiting;
+
+        /// <summary>He is sitting down or getting up (#3668): nothing should walk him yet.</summary>
+        public bool IsGettingUp => Blending;
+
+        /// <summary>
+        /// Nothing left for him to count (#3589): he gets up (or stops on his way back to his
+        /// seat) and leaves the walking to HelperFarewell, which takes him to the middle of the room.
+        /// </summary>
+        public void StepOut()
+        {
+            if (!CanStepOut)
+            {
+                return;
+            }
+
+            m_Path.Clear();
+            StandUp(false);
+            m_State = State.Waiting;
+        }
+
+        /// <summary>
+        /// A box for him after all (#3589): HelperFarewell has walked him back into the aisle by
+        /// his table; from there he goes to his seat and sits down, as he does coming from the bin.
+        /// </summary>
+        public void BackToSeat()
+        {
+            if (m_State != State.Waiting)
+            {
+                return;
+            }
+
+            SetPath(null, m_SeatPosition, false);
+            m_State = State.BackHome;
+        }
 
         /// <summary>The first point out of his seat into the aisle (#3589).</summary>
         public Vector3 AisleExit => m_ToPlatforms.Length > 0 && m_ToPlatforms[0] != null ? m_ToPlatforms[0].position : m_SeatPosition;
@@ -140,6 +212,16 @@ namespace PoliticalShift.Counting
         public void BeginFarewell()
         {
             EndWork();
+            m_WorkPending = false;
+            StandUp(true); // the farewell walks him from where he stands
+
+            // A box he was after that the player has now is not his any more (#3589).
+            if (m_Urn != null && !FarewellRules.IsOpenForHelpers(m_Urn.Place))
+            {
+                m_Urn = null;
+                m_Platform = null;
+            }
+
             m_State = State.Leaving;
         }
 
@@ -149,6 +231,13 @@ namespace PoliticalShift.Counting
         /// is doing nothing wrong yet, and reporting him then is a wrong report like any other.
         /// </summary>
         public bool IsForgingNow => Role == HelperRole.Forger && IsCounting;
+
+        /// <summary>
+        /// The opponent's forger wears his yellow "?" right now (#3691: the moment the forger card
+        /// explains it - the same rule as the sign itself, ShowTell).
+        /// </summary>
+        public bool ShowsForgerSign => Role == HelperRole.Forger && m_Centre != null
+                                       && WarnRules.ShowsForgerSign(IsCounting, CountProgress, m_Centre.Settings.ForgerTellShare);
 
         #region Warning and the catch at the door (#3582)
 
@@ -309,6 +398,15 @@ namespace PoliticalShift.Counting
         }
 
         /// <summary>
+        /// Reported for nothing (#3641): he looks annoyed for as long as a voter does
+        /// (VoterMood.AnnoyedSeconds) - only the face, he goes on counting at his table.
+        /// </summary>
+        public void Annoy()
+        {
+            m_Tell?.React(Expression.Annoyed, Voters.VoterMood.AnnoyedSeconds);
+        }
+
+        /// <summary>
         /// The box on his desk is taken off him (the player reported him while he was forging):
         /// it is no longer his, and he goes back to his seat. Null if he has none.
         /// </summary>
@@ -323,8 +421,16 @@ namespace PoliticalShift.Counting
             m_Urn = null;
             m_Platform = null;
             EndWork();
+            m_WorkPending = false;
 
-            // He counts at his seat, at most a step closer to the table: that step back, then idle.
+            // Sitting, he stays on his chair (#3668); otherwise the step back to his seat, then idle.
+            if (m_Sitting)
+            {
+                m_State = State.Idle;
+                m_Think = 1f;
+                return urn;
+            }
+
             SetPath(null, m_SeatPosition, false);
             m_State = State.BackHome;
             return urn;
@@ -347,9 +453,16 @@ namespace PoliticalShift.Counting
             Dress();
             ShowPen();
             ShowTell();
+            UpdateBlend(dt);
             switch (m_State)
             {
                 case State.Idle:
+                    // On his chair (#3668): at once the first time (the night begins), else he sits down.
+                    if (!m_Sitting && !Blending)
+                    {
+                        SitDown(!m_SatOnce);
+                    }
+
                     transform.rotation = Quaternion.Slerp(transform.rotation, m_SeatRotation, dt * 6f);
                     m_Think -= dt;
                     if (m_Think <= 0f)
@@ -357,8 +470,9 @@ namespace PoliticalShift.Counting
                         m_Think = 0.5f;
 
                         // Off the table: he sits there, he just does not count any more.
-                        if (!IsOut && m_Centre.TryClaimWaitingUrn(out Urn urn, out DeliveryPlatform platform))
+                        if (!IsOut && !Blending && m_Centre.TryClaimWaitingUrn(out Urn urn, out DeliveryPlatform platform))
                         {
+                            StandUp(false);
                             m_Urn = urn;
                             m_Platform = platform;
                             SetPath(m_ToPlatforms, platform.StandPoint.position, false);
@@ -369,6 +483,11 @@ namespace PoliticalShift.Counting
                     break;
 
                 case State.ToPlatform:
+                    if (Blending)
+                    {
+                        break; // still getting up
+                    }
+
                     if (!StillMine())
                     {
                         // Somebody else took it: back to the seat.
@@ -400,7 +519,11 @@ namespace PoliticalShift.Counting
                     {
                         PlayPickUp();
                         PutOnDesk();
-                        BeginWork();
+
+                        // He sits down to count (#3668); his hands go to the table once he sits.
+                        SitDown(false);
+                        m_WorkPending = true;
+                        m_SeatedFor = 0f;
                         m_Timer = m_Centre.Settings.HelperCountSeconds;
 
                         // Nobody starts rewriting a box while the supervisor is already out
@@ -415,6 +538,16 @@ namespace PoliticalShift.Counting
 
                 case State.Counting:
                     transform.rotation = Quaternion.Slerp(transform.rotation, m_SeatRotation, dt * 6f);
+                    if (m_WorkPending)
+                    {
+                        m_SeatedFor = Blending ? 0f : m_SeatedFor + dt;
+                        if (m_SeatedFor >= HelperSeatRules.SettleSeconds)
+                        {
+                            m_WorkPending = false;
+                            BeginWork();
+                        }
+                    }
+
                     Work(dt);
 
                     // Warned or holding back: the clock stands still, while his hands keep
@@ -432,7 +565,11 @@ namespace PoliticalShift.Counting
                         // The record is written here, not at the bin: this is the moment the
                         // roll of ExposureChance belongs to (once per closed box, #3543).
                         m_Centre.CloseByHelper(this, m_Urn);
-                        Carry();
+                        m_WorkPending = false;
+                        StandUp(false);
+
+                        // The box into his arms once he stands: measured on his standing shoulders.
+                        m_CarryPending = true;
                         SetPath(m_ToBin, m_Centre.Bin != null ? m_Centre.Bin.StandPoint.position : m_SeatPosition, false);
                         m_State = State.ToBin;
                     }
@@ -440,6 +577,17 @@ namespace PoliticalShift.Counting
                     break;
 
                 case State.ToBin:
+                    if (Blending)
+                    {
+                        break; // still getting up
+                    }
+
+                    if (m_CarryPending)
+                    {
+                        m_CarryPending = false;
+                        Carry();
+                    }
+
                     if (Walk(dt))
                     {
                         PlayPickUp();
@@ -459,6 +607,10 @@ namespace PoliticalShift.Counting
                         m_Think = 1f;
                     }
 
+                    break;
+
+                case State.Waiting:
+                    // Done for now (#3589): HelperFarewell walks him to the middle of the room or back.
                     break;
 
                 case State.Leaving:
@@ -505,8 +657,7 @@ namespace PoliticalShift.Counting
             CountingSettings settings = m_Centre.Settings;
             bool inWindow = WarnRules.InWindow(m_Centre.SupervisorArrivesIn, settings.WarnSeconds);
             bool own = WarnRules.ShowsSign(IsFakingNow, m_Warned, inWindow);
-            bool forger = Role == HelperRole.Forger
-                          && WarnRules.ShowsForgerSign(IsCounting, CountProgress, settings.ForgerTellShare);
+            bool forger = ShowsForgerSign;
             bool nervous = IsFakingNow || (Role == HelperRole.Forger && IsCounting);
             m_Tell.Show(WarnRules.SignFor(own, forger), nervous);
         }
@@ -743,9 +894,11 @@ namespace PoliticalShift.Counting
                 out m_RightShoulder, out m_LeftShoulder);
             m_Reach = m_Actions.ArmLength / Mathf.Max(1e-4f, transform.lossyScale.y);
 
-            // Up to the edge: the tables are as high as his shoulders, every bit closer is reach.
+            // Sitting he stays on his chair (#3668); standing he steps up to the edge, every bit closer is reach.
             float edge = transform.InverseTransformPoint(m_TableEdge).z;
-            m_WorkPosition = transform.position + transform.TransformVector(new Vector3(0f, 0f, CountingHandRules.StepIn(BodyFront(), edge)));
+            m_WorkPosition = m_Sitting
+                ? transform.position
+                : transform.position + transform.TransformVector(new Vector3(0f, 0f, CountingHandRules.StepIn(BodyFront(), edge)));
             m_WorkTime = Random.Range(0f, CountingHandRules.CycleSeconds);
 
             Release();
@@ -823,6 +976,126 @@ namespace PoliticalShift.Counting
         }
 
         private static Vector3 Flat(Vector3 v) => new(v.x, 0f, v.z);
+
+        #region Sitting (#3668)
+
+        private bool Blending => m_BlendLeft > 0f;
+
+        /// <summary>He sits down on the chair at his seat: the sitting pose, the root moving onto the chair.</summary>
+        private void SitDown(bool instant)
+        {
+            if (m_Actions == null || (!m_SitRoot.HasValue && !MeasureSitting()))
+            {
+                return;
+            }
+
+            m_SatOnce = true;
+            m_Sitting = true;
+            m_Actions.SetSitting(HumanActions.SitIdleState);
+            MoveTo(m_SitRoot.Value, instant);
+        }
+
+        /// <summary>He gets up from his chair onto his feet at his seat.</summary>
+        private void StandUp(bool instant)
+        {
+            if (!m_Sitting)
+            {
+                return;
+            }
+
+            m_Sitting = false;
+            m_Actions?.SetSitting(null);
+            MoveTo(m_SeatPosition, instant);
+        }
+
+        private void MoveTo(Vector3 to, bool instant)
+        {
+            if (instant)
+            {
+                transform.SetPositionAndRotation(to, m_SeatRotation);
+                m_BlendLeft = 0f;
+                return;
+            }
+
+            m_BlendFrom = transform.position;
+            m_BlendTo = to;
+            m_BlendLeft = HelperSeatRules.SitSeconds;
+        }
+
+        /// <summary>Sitting down or getting up: the root slides between his seat and the chair as the pose changes.</summary>
+        private void UpdateBlend(float dt)
+        {
+            if (m_BlendLeft <= 0f)
+            {
+                return;
+            }
+
+            m_BlendLeft = Mathf.Max(0f, m_BlendLeft - dt);
+            float t = Mathf.SmoothStep(0f, 1f, 1f - m_BlendLeft / HelperSeatRules.SitSeconds);
+            transform.position = Vector3.Lerp(m_BlendFrom, m_BlendTo, t);
+            transform.rotation = Quaternion.Slerp(transform.rotation, m_SeatRotation, t);
+        }
+
+        /// <summary>
+        /// Where his root goes to sit on his chair (#3668, as the bench sitter does it, #3611): his
+        /// sitting pose evaluated once, the bottom of his body on the chair's seat
+        /// (HelperSeatRules.ChairSeatHeight above the floor of his seat), his hips over its middle.
+        /// </summary>
+        private bool MeasureSitting()
+        {
+            Transform visual = transform.Find("Visual");
+            Animator animator = visual != null ? visual.GetComponent<Animator>() : null;
+            if (animator == null || !animator.isHuman || animator.GetBoneTransform(HumanBodyBones.Hips) == null)
+            {
+                return false;
+            }
+
+            Vector3 position = transform.position;
+            Quaternion rotation = transform.rotation;
+            AnimatorCullingMode culling = animator.cullingMode;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            transform.SetPositionAndRotation(m_SeatPosition, m_SeatRotation);
+            animator.Play(HumanActions.SitIdleState, 0, 0f);
+            animator.Update(0f);
+            Vector3 hips = Quaternion.Inverse(m_SeatRotation) * (animator.GetBoneTransform(HumanBodyBones.Hips).position - m_SeatPosition);
+            animator.Play(HumanActions.LocomotionState, 0, 0f);
+            animator.Update(0f);
+            animator.cullingMode = culling;
+            transform.SetPositionAndRotation(position, rotation);
+
+            float hipsAboveBottom = HumanRig.HipsAboveBottom * visual.lossyScale.y;
+            Vector3 root = m_SeatPosition - m_SeatRotation * new Vector3(hips.x, 0f, hips.z);
+            root.y = PoliticalShift.Seating.SeatRules.SitterRootHeight(m_SeatPosition.y + HelperSeatRules.ChairSeatHeight, hips.y, hipsAboveBottom);
+            m_SitRoot = root;
+            return true;
+        }
+
+        #endregion
+    }
+
+    /// <summary>The counting helpers' chairs and tables (#3668): they sit to count, the tables at their elbows.</summary>
+    public static class HelperSeatRules
+    {
+        /// <summary>Height (m) of a chair's seat at the counting tables: low enough for the figures' short legs.</summary>
+        public const float ChairSeatHeight = 0.30f;
+
+        /// <summary>Height (m) of the counting tables' top: at the elbows of a figure sitting on such a chair.</summary>
+        public const float TableTop = 0.82f;
+
+        /// <summary>Seconds he takes to sit down or get up.</summary>
+        public const float SitSeconds = 0.35f;
+
+        /// <summary>Seconds he sits before his hands go to the table.</summary>
+        public const float SettleSeconds = 0.3f;
+
+        /// <summary>How much room (m) is left between a sitting helper's belly and the table's edge.</summary>
+        public const float BellyClearance = 0.04f;
+
+        /// <summary>
+        /// How far behind the table's near edge (m) a helper's seat has to be for his belly to stay
+        /// clear of it: his body's radius and the clearance.
+        /// </summary>
+        public static float SeatBehindEdge(float bodyRadius) => Mathf.Max(0f, bodyRadius) + BellyClearance;
     }
 
     /// <summary>

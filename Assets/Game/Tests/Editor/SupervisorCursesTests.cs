@@ -109,12 +109,45 @@ public class SupervisorCursesTests
     }
 
     [Test]
-    public void TheSubtitle_OnlyInEarshot_AndShortlyAfterTheLine()
+    public void TheSubtitle_OnlyWhileHeSaysIt_AndShortlyAfter()
     {
-        Assert.IsTrue(SupervisorCurseRules.ShowsSubtitle(true, 0f, 5f, 14f));
-        Assert.IsFalse(SupervisorCurseRules.ShowsSubtitle(true, 0f, 20f, 14f), "too far to hear him");
-        Assert.IsTrue(SupervisorCurseRules.ShowsSubtitle(false, SupervisorCurseRules.SubtitleLinger * 0.5f, 5f, 14f), "it lingers");
-        Assert.IsFalse(SupervisorCurseRules.ShowsSubtitle(false, SupervisorCurseRules.SubtitleLinger + 0.1f, 5f, 14f));
+        Assert.IsTrue(SupervisorCurseRules.ShowsSubtitle(true, 0f, true));
+        Assert.IsFalse(SupervisorCurseRules.ShowsSubtitle(true, 0f, false), "not followed: out of earshot");
+        Assert.IsTrue(SupervisorCurseRules.ShowsSubtitle(false, SupervisorCurseRules.SubtitleLinger * 0.5f, true), "it lingers");
+        Assert.IsFalse(SupervisorCurseRules.ShowsSubtitle(false, SupervisorCurseRules.SubtitleLinger + 0.1f, true));
+    }
+
+    [Test]
+    public void HeIsRead_OnlyClose_AndWithNoWallBetween()
+    {
+        // #3614: in the corridor in front of his room he was read word for word.
+        float radius = SupervisorCurseRules.DefaultSubtitleRadius;
+        Assert.That(radius, Is.InRange(8f, 10f), "a room, not the corridor");
+        Assert.IsTrue(SupervisorCurseRules.InEarshot(3f, radius, false), "next to him");
+        Assert.IsTrue(SupervisorCurseRules.InEarshot(radius, radius, false), "at the edge");
+        Assert.IsFalse(SupervisorCurseRules.InEarshot(radius + 0.5f, radius, false), "out in the corridor");
+        Assert.IsFalse(SupervisorCurseRules.InEarshot(4f, radius, true), "close, but a wall or a closed door between");
+        Assert.AreEqual(radius, GuardDaySettings.CreateDefault().CurseSubtitleRadius, "the settings start with it");
+    }
+
+    [Test]
+    public void WhoComesClose_ReadsTheNextLine_AndWhoLeaves_LosesThisOne()
+    {
+        // A line begins with the player in earshot: he follows it until he leaves.
+        bool follows = SupervisorCurseRules.FollowsLine(true, true);
+        Assert.IsTrue(SupervisorCurseRules.ShowsSubtitle(true, 0.5f, follows));
+        follows = SupervisorCurseRules.FollowsLine(follows, false);
+        Assert.IsFalse(SupervisorCurseRules.ShowsSubtitle(true, 0.8f, follows), "out of earshot: gone at once");
+        follows = SupervisorCurseRules.FollowsLine(follows, true);
+        Assert.IsFalse(SupervisorCurseRules.ShowsSubtitle(true, 1.1f, follows), "back in the middle of the line: not the rest of it");
+
+        // The next line begins with him in earshot (Curse sets "follows" from InEarshot): it shows.
+        follows = SupervisorCurseRules.FollowsLine(SupervisorCurseRules.InEarshot(5f, SupervisorCurseRules.DefaultSubtitleRadius, false), true);
+        Assert.IsTrue(SupervisorCurseRules.ShowsSubtitle(true, 0f, follows));
+
+        // A line that begins with him far away is never shown, even if he walks up during it.
+        follows = SupervisorCurseRules.InEarshot(20f, SupervisorCurseRules.DefaultSubtitleRadius, false);
+        Assert.IsFalse(SupervisorCurseRules.ShowsSubtitle(true, 0.5f, SupervisorCurseRules.FollowsLine(follows, true)));
     }
 
     [Test]

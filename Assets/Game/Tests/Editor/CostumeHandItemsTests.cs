@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using PoliticalShift.Characters;
 using PoliticalShift.Voters;
@@ -8,7 +9,8 @@ using UnityEngine;
 /// <summary>
 /// A voter in a costume with arms of its own (#3536: the T-rex, Hands = Hidden) holds nothing
 /// that would float beside it: no hammer (it fights with its fists) and no blaster. Its balloon
-/// it keeps, tied to the side of the costume (#3605). Every other voter holds it in its hand.
+/// it keeps (#3605), tied to the tip of its little arm and floating out in front of it, the
+/// string never through the costume (#3643). Every other voter holds it in its hand.
 /// </summary>
 public class CostumeHandItemsTests
 {
@@ -54,20 +56,101 @@ public class CostumeHandItemsTests
     }
 
     [Test]
-    public void TheTRex_CarriesItsBalloon_TiedToTheSideOfTheCostume()
+    public void TheCatalog_KnowsWhereTheTRexTiesItsString()
     {
-        int rex = Enumerable.Range(0, 20000).First(s => Hat(s) == TRex && VoterPartyMarkers.Roll(s).Far == VoterPartyMarkers.FarMarker.Balloon);
-        CharacterAppearance appearance = Build(rex, out VoterPartyLook look);
+        // Read from the meshes (#3643) and saved with the catalog: the build can't read them.
+        CharacterPart rex = m_Catalog.Headwear.Parts.First(p => p.Prefab != null && p.Prefab.name == TRex);
+        Assert.AreEqual(CharacterPart.FrontmostAtShoulders(rex.Prefab), rex.StringTie, "the catalog is up to date");
+        Assert.Greater(rex.StringTie.x, 0.1f, "on its right");
+        Assert.Greater(rex.StringTie.z, 0.5f, "out in front: the tip of its little arm");
+        Assert.That(rex.StringTie.y, Is.InRange(HumanRig.ShoulderHeights.x - 0.05f, HumanRig.ShoulderHeights.y + 0.05f));
 
+        CharacterPart banana = m_Catalog.Headwear.Parts.First(p => p.Prefab != null && p.Prefab.name == "Head_Prop_Costume_Banana");
+        Assert.AreEqual(Vector3.zero, banana.StringTie, "the banana holds it in its glove");
+    }
+
+    [Test]
+    public void TheTRex_CarriesItsBalloon_TiedToItsLittleArm_FloatingOutInFront()
+    {
+        CharacterAppearance appearance = Build(RexWithBalloon(), out VoterPartyLook look);
         Assert.IsNotNull(look.Balloon, "the balloon as rolled, no sash instead");
-        Vector3 end = StringEnd(look);
-        Transform shoulder = appearance.Bones[HumanRig.RightUpperArm];
-        Assert.That(Vector3.Distance(end, shoulder.position), Is.LessThan(1e-3f), "the string ends at the costume's side");
 
-        CharacterPart costume = m_Catalog.Headwear.Parts[appearance.Genome[CharacterSlot.Headwear].Part];
-        Assert.AreEqual(costume.ArmsOut, appearance.TPose[HumanRig.RightUpperArm].x, 1e-4f, "the shoulder sits on the side of the costume");
-        Assert.Greater(costume.ArmsOut, HumanRig.Shoulder(appearance.Genome.Human).x, "out of the body, where it is seen");
-        Assert.Greater(look.Balloon.localPosition.x, appearance.TPose[HumanRig.RightUpperArm].x, "it floats out beyond the costume, the string hangs free");
+        Transform tie = TieOf(appearance);
+        Assert.IsNotNull(tie, "a tie on the costume");
+        Assert.That(Vector3.Distance(StringEnd(look), tie.position), Is.LessThan(1e-3f), "the string ends at the tie");
+
+        Transform visual = look.Balloon.parent;
+        Vector3 at = visual.InverseTransformPoint(tie.position);
+        Vector3 balloon = look.Balloon.localPosition;
+        Assert.Greater(balloon.x, at.x + 0.3f, "out to the side of the tie");
+        Assert.Greater(balloon.z, at.z, "in front, not behind its back");
+        Assert.Greater(balloon.y, at.y + 1f, "above");
+    }
+
+    [Test]
+    public void TheTRexsString_NeverCutsTheCostume()
+    {
+        CharacterAppearance appearance = Build(RexWithBalloon(), out VoterPartyLook look);
+        Transform tie = TieOf(appearance);
+        Transform costume = tie.parent;
+
+        // The costume as solid as it looks: a mesh collider on each of its meshes, hit from either side.
+        var colliders = costume.GetComponentsInChildren<MeshFilter>().Select(filter => filter.gameObject.AddComponent<MeshCollider>()).ToList();
+        foreach (MeshCollider collider in colliders)
+        {
+            collider.sharedMesh = collider.GetComponent<MeshFilter>().sharedMesh;
+        }
+
+        Physics.SyncTransforms();
+        bool backfaces = Physics.queriesHitBackfaces;
+        Physics.queriesHitBackfaces = true;
+        try
+        {
+            // The tie itself is outside: a ray out from it crosses the costume an even number of times.
+            int crossings = Physics.RaycastAll(tie.position, Vector3.right, 20f).Count(hit => colliders.Contains(hit.collider));
+            Assert.AreEqual(0, crossings % 2, "the tie is outside the costume");
+
+            // The string, wherever the balloon bobs: no piece of it goes through the costume.
+            FieldInfo phase = typeof(VoterPartyLook).GetField("m_Phase", BindingFlags.Instance | BindingFlags.NonPublic);
+            MethodInfo lateUpdate = typeof(VoterPartyLook).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic);
+            var line = look.Balloon.GetComponent<LineRenderer>();
+            float balloonRadius = 0.36f * look.Balloon.lossyScale.y;
+            for (float bob = 0f; bob < 7f; bob += 0.35f)
+            {
+                phase.SetValue(look, bob);
+                lateUpdate.Invoke(look, null);
+                Physics.SyncTransforms();
+                for (int i = 0; i + 1 < line.positionCount; i++)
+                {
+                    Vector3 from = line.GetPosition(i);
+                    Vector3 to = line.GetPosition(i + 1);
+                    if (i + 2 == line.positionCount)
+                    {
+                        // The last piece stops short of the tie, which lies on the surface.
+                        to -= (to - from).normalized * 0.005f;
+                    }
+
+                    bool cuts = Physics.Linecast(from, to, out RaycastHit hit) && colliders.Contains(hit.collider);
+                    Assert.IsFalse(cuts, $"bob {bob:0.00}: piece {i} of the string cuts the costume at {hit.point}");
+                }
+
+                Assert.IsFalse(Physics.OverlapSphere(look.Balloon.position, balloonRadius).Any(c => colliders.Contains(c)), $"bob {bob:0.00}: the balloon clear of the costume");
+            }
+        }
+        finally
+        {
+            Physics.queriesHitBackfaces = backfaces;
+        }
+    }
+
+    private int RexWithBalloon()
+    {
+        return Enumerable.Range(0, 20000).First(s => Hat(s) == TRex && VoterPartyMarkers.Roll(s).Far == VoterPartyMarkers.FarMarker.Balloon);
+    }
+
+    private static Transform TieOf(CharacterAppearance appearance)
+    {
+        return appearance.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "Balloon Tie");
     }
 
     [Test]

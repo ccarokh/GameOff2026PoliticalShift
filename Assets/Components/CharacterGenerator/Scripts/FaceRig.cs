@@ -35,7 +35,63 @@ namespace PoliticalShift.Characters
         const float CapsuleBottom = HumanMeshBuilder.BottomY;
         const float CapsuleTop = HumanMeshBuilder.TopY;
         const float LipRadius = 0.014f;
-        const float LidGrow = 1.08f;
+
+        /// <summary>
+        /// The lids are a little bigger than the eye they close over (share of its radius). 1.10 since
+        /// #3670 (was 1.08): with the lid's flat facets that left too little room over a googly pupil.
+        /// </summary>
+        public const float LidGrow = 1.10f;
+
+        /// <summary>Segments around a lid and rings from its rim to its pole: its flat facets lie closer to the eye than LidGrow.</summary>
+        public const int LidSegments = 14;
+        public const int LidRings = 6;
+
+        /// <summary>The pupil's size as a share of the eye's radius: round eyes, googly eyes.</summary>
+        public const float RoundPupil = 0.42f;
+        public const float GooglyPupil = 0.55f;
+
+        /// <summary>How far the pupil's middle sits behind the eye's front (share of the pupil's radius), unless it has to sit deeper.</summary>
+        public const float PupilSink = 0.15f;
+
+        /// <summary>How far the pupil stands out of the eye's front (share of the pupil's radius).</summary>
+        public const float PupilLift = 0.05f;
+
+        /// <summary>Room (eye radii) between the pupil and the closed lid's flattest point.</summary>
+        public const float LidClearance = 0.02f;
+
+        /// <summary>
+        /// Where the front of a pupil of <paramref name="pupil"/> (share of the eye's radius) ends, in
+        /// eye radii from the eye's middle. #3670: the pupil used to stand out by 0.2 of its radius -
+        /// 1.08 (round) and 1.11 (googly) eye radii against a closed lid of 1.08 that its flat facets
+        /// brought down to about 1.04 - and showed through every blink.
+        /// </summary>
+        public static float PupilFront(float pupil)
+        {
+            return 1f + PupilLift * pupil;
+        }
+
+        /// <summary>
+        /// Where the middle of the pupil sits (eye radii). A big pupil sits deeper: its flat rim lies at
+        /// this depth, and for a googly pupil (0.55) the usual depth put the rim 1.07 eye radii out,
+        /// through the closed lid as a ring (#3670).
+        /// </summary>
+        public static float PupilCentre(float pupil)
+        {
+            float limit = LidInside - LidClearance;
+            return Mathf.Min(1f - PupilSink * pupil, Mathf.Sqrt(Mathf.Max(0f, limit * limit - pupil * pupil)));
+        }
+
+        /// <summary>Half the pupil's depth (eye radii): from its middle to its front.</summary>
+        public static float PupilHalfDepth(float pupil)
+        {
+            return PupilFront(pupil) - PupilCentre(pupil);
+        }
+
+        /// <summary>
+        /// The nearest a closed lid comes to the eye's middle, in eye radii: the middle of a facet, half
+        /// a segment and half a ring away from its corners.
+        /// </summary>
+        public static float LidInside => LidGrow * Mathf.Cos(Mathf.PI / LidSegments) * Mathf.Cos(Mathf.PI / (4f * LidRings));
 
         /// <summary>The bones of one eye.</summary>
         public sealed class Eye
@@ -126,6 +182,36 @@ namespace PoliticalShift.Characters
             return eyeY > 0f ? eyeY : 1.54f;
         }
 
+        /// <summary>The radius of an eye of <paramref name="style"/> (capsule space) - the generator keeps them clear of hats and noses with it (#3656).</summary>
+        public static float EyeRadius(EyeStyle style)
+        {
+            return style switch
+            {
+                EyeStyle.Button => 0.05f,
+                EyeStyle.Googly => 0.085f,
+                EyeStyle.Cyclops => 0.1f,
+                _ => 0.068f,
+            };
+        }
+
+        /// <summary>How far the eyes of <paramref name="style"/> sit to either side of the middle of the face (#3656).</summary>
+        public static float EyeSpacing(EyeStyle style)
+        {
+            return style switch
+            {
+                EyeStyle.Button => 0.15f,
+                EyeStyle.Googly => 0.17f,
+                EyeStyle.Cyclops => 0f,
+                _ => 0.155f,
+            };
+        }
+
+        /// <summary>The height of the mouth (capsule space, before the leg lift): in the lower part of where the kit's mouth was.</summary>
+        public static float MouthHeight(HumanLook look)
+        {
+            return look.MouthBottom > 0f ? look.MouthBottom + 0.035f : 1.1f;
+        }
+
         /// <summary>The capsule's distance from its axis at height <paramref name="y"/> (capsule space).</summary>
         public static float SurfaceRadius(float y)
         {
@@ -166,22 +252,21 @@ namespace PoliticalShift.Characters
             Vector2 hair = look.Hair == HairStyle.Bald ? look.Skin.Shifted(-0.35f).ToUv() : look.HairColor.ToUv();
 
             // Eyes.
-            float radius;
             float[] sides;
-            float spacing;
+            float radius = EyeRadius(look.Eyes);
             switch (look.Eyes)
             {
-                case EyeStyle.Button: radius = 0.05f; sides = new[] { -1f, 1f }; spacing = 0.15f; break;
-                case EyeStyle.Googly: radius = 0.085f; sides = new[] { -1f, 1f }; spacing = 0.17f; break;
-                case EyeStyle.Cyclops: radius = 0.1f; sides = new[] { 0f }; spacing = 0f; break;
-                default: radius = 0.068f; sides = new[] { -1f, 1f }; spacing = 0.155f; break;
+                case EyeStyle.Cyclops: sides = new[] { 0f }; break;
+                default: sides = new[] { -1f, 1f }; break;
             }
+
+            float spacing = EyeSpacing(look.Eyes);
 
             bones.EyeRadius = radius;
             bones.VisibleAngle = Mathf.Acos(SocketDepth) * Mathf.Rad2Deg;
             bones.EyesRoot = NewBone(null, "Eyes", head, OnSurface(0f, eyeY, out Vector3 eyesNormal) + Vector3.up * lift,
                 Quaternion.LookRotation(eyesNormal, Vector3.up), visual);
-            float pupil = look.Eyes == EyeStyle.Googly ? 0.55f : 0.42f;
+            float pupil = look.Eyes == EyeStyle.Googly ? GooglyPupil : RoundPupil;
             foreach (float side in sides)
             {
                 Vector3 surface = OnSurface(side * spacing, eyeY, out Vector3 normal) + Vector3.up * lift;
@@ -199,11 +284,13 @@ namespace PoliticalShift.Characters
                 if (!button)
                 {
                     float rp = radius * pupil;
-                    mesh.AddEllipsoid(Index(bones, eye.Pupil), eye.Pupil, new Vector3(0f, 0f, -rp * 0.15f), new Vector3(rp, rp, rp * 0.35f), ink, 12, 6);
+                    // The pupil bone sits on the eye's front (z = radius); the shape stays inside the closed lid (#3670).
+                    mesh.AddEllipsoid(Index(bones, eye.Pupil), eye.Pupil, new Vector3(0f, 0f, (PupilCentre(pupil) - 1f) * radius),
+                        new Vector3(rp, rp, PupilHalfDepth(pupil) * radius), ink, 12, 6);
                 }
 
-                mesh.AddHemisphere(Index(bones, eye.LidTop), eye.LidTop, radius * LidGrow, true, skin, 14, 6);
-                mesh.AddHemisphere(Index(bones, eye.LidBottom), eye.LidBottom, radius * LidGrow, false, skin, 14, 6);
+                mesh.AddHemisphere(Index(bones, eye.LidTop), eye.LidTop, radius * LidGrow, true, skin, LidSegments, LidRings);
+                mesh.AddHemisphere(Index(bones, eye.LidBottom), eye.LidBottom, radius * LidGrow, false, skin, LidSegments, LidRings);
 
                 // The special eyes lie on the face where the eye would show.
                 Vector3 front = new Vector3(0f, 0f, radius * SocketDepth + 0.004f);
@@ -265,11 +352,7 @@ namespace PoliticalShift.Characters
 
             // Mouth: two lips of LipPoints each, the dark inside between them, teeth and tongue.
             // In the lower part of where the kit's mouth was: below the nose, which can be big.
-            float mouthY = look.MouthBottom + 0.035f;
-            if (look.MouthBottom <= 0f)
-            {
-                mouthY = 1.1f;
-            }
+            float mouthY = MouthHeight(look);
 
             Vector3 mouthSurface = OnSurface(0f, mouthY, out Vector3 mouthNormal) + Vector3.up * lift;
             bones.MouthSurfaceRadius = SurfaceRadius(mouthY);

@@ -1,5 +1,6 @@
 using System.Reflection;
 using NUnit.Framework;
+using PoliticalShift;
 using PoliticalShift.Tools;
 using PoliticalShift.Voters;
 using UnityEngine;
@@ -7,8 +8,9 @@ using UnityEngine;
 /**
  * The water pistol's stream (#3548): a tank of 100 that the stream drains while the button
  * is held (10 a second by default), empty it stops, a water cooler fills it up again, the
- * slot bar shows the whole fill level ("73"). A voter in the stream gets wet once and the
- * guards hear of it once, not every frame. The dart blaster keeps its single shots.
+ * slot bar shows the whole fill level ("73"). A voter in the stream takes one squirt per
+ * stream (#3678) and the guards hear it once, not every frame - but they see every frame of
+ * it (#3658). The dart blaster keeps its single shots.
  */
 public class WaterGunStreamTests
 {
@@ -105,43 +107,56 @@ public class WaterGunStreamTests
     }
 
     [Test]
-    public void VoterInTheStream_GetsWetOnce_AndIsReportedOnce()
+    public void VoterInTheStream_IsSquirtedOncePerStream_IsHeardOnce_AndSeenEveryFrame()
     {
-        // What PlayerWaterGun.Fire does every frame the voter is in the stream.
+        // What PlayerWaterGun.Fire does every frame a big voter is in the stream (#3658, #3678):
+        // one squirt - its damage - per stream, heard once, seen every frame.
         var hits = new StreamHits();
         var voter = new object();
-        bool wet = false;
-        int splashes = 0, reports = 0;
+        const int maxHp = BonkRules.DefaultMaxHp;
+        int taken = 0, squirts = 0, seen = 0, heard = 0, loud = 0;
 
         void Frames(int count)
         {
             for (int i = 0; i < count; i++)
             {
-                if (!hits.IsFirst(voter))
+                bool first = hits.IsFirst(voter);
+                HitReaction reaction = HitReaction.Ignored;
+                if (first)
                 {
-                    continue;
+                    squirts++;
+                    taken += BonkRules.DefaultSplashDamage;
+                    reaction = BonkRules.ForWeapon(
+                        BonkRules.ReactionTo(VoterType.Normal, BonkRules.Taken(taken, maxHp), VoterState.Waiting, false), PlayerAttack.Water);
                 }
 
-                splashes++;
-                HitReaction reaction = SplashRules.ReactionTo(wet, VoterState.Waiting);
-                if (reaction != HitReaction.Ignored)
+                if (PlayerWeapons.Reports(true, false))
                 {
-                    wet = true;
-                    reports++;
+                    seen++;
+                    if (first)
+                    {
+                        heard++;
+                        loud += PlayerWeapons.NoiseOf(reaction) >= GameNoise.Hit ? 1 : 0;
+                    }
                 }
             }
         }
 
         Frames(90);
-        Assert.IsTrue(wet);
-        Assert.AreEqual(1, splashes, "one splash on it, not one per frame");
-        Assert.AreEqual(1, reports, "the guards hear of it once");
+        Assert.AreEqual(1, squirts, "one squirt on it, not one per frame");
+        Assert.AreEqual(BonkRules.DefaultSplashDamage, taken, "one squirt's damage, however long it is held");
+        Assert.AreEqual(90, seen, "a guard sees every frame of it");
+        Assert.AreEqual(1, heard, "heard once");
+        Assert.AreEqual(1, loud, "with the cry of the voter");
 
-        // A new stream at the same voter: it is wet already and ignores the water.
+        // A new stream at the same voter: another squirt, it hurts again (#3678) - and is seen all the same.
         hits.Clear();
         Frames(90);
-        Assert.AreEqual(2, splashes);
-        Assert.AreEqual(1, reports, "wet already: no new report");
+        Assert.AreEqual(2, squirts);
+        Assert.AreEqual(2 * BonkRules.DefaultSplashDamage, taken);
+        Assert.AreEqual(180, seen, "seen all the same (#3658)");
+        Assert.AreEqual(2, heard, "heard once more, for the new stream");
+        Assert.AreEqual(2, loud, "and as loud: wet already, it still takes the damage");
     }
 
     [Test]

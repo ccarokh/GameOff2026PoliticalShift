@@ -151,6 +151,18 @@ MonoBehaviour:
     m_Key: water_tank_full
     m_Metadata:
       m_Items: []
+  - m_Id: 6482520476061696
+    m_Key: time_card_take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6482520522199040
+    m_Key: punch_needs_time_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6592589368758272
+    m_Key: punch_needs_upgrade
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

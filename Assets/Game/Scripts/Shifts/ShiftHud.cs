@@ -14,7 +14,8 @@ namespace PoliticalShift.Shifts
      *   it does not stop the game.
      * - the objective line at the bottom while there is nothing left to do ("Nothing left to
      *   do - punch out to end the shift"), and before the shift what to do first ("Punch in
-     *   at the clock - then the door opens", #3532).
+     *   at the clock - then the door opens", #3532). On shift the day guide (#3692) speaks
+     *   there until it was followed once: "Vote in a free booth", "change clothes at the mirror".
      * - the fast forward banner ("FAST FORWARD x8") with the key that brings the view back.
      * - the one-time info card that explains the clock the first time ever. Like every card
      *   in this game it stops the game time (a GameSpeed hold) and closes by holding the left
@@ -49,6 +50,7 @@ namespace PoliticalShift.Shifts
         private Text m_Sub;
         private CanvasGroup m_LineGroup;
         private Text m_Line;
+        private Image m_CutCover;
         private CanvasGroup m_FastGroup;
         private Text m_FastLabel;
         private Text m_FastHint;
@@ -68,6 +70,18 @@ namespace PoliticalShift.Shifts
 
         /// <summary>The line asks the player to punch in first (before the shift, #3532) - wins over the objective.</summary>
         public bool ShowPunchIn { get; set; }
+
+        /// <summary>Before punching in, the time card still hangs on the whiteboard (#3669): the line sends him there first.</summary>
+        public bool NeedsTimeCard { get; set; }
+
+        /// <summary>Before the shift of the second election, nothing bought yet (#3691): the line sends the player to the computer.</summary>
+        public bool NeedsFirstUpgrade { get; set; }
+
+        /// <summary>The day guide's step (#3692, DayGuide): the line sends the player to the booths or the mirror.</summary>
+        public DayGuideStep Guide { get; set; }
+
+        /// <summary>How black the picture is at a camera cut of the fast forward (0..1, #3667). The HUD stays on top.</summary>
+        public float CutFade { get; set; }
 
         /// <summary>
         /// The hint of the clock while the player looks at it ("[E] Punch in", with the hold bar
@@ -176,7 +190,10 @@ namespace PoliticalShift.Shifts
         private void Update()
         {
             GameManager manager = GameManager.Instance;
-            bool quiet = manager == null || manager.IsPaused || manager.IsElectionOver;
+            // Also under the day's end stamp and while the TV switches (#3688): the night's title
+            // card comes with the counting at the very moment the stamp does.
+            bool quiet = manager == null || manager.IsPaused || manager.IsElectionOver
+                         || PoliticalShift.ShiftScreens.ShiftScreenCue.IsDayEnding || global::Hud.TvSwitch.IsBusy;
             float dt = Time.unscaledDeltaTime;
             float fade = dt / FadeSeconds;
 
@@ -194,17 +211,26 @@ namespace PoliticalShift.Shifts
             string prompt = PromptLine.Length > 0 ? PromptLine : InteractorPrompt(manager);
             bool busy = quiet || m_CardOpen || ShowFastForward;
             ShiftLine kind = busy ? ShiftLine.None
-                : ShiftRules.LineKind(prompt.Length > 0, ShowPunchIn, ShowObjective);
+                : ShiftRules.LineKind(prompt.Length > 0, ShowPunchIn, Guide != DayGuideStep.None, ShowObjective);
             m_LineGroup.alpha = Mathf.MoveTowards(m_LineGroup.alpha, kind != ShiftLine.None ? 1f : 0f, fade);
             if (kind == ShiftLine.Prompt)
             {
                 m_Line.text = prompt;
             }
+            else if (kind == ShiftLine.Guide)
+            {
+                m_Line.text = m_Texts.Get(Guide == DayGuideStep.Vote ? "guide_vote" : "guide_change");
+            }
             else if (kind != ShiftLine.None)
             {
-                m_Line.text = m_Texts.Get(kind == ShiftLine.PunchIn ? "shift_objective_punch_in"
+                m_Line.text = m_Texts.Get(kind == ShiftLine.PunchIn
+                        ? NeedsTimeCard ? "shift_objective_time_card" : NeedsFirstUpgrade ? "shift_objective_upgrade" : "shift_objective_punch_in"
                     : ObjectiveKind == ShiftKind.Day ? "shift_objective_day" : "shift_objective_night");
             }
+
+            float cut = ShowFastForward ? Mathf.Clamp01(CutFade) : 0f;
+            m_CutCover.enabled = cut > 0f;
+            m_CutCover.color = new Color(0f, 0f, 0f, cut);
 
             bool fast = ShowFastForward && !quiet;
             m_FastGroup.alpha = Mathf.MoveTowards(m_FastGroup.alpha, fast ? 1f : 0f, fade);
@@ -240,6 +266,11 @@ namespace PoliticalShift.Shifts
         {
             Canvas canvas = HudUi.Canvas("Shift HUD", SortingOrder, transform);
             Transform root = canvas.transform;
+
+            // First, so everything of this HUD stays on top of the dip to black (#3667).
+            m_CutCover = HudUi.Image("Cut", root, Color.black);
+            HudUi.Fill(m_CutCover.rectTransform);
+            m_CutCover.enabled = false;
 
             BuildTitle(root);
             BuildLine(root);

@@ -91,6 +91,7 @@ namespace PoliticalShift.Characters
         float m_BlinkStart = -1f;
         float m_NextBlink;
         bool m_Dirty;
+        float m_Talk;
 
         /// <summary>The face as it shows now (mid-blend included).</summary>
         public FaceParams Current => m_Current;
@@ -301,10 +302,52 @@ namespace PoliticalShift.Characters
                 changed = true;
             }
 
+            changed |= m_Talk > 0f;
             if (changed)
             {
-                Apply(Animate(m_Current, m_Effects, now + m_TimeOffset), closure);
+                Apply(WithTalk(Animate(m_Current, m_Effects, now + m_TimeOffset), m_Talk), closure);
             }
+        }
+
+        /// <summary>
+        /// How far the mouth is open for talking, on top of the expression (0..1, #3589): whoever
+        /// lets the figure speak sets it while the voice runs (TalkOpen), and 0 when it is done -
+        /// the mouth goes with the voice.
+        /// </summary>
+        public float Talk
+        {
+            get => m_Talk;
+            set
+            {
+                value = Mathf.Clamp01(value);
+                if (!Mathf.Approximately(value, m_Talk))
+                {
+                    m_Talk = value;
+                    m_Dirty = true;
+                }
+            }
+        }
+
+        /// <summary>How many times a second the mouth opens and shuts while talking (#3589).</summary>
+        public const float TalkHertz = 5.5f;
+
+        /// <summary>How far a talking mouth is open at <paramref name="time"/> (s, #3589): never quite shut, opening and shutting TalkHertz times a second.</summary>
+        public static float TalkOpen(float time)
+        {
+            return 0.2f + 0.6f * Mathf.Abs(Mathf.Sin(time * TalkHertz * Mathf.PI));
+        }
+
+        /// <summary><paramref name="face"/> with the mouth at least <paramref name="talk"/> open (#3589), a little round - an expression's own open mouth stays.</summary>
+        public static FaceParams WithTalk(FaceParams face, float talk)
+        {
+            if (talk <= 0f)
+            {
+                return face;
+            }
+
+            face.MouthOpen = Mathf.Max(face.MouthOpen, talk);
+            face.MouthRound = Mathf.Max(face.MouthRound, 0.35f * talk);
+            return face;
         }
 
         /// <summary>

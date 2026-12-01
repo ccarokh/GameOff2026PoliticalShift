@@ -79,11 +79,6 @@ namespace PoliticalShift.Voters
         /// <summary>A new place closer than this to the current target is no change.</summary>
         private const float SamePlace = 0.05f;
 
-        /// <summary>
-        /// The agent is this much (m) wider than the body: avoidance then gives way a little
-        /// earlier, so two voters squeezing past each other don't overlap.
-        /// </summary>
-        private const float AvoidanceMargin = 0.05f;
 
         [Tooltip("Speed while walking to the queue, the booth or the door (m/s).")]
         [SerializeField, Min(0.1f)]
@@ -92,6 +87,9 @@ namespace PoliticalShift.Voters
         [Tooltip("Speed while fleeing to the door (m/s).")]
         [SerializeField, Min(0.1f)]
         private float m_FleeSpeed = 3.5f;
+
+        /// <summary>How fast it runs off as a share of FleeSpeed (#3678, FleeStyleRules.SpeedFactor): 1 until a hit drives it off.</summary>
+        private float m_FleeSpeedFactor = 1f;
 
         [Tooltip("Current state (read only, for debugging).")]
         [SerializeField]
@@ -138,8 +136,8 @@ namespace PoliticalShift.Voters
         /// <summary>When it last flinched at the water (Time.time), for SplashRules.FlinchCooldown.</summary>
         private float m_FlinchedAt = float.NegativeInfinity;
 
-        /// <summary>Its own avoidance priority, while it stands for the water with the highest one (-1 = not standing).</summary>
-        private int m_FlinchPriority = -1;
+        /// <summary>Its avoidance priority while on its way (#3587, VoterAvoidance); standing it has the highest.</summary>
+        private int m_WalkingPriority = VoterAvoidance.WalkingPriorities.x;
 
         /// <summary>The step back from the water still to go (#3609): seconds and which way, at what speed.</summary>
         private float m_RecoilLeft;
@@ -302,10 +300,16 @@ namespace PoliticalShift.Voters
         /// <summary>Hits taken so far.</summary>
         public int Hits { get; private set; }
 
-        /// <summary>Squirted with the water pistol (#3548): it walks home and doesn't react to water again.</summary>
+        /// <summary>What hit it last (#3678): how it runs off depends on it (FleeStyleRules).</summary>
+        public PoliticalShift.Tools.PlayerAttack LastWeapon { get; private set; } = PoliticalShift.Tools.PlayerAttack.Hammer;
+
+        /// <summary>How it runs off, once it has had enough (#3678, FleeStyleRules); set when it starts to flee from a hit.</summary>
+        public FleeStyle FleeStyle { get; private set; } = FleeStyle.Hurt;
+
+        /// <summary>Squirted with the water pistol (#3548): wet, it drips (#3678: it no longer walks home at once).</summary>
         public bool IsWet { get; private set; }
 
-        /// <summary>Nerfed (#3550) - by a foam dart or whatever calls TakeNerf: annoyed, it walks home, and doesn't react again.</summary>
+        /// <summary>Nerfed (#3550) - hit by a foam dart or whatever calls TakeNerf (#3678: it no longer walks home at once).</summary>
         public bool IsNerfed { get; private set; }
 
         /// <summary>
@@ -334,11 +338,14 @@ namespace PoliticalShift.Voters
             set => Health.Reset(Mathf.Max(1, value));
         }
 
-        /// <summary>From this much health left a hit only shoves the player back (#3484).</summary>
-        public float PushFrom { get; set; } = BonkRules.DefaultPushFrom;
+        /// <summary>From this share of its health taken the voter fights back (#3678); below it a hit only annoys.</summary>
+        public float FightFrom { get; set; } = BonkRules.DefaultFightFrom;
 
-        /// <summary>Below this much health left the voter runs, unless it is a stayer (#3484).</summary>
-        public float FleeBelow { get; set; } = BonkRules.DefaultFleeBelow;
+        /// <summary>From this share of its health taken the voter runs, unless it is a stayer (#3678).</summary>
+        public float FleeFrom { get; set; } = BonkRules.DefaultFleeFrom;
+
+        /// <summary>The share of its health it has taken so far (0..1, #3678).</summary>
+        public float Taken => BonkRules.Taken(Health.Max - Health.Current, Health.Max);
 
         /// <summary>How far (m) a push shoves the player back.</summary>
         public float PushDistance { get; set; } = BonkRules.DefaultPushDistance;
@@ -481,6 +488,9 @@ namespace PoliticalShift.Voters
 
                 // Its own glasses: no hat that doesn't go with glasses.
                 CharacterGenome.DropHatOffOutfitGlasses(catalog, genome);
+
+                // The eyes for the headwear worn in it (#3679).
+                CharacterGenome.FitEyesToHeadwear(catalog, genome);
             }
 
             VoterPartyMarkers.Choice choice = VoterPartyMarkers.Roll(seed);
@@ -522,14 +532,17 @@ namespace PoliticalShift.Voters
             HumanRagdoll.IgnoreForAllDown(capsule);
 
             var agent = go.AddComponent<NavMeshAgent>();
-            agent.radius = radius + AvoidanceMargin;
+            // A little wider than the body (VoterAvoidance.Margin): avoidance gives way earlier.
+            agent.radius = radius + VoterAvoidance.Margin;
             agent.height = height;
             agent.angularSpeed = 360f;
             agent.acceleration = 8f;
             agent.stoppingDistance = DefaultStoppingDistance;
-            // Somebody has to give way in a crowd; a fixed random priority per voter keeps
-            // two of them from pushing into each other forever.
-            agent.avoidancePriority = UnityEngine.Random.Range(30, 70);
+            // Somebody has to give way in a crowd; a fixed random priority per voter on its way
+            // keeps two of them from pushing into each other forever - standing it is the most
+            // important (VoterAvoidance, LateUpdate).
+            int walkingPriority = VoterAvoidance.RollWalkingPriority(UnityEngine.Random.value);
+            agent.avoidancePriority = walkingPriority;
             agent.Warp(hit.position);
 
             // Never bake a voter into the NavMesh, should it be rebuilt while the voter is around.
@@ -539,6 +552,7 @@ namespace PoliticalShift.Voters
             go.AddComponent<AgentWallGuard>().Radius = radius;
 
             var voter = go.AddComponent<VoterNpc>();
+            voter.m_WalkingPriority = walkingPriority;
             voter.Seed = seed;
             voter.ShowsHands = handsShow;
             voter.Appearance = appearance;
@@ -835,54 +849,85 @@ namespace PoliticalShift.Voters
         }
 
         /// <summary>
-        /// Hit with the bat from <paramref name="from"/> (the player's position): flashes, gets
-        /// pushed back and reacts by its type (BonkRules.ReactionTo). Returns the reaction;
-        /// Ignored while knocked out.
+        /// Hit with the hammer from <paramref name="from"/> (the player's position) for the
+        /// hammer's damage (WeaponDamage): flashes, gets pushed back and reacts by what it has
+        /// taken (BonkRules.ReactionTo). Returns the reaction; Ignored while knocked out.
         /// </summary>
         public HitReaction TakeHit(Vector3 from)
         {
-            return TakeHit(from, BonkRules.DefaultBatDamage);
+            return TakeHit(from, PoliticalShift.Tools.WeaponDamage.Current.Hammer);
         }
 
         /// <summary>
         /// Hit from <paramref name="from"/> for <paramref name="damage"/> points (#3484): the
-        /// damage comes off the health first, and what is left of it decides what the voter
-        /// does (BonkRules.ReactionTo) - a shove back while it is hardly hurt, a fight in the
-        /// middle, running near the end, and the floor when nothing is left. A voter already
-        /// lying on the floor takes no damage at all.
+        /// damage comes off the health first, and the share of it taken decides what the voter
+        /// does (BonkRules.ReactionTo, #3678) - a shove back while it is hardly hurt, a fight
+        /// from 30 %, running from 80 %, and the floor at 100 %. A voter already lying on the
+        /// floor takes no damage at all.
         /// </summary>
         public HitReaction TakeHit(Vector3 from, int damage)
+        {
+            HitReaction reaction = Damage(damage, PoliticalShift.Tools.PlayerAttack.Hammer);
+            if (reaction == HitReaction.Ignored)
+            {
+                return reaction;
+            }
+
+            m_FlashLeft = FlashSeconds;
+            m_KnockbackLeft = KnockbackSeconds;
+            m_KnockbackSpeed = KnockbackDistance / KnockbackSeconds;
+            m_KnockbackDirection = Vector3.ProjectOnPlane(transform.position - from, Vector3.up).normalized;
+            reaction = Act(reaction, false);
+
+            // Every hit that doesn't knock it out makes it stagger first (#3496): it stumbles
+            // in the direction of the hit, then carries on with its reaction.
+            Stagger(reaction == HitReaction.KnockOut ? 0f : StaggerSeconds);
+            Hit?.Invoke(this, reaction);
+            return reaction;
+        }
+
+        /// <summary>
+        /// <paramref name="damage"/> of <paramref name="weapon"/> off the health (#3678) and the
+        /// reaction to what is taken now (BonkRules.ReactionTo, as the weapon shows it:
+        /// BonkRules.ForWeapon). Counts the hit and remembers the weapon. Ignored - and nothing
+        /// taken - while knocked out.
+        /// </summary>
+        private HitReaction Damage(int damage, PoliticalShift.Tools.PlayerAttack weapon)
         {
             if (State == VoterState.KnockedOut)
             {
                 return HitReaction.Ignored;
             }
 
-            Health.TakeDamage(damage);
-            HitReaction reaction = BonkRules.ReactionTo(Type, Health.Fraction, State, IsStayer, PushFrom, FleeBelow);
-            if (reaction == HitReaction.Ignored)
+            Health.TakeDamage(Mathf.Max(0, damage));
+            HitReaction reaction = BonkRules.ForWeapon(BonkRules.ReactionTo(Type, Taken, State, IsStayer, FightFrom, FleeFrom), weapon);
+            if (reaction != HitReaction.Ignored)
             {
-                return reaction;
+                Hits++;
+                LastWeapon = weapon;
             }
 
-            Hits++;
-            m_FlashLeft = FlashSeconds;
-            m_KnockbackLeft = KnockbackSeconds;
-            m_KnockbackSpeed = KnockbackDistance / KnockbackSeconds;
-            m_KnockbackDirection = Vector3.ProjectOnPlane(transform.position - from, Vector3.up).normalized;
+            return reaction;
+        }
 
+        /// <summary>
+        /// Does what <paramref name="reaction"/> asks for (#3678): runs off (FleeStyleRules), goes
+        /// down, fights back - with its fists after a punch (#3556) - or shoves the player back.
+        /// A fight or a shove without a player to do it to is an ordinary hit (CarryOn).
+        /// </summary>
+        private HitReaction Act(HitReaction reaction, bool withFists)
+        {
             switch (reaction)
             {
                 case HitReaction.Flee:
-                    Flee();
+                    RunOff();
                     break;
                 case HitReaction.KnockOut:
                     KnockOut();
                     break;
                 case HitReaction.FightBack:
-                    if (!Fight())
+                    if (!Fight(withFists))
                     {
-                        // Nobody to fight (no player): carry on.
                         reaction = HitReaction.CarryOn;
                     }
 
@@ -896,29 +941,36 @@ namespace PoliticalShift.Voters
                     break;
             }
 
-            // Every hit that doesn't knock it out makes it stagger first (#3496): it stumbles
-            // in the direction of the hit, then carries on with its reaction.
-            if (reaction == HitReaction.KnockOut)
-            {
-                m_StaggerLeft = 0f;
-            }
-            else
-            {
-                m_StaggerLeft = StaggerSeconds;
-                if (m_Agent.enabled && m_Agent.isOnNavMesh)
-                {
-                    m_Agent.isStopped = true;
-                    m_Agent.velocity = Vector3.zero;
-                }
-
-                if (Actions != null)
-                {
-                    Actions.PlayStagger(StaggerSeconds, UnityEngine.Random.value < 0.5f);
-                }
-            }
-
-            Hit?.Invoke(this, reaction);
             return reaction;
+        }
+
+        /// <summary>Runs off after a hit (#3678): the way it runs depends on what hit it and how often (FleeStyleRules).</summary>
+        private void RunOff()
+        {
+            FleeStyle = FleeStyleRules.Choose(LastWeapon, Hits);
+            m_FleeSpeedFactor = FleeStyleRules.SpeedFactor(FleeStyle);
+            Flee();
+        }
+
+        /// <summary>Stumbles for <paramref name="seconds"/> (#3496): stands, plays the stagger; 0 = none.</summary>
+        private void Stagger(float seconds)
+        {
+            m_StaggerLeft = seconds;
+            if (seconds <= 0f)
+            {
+                return;
+            }
+
+            if (m_Agent.enabled && m_Agent.isOnNavMesh)
+            {
+                m_Agent.isStopped = true;
+                m_Agent.velocity = Vector3.zero;
+            }
+
+            if (Actions != null)
+            {
+                Actions.PlayStagger(seconds, UnityEngine.Random.value < 0.5f);
+            }
         }
 
         /// <summary>
@@ -948,16 +1000,17 @@ namespace PoliticalShift.Voters
         }
 
         /// <summary>
-        /// Punched by the player's fist from <paramref name="from"/> (#3552, FistRules): flashes,
-        /// is shoved back by <paramref name="settings"/>' distance (along the NavMesh, never into
-        /// a wall) and staggers for a moment. Never a KO and never sent home - the punch doesn't
-        /// count towards the hammer's hits; a defiant voter hits back (Fight). Raises Hit like
-        /// a hammer blow, so voice and mood react. Ignored while knocked out.
+        /// Punched by the player's fist from <paramref name="from"/> (#3552): the punch's damage
+        /// (WeaponDamage) comes off the health and the voter reacts on the same scale as to the
+        /// hammer (#3678) - annoyed, fighting back (with its fists, #3556), running or down. It
+        /// flashes, is shoved back by <paramref name="settings"/>' distance (along the NavMesh,
+        /// never into a wall) and staggers for a moment. Raises Hit like a hammer blow, so
+        /// voice and mood react. Ignored while knocked out.
         /// </summary>
         public HitReaction TakePunch(Vector3 from, FistSettings settings)
         {
             settings ??= new FistSettings();
-            HitReaction reaction = FistRules.ReactionTo(Type, IsStayer, State, settings.DefiantHitsBack);
+            HitReaction reaction = Damage(PoliticalShift.Tools.WeaponDamage.Current.Punch, PoliticalShift.Tools.PlayerAttack.Punch);
             if (reaction == HitReaction.Ignored)
             {
                 return reaction;
@@ -967,67 +1020,59 @@ namespace PoliticalShift.Voters
             m_KnockbackLeft = settings.ShoveDistance > 0f ? settings.ShoveSeconds : 0f;
             m_KnockbackSpeed = settings.ShoveDistance / Mathf.Max(0.01f, settings.ShoveSeconds);
             m_KnockbackDirection = Vector3.ProjectOnPlane(transform.position - from, Vector3.up).normalized;
+            reaction = Act(reaction, true);
 
-            // Punched, it hits back with its fists (#3556).
-            if (reaction == HitReaction.FightBack && !Fight(true))
-            {
-                // Nobody to fight (no player): carry on.
-                reaction = HitReaction.CarryOn;
-            }
-
-            float stagger = Mathf.Min(settings.StaggerSeconds, StaggerSeconds);
-            if (stagger > 0f)
-            {
-                m_StaggerLeft = stagger;
-                if (m_Agent.enabled && m_Agent.isOnNavMesh)
-                {
-                    m_Agent.isStopped = true;
-                    m_Agent.velocity = Vector3.zero;
-                }
-
-                if (Actions != null)
-                {
-                    Actions.PlayStagger(stagger, UnityEngine.Random.value < 0.5f);
-                }
-            }
-
+            Stagger(reaction == HitReaction.KnockOut ? 0f : Mathf.Min(settings.StaggerSeconds, StaggerSeconds));
             Hit?.Invoke(this, reaction);
             return reaction;
         }
 
         /// <summary>
-        /// Squirted with the water pistol (#3548, SplashRules): the voter gets wet, drips and
-        /// walks home - out of the queue, away from its booth or out of a fight, no KO. Its vote
-        /// is lost: one vote fewer for the party it would have voted for. Already wet or knocked
-        /// out: Ignored. Already on its way out: it just gets wet.
+        /// Squirted with the water pistol (#3548) - one stream on it, however long, is one squirt
+        /// (PlayerWaterGun): the squirt's damage (WeaponDamage) comes off the health and the
+        /// voter reacts on the same scale as to the hammer (#3678). Hardly hurt it is Soaked and
+        /// carries on - it no longer walks home at once; from 30 % it fights back, from 80 % it
+        /// runs, dripping (FleeStyleRules), at 100 % it goes down. Ignored while knocked out.
         ///
         /// It shows it (#3609): it stands for a moment, flinches with its arms up in front of
         /// its face and shakes the water off (Splashed - the face and the shout are VoterMood's
-        /// and VoterVoice's), then goes. Already wet, it only flinches again, Ignored as before.
-        /// With the flinch it steps back from the water (out of <paramref name="from"/>, if known).
+        /// and VoterVoice's); wet already, it only flinches again. With the flinch it steps back
+        /// from the water (out of <paramref name="from"/>, if known).
         /// </summary>
         public HitReaction TakeSplash(Vector3? from = null)
         {
-            HitReaction reaction = SplashRules.ReactionTo(IsWet, State);
+            return TakeSplash(from, PoliticalShift.Tools.WeaponDamage.Current.Squirt);
+        }
+
+        /// <summary>As <see cref="TakeSplash(Vector3?)"/>, for <paramref name="damage"/> points.</summary>
+        public HitReaction TakeSplash(Vector3? from, int damage)
+        {
+            bool first = !IsWet;
+            HitReaction reaction = Damage(damage, PoliticalShift.Tools.PlayerAttack.Water);
             if (reaction == HitReaction.Ignored)
             {
-                if (SplashRules.FlinchesAgain(IsWet, State, Time.time - m_FlinchedAt))
-                {
-                    Flinch(false, from);
-                }
-
                 return reaction;
             }
 
-            IsWet = true;
-            PoliticalShift.Tools.WaterEffects.AddDrips(transform, Size.y);
-            if (SplashRules.GoesHome(State))
+            if (first)
             {
-                Leave();
+                IsWet = true;
+                PoliticalShift.Tools.WaterEffects.AddDrips(transform, Size.y);
+                Soaked?.Invoke(this);
             }
 
-            Soaked?.Invoke(this);
-            Flinch(true, from);
+            if (reaction != HitReaction.KnockOut && (first || SplashRules.FlinchesAgain(true, State, Time.time - m_FlinchedAt)))
+            {
+                Flinch(first, from);
+            }
+
+            reaction = Act(reaction, false);
+            if (reaction != HitReaction.Soaked)
+            {
+                // More than wet: the voice and the face answer the fight, the run or the fall.
+                Hit?.Invoke(this, reaction);
+            }
+
             return reaction;
         }
 
@@ -1047,15 +1092,10 @@ namespace PoliticalShift.Voters
             {
                 m_Agent.velocity = Vector3.zero;
 
-                // The others walk round it instead of pushing it along: a stopped agent is still
-                // shoved by the crowd - measured, the queue moving up into its place carried a
+                // The others walk round it instead of pushing it along (VoterAvoidance): stopped,
+                // it stands - measured, without that the queue moving up into its place carried a
                 // flinching voter up to 1.4 m.
-                if (m_FlinchPriority < 0)
-                {
-                    m_FlinchPriority = m_Agent.avoidancePriority;
-                }
-
-                m_Agent.avoidancePriority = 0;
+                UpdateAvoidance();
             }
 
             Splashed?.Invoke(this, first);
@@ -1084,33 +1124,41 @@ namespace PoliticalShift.Voters
         }
 
         /// <summary>
-        /// Nerfed (#3550, NerfRules) by something from <paramref name="from"/> - a foam dart, or
-        /// whatever else nerfs voters later: the voter huffs towards it, looks annoyed (VoterMood)
-        /// and walks home - out of the queue, away from its booth or out of a fight, no KO. Its
-        /// vote is lost: one vote fewer for the party it would have voted for. Already nerfed or
-        /// knocked out: Ignored. Already on its way out: it just is annoyed.
+        /// Nerfed (#3550) by something from <paramref name="from"/> - a foam dart, or whatever else
+        /// nerfs voters later: the dart's damage (WeaponDamage) comes off the health and the voter
+        /// reacts on the same scale as to the hammer (#3678). Hardly hurt it huffs towards it,
+        /// looks annoyed (VoterMood) and carries on - it no longer walks home at once; from 30 %
+        /// it fights back, from 80 % it walks off grumbling (FleeStyleRules), at 100 % it goes
+        /// down. Ignored while knocked out.
         /// </summary>
         public HitReaction TakeNerf(Vector3 from)
         {
-            HitReaction reaction = NerfRules.ReactionTo(IsNerfed, State);
+            return TakeNerf(from, PoliticalShift.Tools.WeaponDamage.Current.Dart);
+        }
+
+        /// <summary>As <see cref="TakeNerf(Vector3)"/>, for <paramref name="damage"/> points.</summary>
+        public HitReaction TakeNerf(Vector3 from, int damage)
+        {
+            HitReaction reaction = Damage(damage, PoliticalShift.Tools.PlayerAttack.Dart);
             if (reaction == HitReaction.Ignored)
             {
                 return reaction;
             }
 
             IsNerfed = true;
-            if (TryGetComponent(out VoterShoveGesture huff))
+            if (reaction != HitReaction.KnockOut && TryGetComponent(out VoterShoveGesture huff))
             {
                 huff.Play(from - transform.position);
             }
 
-            if (NerfRules.GoesHome(State))
-            {
-                Leave();
-            }
-
+            reaction = Act(reaction, false);
             Nerfed?.Invoke(this, from);
             AnyNerfed?.Invoke(this, from);
+            if (reaction != HitReaction.Nerfed)
+            {
+                Hit?.Invoke(this, reaction);
+            }
+
             return reaction;
         }
 
@@ -1223,12 +1271,6 @@ namespace PoliticalShift.Voters
                 }
 
                 m_FlinchLeft = 0f;
-                if (m_Agent != null && m_FlinchPriority >= 0)
-                {
-                    m_Agent.avoidancePriority = m_FlinchPriority;
-                    m_FlinchPriority = -1;
-                }
-
                 ApplyState();
             }
 
@@ -1287,7 +1329,7 @@ namespace PoliticalShift.Voters
 
             // Turn first, then walk: a voter whose way lies behind it hardly moves until it
             // faces it, instead of walking backwards while the agent turns it (#3494).
-            m_Agent.speed = VoterStateMachine.SpeedFor(State, m_WalkSpeed, m_FleeSpeed)
+            m_Agent.speed = VoterStateMachine.SpeedFor(State, m_WalkSpeed, m_FleeSpeed * m_FleeSpeedFactor)
                 * TurnSpeedFactor(transform.forward, m_Agent.desiredVelocity);
 
             // Round something it was stuck at (#3587): getting to the detour is no arriving.
@@ -1334,6 +1376,8 @@ namespace PoliticalShift.Voters
 
         private void LateUpdate()
         {
+            UpdateAvoidance();
+
             // Voters stand upright. Should anything ever tilt one, say so once and stand it up again.
             Vector3 euler = transform.eulerAngles;
             if (Mathf.Abs(Mathf.DeltaAngle(euler.x, 0f)) > 0.5f || Mathf.Abs(Mathf.DeltaAngle(euler.z, 0f)) > 0.5f)
@@ -1356,8 +1400,10 @@ namespace PoliticalShift.Voters
         /// Scales the generated look (the "Visual" child) from kit size to human size and
         /// returns the body's width and height (m), headwear not included. Also used by the
         /// figures standing about outside (Bystander, #3554), so they are as big as voters.
+        /// The height follows the genome (VoterBodySize.SizeFor); only a look taller than
+        /// MaxHeight with its hat or hair shrinks (#3630, VoterHeightTests).
         /// </summary>
-        internal static Vector2 FitBody(Transform root, CharacterAppearance appearance, CharacterPartCatalog catalog,
+        public static Vector2 FitBody(Transform root, CharacterAppearance appearance, CharacterPartCatalog catalog,
             VoterBodySize size)
         {
             Vector2 body = size.SizeFor(appearance.Genome.BodyScale, catalog.WidthRange, catalog.HeightRange);
@@ -1380,12 +1426,48 @@ namespace PoliticalShift.Voters
             float top = 0f;
             foreach (Renderer part in visual.GetComponentsInChildren<Renderer>())
             {
-                top = Mathf.Max(top, part.bounds.max.y - root.position.y);
+                top = Mathf.Max(top, TopOf(part, appearance, visual) - root.position.y);
             }
 
             float fit = size.FitFactor(top, body.y);
             visual.localScale *= fit;
             return body * fit;
+        }
+
+        /// <summary>
+        /// How high (world y) <paramref name="part"/> of a look reaches: the skinned body of a
+        /// human look by its head and hair (CharacterAppearance.BodyTop, #3630) - its bounds are
+        /// the box the animation swings in, the face's effects folded away above the head
+        /// included, and every voter came out as one too tall and was shrunk to the same size -
+        /// anything else (hats, costumes, glasses) by its bounds.
+        /// </summary>
+        private static float TopOf(Renderer part, CharacterAppearance appearance, Transform visual)
+        {
+            if (part is SkinnedMeshRenderer && appearance.BodyTop > 0f)
+            {
+                return visual.TransformPoint(new Vector3(0f, appearance.BodyTop, 0f)).y;
+            }
+
+            return part.bounds.max.y;
+        }
+
+        /// <summary>
+        /// Standing, the most important for the others' avoidance; on its way, its own priority
+        /// (#3587, VoterAvoidance) - so nobody walking past shoves a voter out of its place.
+        /// </summary>
+        private void UpdateAvoidance()
+        {
+            if (m_Agent == null || !m_Agent.enabled)
+            {
+                return;
+            }
+
+            bool standing = VoterAvoidance.IsStanding(IsWalking, m_Agent.isOnNavMesh && m_Agent.isStopped);
+            int priority = VoterAvoidance.PriorityFor(standing, m_WalkingPriority);
+            if (m_Agent.avoidancePriority != priority)
+            {
+                m_Agent.avoidancePriority = priority;
+            }
         }
 
         private static Quaternion Upright(Quaternion rotation)
@@ -2026,7 +2108,7 @@ namespace PoliticalShift.Voters
             }
 
             bool fighting = State == VoterState.Fighting;
-            m_Agent.speed = fighting ? FightSettings.ChaseSpeed : VoterStateMachine.SpeedFor(State, m_WalkSpeed, m_FleeSpeed);
+            m_Agent.speed = fighting ? FightSettings.ChaseSpeed : VoterStateMachine.SpeedFor(State, m_WalkSpeed, m_FleeSpeed * m_FleeSpeedFactor);
             if (m_Agent.isOnNavMesh)
             {
                 // Fighting the voter steers the agent itself (UpdateFight); held it stands still,

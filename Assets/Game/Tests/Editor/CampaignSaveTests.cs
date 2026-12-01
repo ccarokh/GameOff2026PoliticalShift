@@ -169,6 +169,32 @@ public class CampaignSaveTests
     }
 
     [Test]
+    public void ACampaignSavedWithTheKeyBefore_IsNoCampaign_AndNoError()
+    {
+        // The key was renamed (#3655): a campaign of the key before can't be read - the game starts as without one.
+        string folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "CampaignSaveTests-" + System.Guid.NewGuid().ToString("N"));
+        try
+        {
+            var before = new EncryptedSavegameService(folder);
+            before.SetPassPhrase("the key before");
+            before.WriteSavegameData(TwoDays(), CampaignSave.FileName);
+
+            var now = new EncryptedSavegameService(folder);
+            now.SetPassPhrase("the key now");
+            Assert.IsNull(now.ReadSavegameData(CampaignSave.FileName));
+            Assert.IsFalse(CampaignSave.TryParse(now.ReadSavegameData(CampaignSave.FileName), out _, out _, out _));
+            Assert.IsTrue(CampaignSave.TryParse(before.ReadSavegameData(CampaignSave.FileName), out _, out Party party, out _), "with its own key");
+            Assert.AreEqual(Party.Blue, party);
+            UnityEngine.TestTools.LogAssert.NoUnexpectedReceived();
+        }
+        finally
+        {
+            if (System.IO.Directory.Exists(folder))
+                System.IO.Directory.Delete(folder, true);
+        }
+    }
+
+    [Test]
     public void TheEditorsSavegames_AreKeptApartFromTheBuilds()
     {
         Assert.AreEqual("campaign", SavegameManager.SlotFor("campaign", false));

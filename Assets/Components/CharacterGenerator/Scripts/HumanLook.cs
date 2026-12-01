@@ -106,6 +106,12 @@ namespace PoliticalShift.Characters
 
         /// <summary>All in black: a long coat worn open, a belt, small dark sunglasses.</summary>
         LongCoat,
+
+        /// <summary>Leather trousers with braces and an embroidered chest strap over a white shirt.</summary>
+        Lederhosen,
+
+        /// <summary>A hanbok: a long blue robe with a crossed white collar, and the gat, a black hat with a wide brim.</summary>
+        Hanbok,
     }
 
     /// <summary>One outfit the generator may roll: its chance and the models that lie on the body.</summary>
@@ -127,8 +133,14 @@ namespace PoliticalShift.Characters
         [Tooltip("The head piece is a pair of glasses: it sits at the height of the eyes (modelled around y = 0) and replaces the eyewear - hat, hair and ears stay.")]
         public bool HeadIsEyewear;
 
-        /// <summary>The head piece covers the head like a hat (the bat cowl).</summary>
-        public bool HasCowl => Head != null && !HeadIsEyewear;
+        [Tooltip("The head piece is a hat (modelled in kit space): it replaces the headwear and the hair lies flat under it, but hair and ears stay.")]
+        public bool HeadIsHat;
+
+        /// <summary>The head piece covers the whole head (the bat cowl): no hat, no hair, no ears.</summary>
+        public bool HasCowl => Head != null && !HeadIsEyewear && !HeadIsHat;
+
+        /// <summary>The head piece is a hat on top of the hair (the gat).</summary>
+        public bool HasHat => Head != null && HeadIsHat && !HeadIsEyewear;
 
         /// <summary>The head piece is worn on the eyes.</summary>
         public bool HasGlasses => Head != null && HeadIsEyewear;
@@ -355,6 +367,9 @@ namespace PoliticalShift.Characters
         public NoseShape Nose;
         public float NoseSize;
 
+        /// <summary>Half the height of the nose (capsule space, CharacterAppearance builds it so): an oval one is flatter.</summary>
+        public float NoseHalfHeight => Nose == NoseShape.Oval ? 0.8f * NoseSize : NoseSize;
+
         /// <summary>Height of the nose centre, between eyes and mouth.</summary>
         public float NoseY;
 
@@ -498,7 +513,7 @@ namespace PoliticalShift.Characters
 
         /// <summary>
         /// <paramref name="look"/> in the clothes of <paramref name="kind"/>: the colours of the
-        /// body bands the outfit's models are made for - grays and yellow, never a party
+        /// body bands the outfit's models are made for - grays, yellow, leather brown, a pale blue - never a party
         /// colour (#3506) - and a fixed length of the coat.
         /// </summary>
         public static HumanLook Dressed(HumanLook look, Outfit kind)
@@ -519,6 +534,20 @@ namespace PoliticalShift.Characters
                 look.Pants = Gray(0.2f);
                 look.StripeTop = Gray(0.95f);       // shirt collar
                 look.StripeTopWidth = 0.03f;
+            }
+            else if (kind == Outfit.Hanbok)
+            {
+                // Wide pale sleeves and white trousers; the robe over them is a model. Its blue is darker and greener than the party blue.
+                look.Shirt = new PaletteColor { Hue = 0.54f, Shade = 0.88f };
+                look.Pants = Gray(0.93f);
+                look.StripeTop = Gray(0.95f);       // collar
+                look.StripeTopWidth = 0.03f;
+            }
+            else if (kind == Outfit.Lederhosen)
+            {
+                look.Shirt = Gray(0.96f);
+                look.Pants = new PaletteColor { Hue = 0.07f, Shade = 0.24f };
+                look.Shoes = new PaletteColor { Hue = 0.07f, Shade = 0.14f };
             }
             else if (kind == Outfit.LongCoat)
             {

@@ -407,5 +407,62 @@ namespace PoliticalShift.Characters.Tests
         {
             typeof(CharacterFace).GetMethod("Update", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(face, null);
         }
+
+        [Test]
+        public void Talking_TheMouthOpensAndShuts_WithTheVoice()
+        {
+            // While a voice speaks the mouth moves (#3589): never quite shut, open now and then, an open mouth stays open.
+            float least = float.MaxValue, most = 0f;
+            for (float t = 0f; t < 1f; t += 0.01f)
+            {
+                float open = CharacterFace.TalkOpen(t);
+                least = Mathf.Min(least, open);
+                most = Mathf.Max(most, open);
+            }
+
+            Assert.Greater(least, 0.1f);
+            Assert.Greater(most, 0.7f);
+            Assert.Greater(most - least, 0.5f, "it moves");
+
+            FaceParams shut = FaceParams.Neutral;
+            Assert.AreEqual(0.6f, CharacterFace.WithTalk(shut, 0.6f).MouthOpen, 1e-5f);
+            Assert.AreEqual(shut.MouthOpen, CharacterFace.WithTalk(shut, 0f).MouthOpen, 1e-5f, "silent: the expression's mouth");
+            FaceParams wide = FaceParams.Neutral;
+            wide.MouthOpen = 1f;
+            Assert.AreEqual(1f, CharacterFace.WithTalk(wide, 0.3f).MouthOpen, 1e-5f, "a wide open mouth stays wide open");
+        }
+
+        [TestCase(FaceRig.RoundPupil)]
+        [TestCase(FaceRig.GooglyPupil)]
+        public void Pupil_StaysInsideTheClosedLid(float pupil)
+        {
+            // #3670: the pupil showed through every blink - in the middle (front) and, on googly eyes, as a ring (rim).
+            float lid = FaceRig.LidInside - 0.015f;
+            Assert.Less(FaceRig.PupilFront(pupil), lid, "front");
+            float centre = FaceRig.PupilCentre(pupil);
+            Assert.Less(Mathf.Sqrt(pupil * pupil + centre * centre), lid, "rim");
+        }
+
+        [TestCase(FaceRig.RoundPupil)]
+        [TestCase(FaceRig.GooglyPupil)]
+        public void Pupil_StillLiesOnTheEye(float pupil)
+        {
+            // Not sunk into the eye: across the whole pupil, out to its rim, it is in front of the eyeball.
+            float centre = FaceRig.PupilCentre(pupil), half = FaceRig.PupilHalfDepth(pupil);
+            for (float u = 0f; u <= 1.0001f; u += 0.1f)
+            {
+                float x = u * pupil;
+                float ball = Mathf.Sqrt(1f - x * x);
+                float front = centre + half * Mathf.Sqrt(Mathf.Max(0f, 1f - u * u));
+                Assert.Greater(front, ball, $"at {u:0.0} of its radius");
+            }
+        }
+
+        [Test]
+        public void RoundPupil_KeepsItsDepth()
+        {
+            // Only the googly pupil had to sink; the round one keeps the depth it always had.
+            Assert.AreEqual(1f - FaceRig.PupilSink * FaceRig.RoundPupil, FaceRig.PupilCentre(FaceRig.RoundPupil), 1e-5f);
+        }
     }
 }

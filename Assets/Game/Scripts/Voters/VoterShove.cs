@@ -9,7 +9,8 @@ namespace PoliticalShift.Voters
 {
     /**
      * A voter on its way gets past the player (#3499): who can step round, walks past; who
-     * can't, shoves after about a second; walking into the player does not happen.
+     * can't, shoves - a player who stays in its way after a third of a second (#3642), one
+     * just crossing it only after about a second; walking into the player does not happen.
      *
      * Stepping round: the agent's own avoidance against the player's NavMeshObstacle
      * (VoterSpawner.EnsurePlayerObstacle) does not resolve a player standing right on the
@@ -29,7 +30,7 @@ namespace PoliticalShift.Voters
      * close in front and slowed down, or touching) and feeds the answer to a PlayerBlockTracker.
      * Once that says "too often" the voter shoves: the player slides ShoveDistance across the voter's
      * walking direction in ShoveSeconds - along the NavMesh only, never through a wall or
-     * off the walkable floor -, the voter plays its gesture (VoterShoveGesture, replaceable
+     * off the walkable floor, to the other side if the floor ends on the player's (#3642) -, the voter plays its gesture (VoterShoveGesture, replaceable
      * by an animation later) and says something indignant. Then it walks on.
      *
      * No damage (PlayerHealth stays out of it) and no shove while the player is knocked out,
@@ -49,6 +50,10 @@ namespace PoliticalShift.Voters
         // The side (+1 right, -1 left) chosen for stepping round a player dead ahead, kept
         // until the player is off the path again; 0 = none chosen.
         private float m_StepSide;
+
+        // Where the player was last frame (#3642): his real velocity, whatever moved him.
+        private Vector3 m_LastPlayerPosition;
+        private bool m_PlayerSeen;
 
         /// <summary>The rules; set by the VoterSpawner right after spawning.</summary>
         public VoterShoveSettings Settings { get; set; } = new();
@@ -75,6 +80,7 @@ namespace PoliticalShift.Voters
             // Far from the player (VoterNpc.UpdateEvery, #3563) nothing can block or touch him.
             if (m_Voter == null || m_Agent == null || Time.deltaTime <= 0f || m_Voter.UpdateEvery > 1)
             {
+                m_PlayerSeen = false;
                 return;
             }
 
@@ -92,7 +98,8 @@ namespace PoliticalShift.Voters
                 return;
             }
 
-            if (!m_Tracker.Update(blocked, Time.time, Settings) || !blocked || !CanShove(player, manager))
+            bool inWay = VoterShoveRules.StaysInTheWay(PlayerVelocity(player), walkDirection, Settings.CrossingSpeed);
+            if (!m_Tracker.Update(blocked, inWay, Time.time, Settings) || !blocked || !CanShove(player, manager))
             {
                 return;
             }
@@ -150,7 +157,17 @@ namespace PoliticalShift.Voters
                    && m_Agent.remainingDistance > m_Agent.stoppingDistance + 0.2f;
         }
 
-        private static float PlayerRadius(PlayerController player)
+        /// <summary>How fast the player really moved since the last frame (#3642) - pressing into a voter is no movement.</summary>
+        private Vector3 PlayerVelocity(PlayerController player)
+        {
+            Vector3 position = player.transform.position;
+            Vector3 velocity = m_PlayerSeen && Time.deltaTime > 0f ? (position - m_LastPlayerPosition) / Time.deltaTime : Vector3.zero;
+            m_LastPlayerPosition = position;
+            m_PlayerSeen = true;
+            return velocity;
+        }
+
+                private static float PlayerRadius(PlayerController player)
         {
             return player.TryGetComponent(out CharacterController controller) ? controller.radius : 0.35f;
         }
@@ -219,7 +236,9 @@ namespace PoliticalShift.Voters
 
         private void Shove(PlayerController player, Vector3 direction)
         {
-            Vector3 offset = ClampToNavMesh(player.transform.position, direction * Settings.ShoveDistance);
+            // To the player's side - or the other, if the floor ends there (#3642).
+            Vector3 offset = VoterShoveRules.PickShove(ClampToNavMesh(player.transform.position, direction * Settings.ShoveDistance),
+                ClampToNavMesh(player.transform.position, -direction * Settings.ShoveDistance), Settings.ShoveDistance);
             player.Push(offset, Settings.ShoveSeconds);
 
             m_Gesture.Play(player.transform.position - transform.position);

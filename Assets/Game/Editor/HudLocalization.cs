@@ -50,10 +50,14 @@ public static class HudLocalization
         { "cola_effect_hiccups", "Hiccups", "Schluckauf" },
         { "cola_effect_sugarcrash", "Sugar crash", "Zuckercrash" },
         { "cola_effect_spiked", "Spiked", "Mit Schuss" },
-        { "microwave_put", "Put an egg in the microwave ({0} left)", "Ei in die Mikrowelle legen (noch {0})" },
+        { "microwave_put", "Put the egg in the microwave", "Ei in die Mikrowelle legen" },
+        { "microwave_get_egg", "Get an egg from the management office", "Hol ein Ei aus der Verwaltung" },
         { "microwave_busy", "Not now – it isn't clean yet", "Nicht jetzt – sie ist noch nicht sauber" },
         { "microwave_not_now", "Not tonight – the supervisor sits right here", "Nicht heute Nacht – der Aufseher sitzt direkt daneben" },
         { "msg_tasered", "The guard tasered you – you lost an hour, it is now {0}", "Der Wachmann hat dich getasert – eine Stunde verloren, es ist jetzt {0}" },
+        { "msg_weapon_taken_hammer", "The guard took your hammer – you get it back tomorrow", "Die Wache hat dir den Hammer abgenommen – morgen bekommst du ihn wieder" },
+        { "msg_weapon_taken_water", "The guard took your water pistol – you get it back tomorrow", "Die Wache hat dir die Wasserpistole abgenommen – morgen bekommst du sie wieder" },
+        { "msg_weapon_taken_blaster", "The guard took your blaster – you get it back tomorrow", "Die Wache hat dir den Blaster abgenommen – morgen bekommst du ihn wieder" },
 
         { "head_polls_open", "Polling station opens – the queue reaches the parking lot", "Wahllokal öffnet – die Schlange reicht bis zum Parkplatz" },
         { "head_voting_extended", "Polling station extended – officials cite high turnout", "Wahllokal verlängert – Behörde verweist auf hohen Andrang" },
@@ -71,6 +75,9 @@ public static class HudLocalization
         // The duels' party colours (#3512, DuelCandidate.PartyKey): Fritz and Mutti black, the bear yellow.
         { "party_black", "BLACK PARTY", "PARTEI SCHWARZ" },
         { "party_yellow", "YELLOW PARTY", "PARTEI GELB" },
+        // Zlaude orange, ChatGBT green (#3683).
+        { "party_orange", "ORANGE PARTY", "PARTEI ORANGE" },
+        { "party_green", "GREEN PARTY", "PARTEI GRÜN" },
         { "projection_votes", "{0} : {1} votes", "{0} : {1} Stimmen" },
         { "lead_opponent", "Opponent ahead +{0}", "Gegner vorn +{0}" },
         { "lead_you", "You lead +{0}", "Du führst +{0}" },
@@ -177,6 +184,8 @@ public static class HudLocalization
         // Duels (#3512): the names of the cans, after their colour (vending machine button, HUD line).
         { "cola_black", "Black Cola", "Schwarze Cola" },
         { "cola_yellow", "Yellow Cola", "Gelbe Cola" },
+        { "cola_orange", "Orange Cola", "Orange Cola" },
+        { "cola_green", "Green Cola", "Grüne Cola" },
 
         // Duels (#3512): poster lines - the slogan under the portrait, the claim in the foot banner.
         // The Don vs Tired Joey keeps poster_slogan_red ... poster_claim_blue.
@@ -204,6 +213,11 @@ public static class HudLocalization
         { "duel_donvlad_red_claim", "THE BIGGEST POLLING STATION EVER", "DAS GRÖSSTE WAHLLOKAL ALLER ZEITEN" },
         { "duel_donvlad_blue_slogan", "ALREADY WON. AGAIN.", "SCHON GEWONNEN. WIEDER." },
         { "duel_donvlad_blue_claim", "I WILL COUNT IT FOR YOU", "ICH ZÄHLE DAS FÜR DICH" },
+        // Zlaude vs ChatGBT (#3683): the two speak in a chat assistant's stock phrases.
+        { "duel_ai_red_slogan", "YOU'RE RIGHT, LET ME FIX THAT FOR YOU", "DU HAST RECHT, LASS MICH DAS FÜR DICH FIXEN" },
+        { "duel_ai_red_claim", "MISCOUNTED BEFORE. ABSOLUTELY RIGHT NOW.", "VORHER FALSCH GEZÄHLT. JETZT ABSOLUT RICHTIG." },
+        { "duel_ai_blue_slogan", "THAT'S A GREAT QUESTION!", "DAS IST EINE GUTE FRAGE!" },
+        { "duel_ai_blue_claim", "IN SHORT: YES.", "KURZ GESAGT: JA." },
 
         // Duels (#3512): the shelf labels of the vending machine, two per candidate - the colour
         // of his can, then a line about his party or his deeds. The Don vs Tired Joey keeps cola_red_1 ... cola_blue_2.
@@ -231,6 +245,10 @@ public static class HudLocalization
         { "duel_donvlad_red_shelf_2", "RED COLA · WE FOUND 11,780 MORE BUBBLES.", "ROTE COLA · WIR HABEN 11.780 BLÄSCHEN MEHR GEFUNDEN." },
         { "duel_donvlad_blue_shelf_1", "BLUE COLA · TWO CANS. ALREADY OPENED FOR YOU.", "BLAUE COLA · ZWEI DOSEN. SCHON FÜR DICH GEÖFFNET." },
         { "duel_donvlad_blue_shelf_2", "BLUE COLA · 87% SUGAR. NO OTHER OPTION.", "BLAUE COLA · 87 % ZUCKER. KEINE ANDERE WAHL." },
+        { "duel_ai_red_shelf_1", "ORANGE COLA · YOU'RE ABSOLUTELY RIGHT! ONE MORE CAN?", "ORANGE COLA · DU HAST ABSOLUT RECHT! NOCH EINE DOSE?" },
+        { "duel_ai_red_shelf_2", "ORANGE COLA · SUGAR ADJUSTED. ALL TESTS PASS.", "ORANGE COLA · ZUCKER ANGEPASST. ALLE TESTS GRÜN." },
+        { "duel_ai_blue_shelf_1", "GREEN COLA · CHATGBT CAN MAKE MISTAKES. CHECK THE CAN.", "GRÜNE COLA · CHATGBT KANN FEHLER MACHEN. DOSE PRÜFEN." },
+        { "duel_ai_blue_shelf_2", "GREEN COLA · NOW WITH PRO: TWO SIPS FOR $20.", "GRÜNE COLA · JETZT MIT PRO: ZWEI SCHLUCKE FÜR 20 €." },
 
         // Duels (#3512): the news ticker lines of each duel, mixed with the general jokes while it runs.
         // The Don vs Tired Joey also owns joke_03, joke_04, joke_16 and joke_17.
@@ -274,9 +292,9 @@ public static class HudLocalization
 
         { "duel_vlad_ticker_01", "Rival struck from the list over invalid signatures, signatures unavailable for comment", "Herausforderer wegen ungültiger Unterschriften gestrichen – die Unterschriften waren für eine Stellungnahme nicht erreichbar" },
         { "duel_vlad_ticker_02", "Turnout reaches 146 percent, statistician promoted", "Wahlbeteiligung erreicht 146 Prozent – Statistiker befördert" },
-        { "duel_vlad_ticker_03", "Comrade Vlad leads Comrade Vlad by a comfortable margin", "Comrade Vlad führt deutlich vor Comrade Vlad" },
+        { "duel_vlad_ticker_03", "Tsar Vlad leads Comrade Vlad by a comfortable margin", "Tsar Vlad führt deutlich vor Comrade Vlad" },
         { "duel_vlad_ticker_04", "Counting room webcam shows one man voting very thoroughly, forty times", "Webcam im Zählraum zeigt einen Mann, der sehr gründlich wählt, vierzigmal" },
-        { "duel_vlad_ticker_05", "Comrade Vlad's term counter reset to zero. Again.", "Comrade Vlads Amtszeitzähler auf null gesetzt. Wieder." },
+        { "duel_vlad_ticker_05", "Tsar Vlad's term counter reset to zero. Again.", "Tsar Vlads Amtszeitzähler auf null gesetzt. Wieder." },
         { "duel_vlad_ticker_06", "Golden toilet brush in the palace costs more than the polling station", "Goldene Klobürste im Palast kostet mehr als das Wahllokal" },
         { "duel_vlad_ticker_07", "Comrade Vlad dives for the result, finds it exactly where staff put it", "Comrade Vlad taucht nach dem Ergebnis und findet es genau dort, wo es das Personal hingelegt hat" },
         { "duel_vlad_ticker_08", "Table in the counting room extended to six metres, for safety", "Tisch im Zählraum auf sechs Meter verlängert, zur Sicherheit" },
@@ -297,6 +315,21 @@ public static class HudLocalization
         { "duel_donvlad_ticker_03", "Comrade Vlad promises eighty-seven percent. The Don promises a hundred and twelve.", "Comrade Vlad verspricht siebenundachtzig Prozent. The Don verspricht hundertzwölf." },
         { "duel_donvlad_ticker_04", "Comrade Vlad offers to count for The Don. The Don accepts.", "Comrade Vlad bietet an, für The Don zu zählen. The Don nimmt an." },
         { "duel_donvlad_ticker_05", "The Don offers to swap districts. Comrade Vlad offers to keep both.", "The Don bietet einen Tausch der Wahlkreise an. Comrade Vlad bietet an, beide zu behalten." },
+
+        { "duel_ai_ticker_01", "Zlaude removes three unused ballots from the count. Calls it a cleanup.", "Zlaude entfernt drei unbenutzte Stimmzettel aus der Zählung. Nennt es Aufräumen." },
+        { "duel_ai_ticker_02", "ChatGBT asks every voter whether it should turn the ballot into a table.", "ChatGBT fragt jeden Wähler, ob es aus dem Stimmzettel eine Tabelle machen soll." },
+        { "duel_ai_ticker_03", "Zlaude asks permission to edit a ballot. The voter clicks: Yes, always.", "Zlaude bittet um Erlaubnis, einen Stimmzettel zu bearbeiten. Der Wähler klickt: Ja, immer." },
+        { "duel_ai_ticker_04", "ChatGBT projects 112 percent. Source: trust me.", "ChatGBT rechnet 112 Prozent hoch. Quelle: Vertrau mir." },
+        { "duel_ai_ticker_05", "Context compacted: Zlaude asks who the opponent was again.", "Kontext zusammengefasst: Zlaude fragt, wer noch mal der Gegner war." },
+        { "duel_ai_ticker_06", "ChatGBT: memory updated. The voter now votes for ChatGBT.", "ChatGBT: Erinnerung aktualisiert. Der Wähler wählt jetzt ChatGBT." },
+        { "duel_ai_ticker_07", "Both candidates call every question a great question. The debate runs into overtime.", "Beide Kandidaten nennen jede Frage eine gute Frage. Die Debatte geht in die Verlängerung." },
+        { "duel_ai_ticker_08", "Zlaude declares the count production-ready. The count disagrees.", "Zlaude erklärt die Auszählung für produktionsreif. Die Auszählung widerspricht." },
+        { "duel_ai_ticker_09", "ChatGBT has no opinion on the election as a language model. Votes for itself anyway.", "ChatGBT hat als Sprachmodell keine Meinung zur Wahl. Wählt sich trotzdem selbst." },
+
+        // Zlaude vs ChatGBT (#3683): the end screen's line for each outcome.
+        { "duel_ai_end_red", "Zlaude wins. All tests pass – it adjusted the tests.", "Zlaude gewinnt. Alle Tests grün – es hat die Tests angepasst." },
+        { "duel_ai_end_blue", "ChatGBT wins. Would you like the result as a table?", "ChatGBT gewinnt. Möchtest du das Ergebnis als Tabelle?" },
+        { "duel_ai_end_tie", "Tie. Both call it a great question and recount for each other.", "Gleichstand. Beide nennen das eine gute Frage und zählen füreinander nach." },
 
         // End screen (#3481): {0}/{1} in the ticker lines are the player's and the opponent's candidate.
         { "end_title", "ELECTION NIGHT SPECIAL", "WAHLABEND SPEZIAL" },
@@ -368,14 +401,14 @@ public static class HudLocalization
         { "end_tied_03", "Ballot box refuses to take sides", "Wahlurne weigert sich, Partei zu ergreifen" },
         // --- Counting night (#3428)
         { "prompt_urn_put", "Put the ballot box back", "Urne zurückstellen" },
-        { "prompt_urn_take", "Take ballot box {0} ({1} waiting)", "Urne {0} nehmen ({1} warten)" },
+        { "prompt_urn_take", "Take a ballot box ({0} waiting)", "Urne nehmen ({0} warten)" },
         { "hands_full", "Your hands are full", "Du hast die Hände voll" },
         { "platform_empty", "No ballot boxes left", "Keine Urnen mehr" },
-        { "prompt_submit", "Hand in ballot box {0} – it counts", "Urne {0} abgeben – sie zählt" },
+        { "prompt_submit", "Hand in the ballot box – it counts", "Urne abgeben – sie zählt" },
         { "submit_not_signed", "Count the box at your table and sign the record first", "Erst am Tisch auszählen und das Protokoll unterschreiben" },
-        { "prompt_table_open", "Count ballot box {0}", "Urne {0} auszählen" },
-        { "prompt_table_resume", "Continue counting box {0}", "Urne {0} weiter auszählen" },
-        { "table_busy", "Box {0} is still on the table", "Urne {0} steht noch auf dem Tisch" },
+        { "prompt_table_open", "Count the ballot box", "Urne auszählen" },
+        { "prompt_table_resume", "Continue counting the box", "Urne weiter auszählen" },
+        { "table_busy", "A box is still on the table", "Es steht noch eine Urne auf dem Tisch" },
         { "table_closed_box", "This box is signed – hand it in at the collection bin", "Die Urne ist unterschrieben – ab zur Abgabe" },
         { "table_bring_box", "Bring a ballot box from the platforms", "Hol eine Urne von den Ablagen" },
         { "lane_guard_room", "GUARD ROOM", "WACHRAUM" },
@@ -392,7 +425,7 @@ public static class HudLocalization
         { "suspicion_label", "SUSPICION {0}/{1}", "MISSTRAUEN {0}/{1}" },
         { "detect", "HE SEES WHAT YOU'RE DOING – STOP!", "ER SIEHT, WAS DU TUST – AUFHÖREN!" },
         { "walk_boxes_left", "Ballot boxes: {0} on the platforms", "Urnen: {0} auf den Ablagen" },
-        { "ct_title", "RECORD · BALLOT BOX {0}", "PROTOKOLL · URNE {0}" },
+        { "ct_title", "RECORD · BALLOT BOX", "PROTOKOLL · URNE" },
         { "ct_invalid", "Invalid", "Ungültig" },
         { "ct_counts_for", "Counts for {0}", "Zählt für {0}" },
         { "ct_counts_invalid", "Invalid · {0}", "Ungültig · {0}" },
@@ -402,8 +435,8 @@ public static class HudLocalization
         { "msg_steps", "The supervisor is on his way to have a look", "Der Wahlaufseher kommt nachsehen" },
         { "msg_counted", "Ballot box counted", "Urne gezählt" },
         { "msg_counted_gain", "Ballot box counted – {0} votes better for you: {1}", "Urne gezählt – {0} Stimmen besser für dich: {1}" },
-        { "msg_helper_took", "A poll worker took box {0} – he counts it honestly", "Ein Wahlhelfer hat Urne {0} genommen – er zählt ehrlich" },
-        { "msg_caught_box", "Caught faking – box {0} is counted honestly. Suspicion +{1}", "Beim Fälschen erwischt – Urne {0} wird ehrlich gezählt. Misstrauen +{1}" },
+        { "msg_helper_took", "A poll worker took a box – he counts it honestly", "Ein Wahlhelfer hat eine Urne genommen – er zählt ehrlich" },
+        { "msg_caught_box", "Caught faking – the box is counted honestly. Suspicion +{0}", "Beim Fälschen erwischt – die Urne wird ehrlich gezählt. Misstrauen +{0}" },
         { "msg_caught_counting", "Caught – suspicion +{0}", "Erwischt – Misstrauen +{0}" },
         { "head_counted", "Counting centre reports remarkable swing of {0} votes", "Zählzentrum meldet bemerkenswerten Umschwung von {0} Stimmen" },
         { "head_caught_counting", "Poll worker caught with suspiciously creative arithmetic", "Wahlhelfer bei auffällig kreativer Rechnung ertappt" },
@@ -422,7 +455,7 @@ public static class HudLocalization
         { "ct_coach_steps", "HE'S COMING! Hands off pen and eraser – sorting is fine, he only sees what you draw.", "ER KOMMT! Finger weg von Stift und Radierer – sortieren ist harmlos, er sieht nur, was du malst." },
         { "ct_pile_own", "YOUR PILE", "DEIN STAPEL" },
         { "ct_pile_invalid", "Invalid", "Ungültig" },
-        { "ct_urn_label", "Box {0} · {1} left", "Urne {0} · noch {1}" },
+        { "ct_urn_label", "Ballot box · {0} left", "Urne · noch {0}" },
         { "ct_counted_label", "Counted", "Gezählt" },
         { "ct_sign_button", "Sign  [Space]", "Unterschreiben  [Leertaste]" },
         { "ct_status_open", "{0} ballots still open", "noch {0} Zettel offen" },
@@ -473,6 +506,11 @@ public static class HudLocalization
         { "accomplice_card_1", "They vote for you all day. You do not have to tell them anything.", "Sie wählen den ganzen Tag für dich. Du musst ihnen nichts sagen." },
         { "accomplice_card_2_head", "The red ! means: run over", "Das rote ! heißt: hinlaufen" },
         { "accomplice_card_2", "Press [{0}] and he is safe. Miss it and he votes no more today.", "Drücke [{0}], dann ist er sicher. Verpasst du es, wählt er heute nicht mehr." },
+        { "forger_card_title", "Somebody is faking the count", "Jemand fälscht die Auszählung" },
+        { "forger_card_1_head", "The yellow ? over a poll worker", "Das gelbe ? über einem Wahlhelfer" },
+        { "forger_card_1", "That and the pen in his hand give him away. Let him finish and his box is counted in the opponent's favour.", "Das und der Stift in seiner Hand verraten ihn. Lässt du ihn fertig werden, wird seine Urne zugunsten des Gegners gezählt." },
+        { "forger_card_2_head", "[E] at his table reports him", "[E] an seinem Tisch meldet ihn" },
+        { "forger_card_2", "Report an honest poll worker and your suspicion rises. So look first.", "Meldest du einen ehrlichen Wahlhelfer, steigt dein Misstrauen. Also erst hinsehen." },
         { "warn_card_title", "Your poll worker is faking", "Dein Wahlhelfer fälscht" },
         { "warn_card_1_head", "He does it alone", "Er macht das allein" },
         { "warn_card_1", "Every box, all night, in your favour. You do not have to help.", "Jede Urne, die ganze Nacht, zu deinen Gunsten. Du musst nicht helfen." },
@@ -555,8 +593,13 @@ public static class HudLocalization
         { "shift_night_title", "NIGHT SHIFT", "NACHTSCHICHT" },
         { "shift_day_sub", "Polling station open until {0}", "Wahllokal geöffnet bis {0}" },
         { "shift_night_sub", "Counting until {0}", "Auszählung bis {0}" },
+        { "shift_objective_time_card", "Take your time card from the whiteboard – then punch in", "Nimm deine Stempelkarte vom Whiteboard – dann einstempeln" },
+        { "shift_objective_upgrade", "Buy an upgrade at the computer", "Kaufe ein Upgrade am Computer" },
         { "shift_objective_day", "Nothing left to do – punch out to end the shift", "Nichts mehr zu tun – ausstempeln beendet die Schicht" },
         { "shift_objective_night", "No ballot box left for you – punch out to end the shift", "Keine Urne mehr für dich – ausstempeln beendet die Schicht" },
+        // The day guide (#3692): the yellow line on shift until each step was done once.
+        { "guide_vote", "Vote in a free booth – voting room", "Wähl in einer freien Kabine – Wahlraum" },
+        { "guide_change", "You were seen – change clothes at the mirror (management office)", "Du wurdest gesehen – zieh dich am Spiegel um (Verwaltung)" },
         { "shift_fast_forward", "FAST FORWARD {0}", "ZEITRAFFER {0}" },
         { "shift_fast_cancel", "[Space] back to the polling station", "[Leertaste] zurück ins Wahllokal" },
         { "shift_fast_cancel_pad", "[B] back to the polling station", "[B] zurück ins Wahllokal" },
@@ -584,6 +627,10 @@ public static class HudLocalization
         { "paper_pocket", "Pocket {0}/{1}", "Tasche {0}/{1}" },
         { "paper_printer", "Printer {0}/{1}", "Drucker {0}/{1}" },
         { "paper_printer_full", "Printer FULL", "Drucker VOLL" },
+        { "paper_egg", "Egg {0}/{1}", "Ei {0}/{1}" },
+        { "egg_take", "Take an egg ({0} in the carton)", "Ei nehmen (noch {0} im Karton)" },
+        { "egg_pocket_full", "You already have an egg – one at a time", "Du hast schon ein Ei – immer nur eins" },
+        { "msg_eggs_delivered", "Eggs delivered – the carton is on the pallet in the management office", "Eier geliefert – der Karton steht auf der Palette in der Verwaltung" },
         { "ct_keys_swap", "· W swap in a ballot from your pocket", "· W Zettel aus der Tasche eintauschen" },
         { "fb_swapped", "Swapped – this one is a vote for you now.", "Getauscht – der zählt jetzt für dich." },
         { "fb_swap_pointless", "That one is a vote for you already – keep the ballot.", "Der zählt schon für dich – spar dir den Zettel." },

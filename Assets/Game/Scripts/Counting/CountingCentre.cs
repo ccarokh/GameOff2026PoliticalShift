@@ -5,7 +5,6 @@ using PoliticalShift.Automation;
 using PoliticalShift.BallotMiniGame;
 using PoliticalShift.Hud;
 using PoliticalShift.Shop;
-using TMPro;
 using UnityEngine;
 
 namespace PoliticalShift.Counting
@@ -19,10 +18,10 @@ namespace PoliticalShift.Counting
         /// <summary>The player handed in a box (value: the lead it brought).</summary>
         Counted,
 
-        /// <summary>A poll worker took a box from a platform (value: its number).</summary>
+        /// <summary>A poll worker took a box from a platform.</summary>
         HelperTook,
 
-        /// <summary>Caught faking: a box was seized (value: its number).</summary>
+        /// <summary>Caught faking: the box on the table was seized.</summary>
         CaughtBox,
 
         /// <summary>Caught faking at no station in particular.</summary>
@@ -491,7 +490,7 @@ namespace PoliticalShift.Counting
 
         public void ReportHelperTook(Urn urn)
         {
-            News?.Invoke(CountingNews.HelperTook, urn.Id);
+            News?.Invoke(CountingNews.HelperTook, 0);
         }
 
         /// <summary>
@@ -956,10 +955,26 @@ namespace PoliticalShift.Counting
 
         #endregion
 
-        /// <summary>Pressing E on a poll worker would do something: at night, once per figure and election.</summary>
+        /// <summary>
+        /// Pressing E on a poll worker would do something: at night, once per figure and election,
+        /// while he sits at his table and a box is still open for the poll workers - not after the
+        /// last one (#3682, FarewellRules.CanReport).
+        /// </summary>
         public bool CanReportHelper(CountingHelper helper)
         {
-            return IsNight && helper != null && !helper.IsOut && !helper.IsReported;
+            return helper != null && FarewellRules.CanReport(IsNight, helper.IsSeatedAtTable, helper.IsOut, helper.IsReported, helper.IsLeaving, UrnPlaces());
+        }
+
+        /// <summary>Where every box of the night is (#3682).</summary>
+        private IEnumerable<UrnPlace> UrnPlaces()
+        {
+            foreach (Urn urn in m_Urns)
+            {
+                if (urn != null)
+                {
+                    yield return urn.Place;
+                }
+            }
         }
 
         /// <summary>
@@ -1132,7 +1147,6 @@ namespace PoliticalShift.Counting
                 {
                     CountHonestly(urn);
                     news = CountingNews.CaughtBox;
-                    value = urn.Id;
                 }
             }
 
@@ -1183,40 +1197,10 @@ namespace PoliticalShift.Counting
             seal.transform.localScale = new Vector3(0.08f, 0.004f, 0.36f);
             seal.GetComponent<Renderer>().sharedMaterial = SealMaterial;
 
-            CreateNumberLabel(view.transform, urn.Id, Settings.NumberFont);
+            // No number on the box any more (#3691): nothing in the game asks for it.
 
             m_Views[urn] = view;
             return view;
-        }
-
-        /// <summary>
-        /// The box's number on its front (#3565): a TextMeshPro in the world in the font of the
-        /// signs (<paramref name="font"/>, CountingSettings.NumberFont; null = the default TMP
-        /// font), depth tested - a figure in front of the box covers it. (A legacy TextMesh with
-        /// its built-in font material is drawn over everything.)
-        /// </summary>
-        public static TextMeshPro CreateNumberLabel(Transform view, int id, TMP_FontAsset font = null)
-        {
-            // Inactive until the font is set: so TMP doesn't load (and touch) its default font first.
-            var go = new GameObject("Number");
-            go.SetActive(false);
-            go.transform.SetParent(view, false);
-            var label = go.AddComponent<TextMeshPro>();
-            if (font != null)
-            {
-                label.font = font;
-            }
-
-            go.SetActive(true);
-            label.transform.localPosition = new Vector3(0f, 0.19f, -0.172f);
-            label.rectTransform.sizeDelta = new Vector2(0.4f, 0.3f);
-            label.text = id.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            label.alignment = TextAlignmentOptions.Center;
-            label.textWrappingMode = TextWrappingModes.NoWrap;
-            label.fontSize = 2.6f;
-            label.color = Color.white;
-            label.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            return label;
         }
 
         public void DestroyView(Urn urn)

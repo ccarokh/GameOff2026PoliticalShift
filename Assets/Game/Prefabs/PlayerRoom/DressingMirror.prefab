@@ -180,6 +180,56 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2759622347601319401
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2232737029674135409}
+  - component: {fileID: 9021280533174254155}
+  m_Layer: 0
+  m_Name: Guide Arrow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &2232737029674135409
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2759622347601319401}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.7, z: 0.17}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3266436021196378072}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9021280533174254155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2759622347601319401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c36087154a714f643941e13df04d9eb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.HintArrow
+  m_Fill: {fileID: 2100000, guid: a7083f4932b52834c826fef3d34ff5a5, type: 2}
+  m_Outline: {fileID: 2100000, guid: 96d5f01d9dc42244391face0ec3762b9, type: 2}
+  m_Height: 0.25
+  m_Bob: 0.025
+  m_BobSeconds: 1.1
+  m_TurnSpeed: 90
 --- !u!1 &2787434867054682408
 GameObject:
   m_ObjectHideFlags: 0
@@ -669,6 +719,7 @@ Transform:
   - {fileID: 7604226249893788111}
   - {fileID: 5755167481389399027}
   - {fileID: 154064537107634027}
+  - {fileID: 2232737029674135409}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &8294099425568047719
@@ -736,6 +787,7 @@ MonoBehaviour:
   m_FogHold: 0.4
   m_FogClear: 1.8
   m_Catalog: {fileID: 11400000, guid: ead2ec380566c4230b2657b302daa19a, type: 2}
+  m_Arrow: {fileID: 2759622347601319401}
   m_Counter: {fileID: 7066252152294201314}
   m_NoOutfitsReason:
     m_TableReference:

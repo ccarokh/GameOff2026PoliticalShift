@@ -20,8 +20,9 @@ namespace PoliticalShift.GuardRoom
      * menu and once the day is over.
      *
      * The permanent BlinkingLight of the LED (from the guard room) is switched off -
-     * the LED only blinks while the phone rings. Ring and pick-up sounds are made in
-     * code (no audio files) and go to the SFX group of the mixer like the voices.
+     * the LED only blinks while the phone rings. The ring is a recording of a real phone
+     * (Ring Sound, #3593), looped while it rings; without it, and for the pick-up, the
+     * sounds are made in code. They go to the SFX group of the mixer like the voices.
      *
      * The call texts may hold {red} and {blue} for the candidates' names.
      */
@@ -71,6 +72,10 @@ namespace PoliticalShift.GuardRoom
         private Color m_DisplayRingColor = new(0.55f, 1f, 0.6f);
 
         [Header("Sound")]
+        [Tooltip("One ring and the pause after it, looped while the phone rings (#3593). Empty = a ring made in code.")]
+        [SerializeField]
+        private AudioClip m_RingSound;
+
         [Tooltip("Volume of the ring (soft).")]
         [SerializeField, Range(0f, 1f)]
         private float m_RingVolume = 0.25f;
@@ -105,7 +110,10 @@ namespace PoliticalShift.GuardRoom
         private float m_SpeakIn;
         private string m_PendingLine;
 
-        /// <summary>The rules behind it (for tests and debugging).</summary>
+        /// <summary>The recorded ring (#3593), null if the ring is made in code.</summary>
+        public AudioClip RingSound => m_RingSound;
+
+                /// <summary>The rules behind it (for tests and debugging).</summary>
         public DeskPhoneState State => m_State;
 
         /// <summary>The line of the running call as shown in the subtitle, empty when nobody talks.</summary>
@@ -425,11 +433,11 @@ namespace PoliticalShift.GuardRoom
             m_Speaker.VolumeScale = SfxFactor;
             m_Speaker.MaxDistance = 6f;
 
-            m_RingClip = CreateRingClip();
+            m_RingClip = m_RingSound == null ? CreateRingClip() : null;
             m_PickUpClip = CreatePickUpClip();
 
             m_RingSource = CreateSource("Ring", output, m_RingVolume, true);
-            m_RingSource.clip = m_RingClip;
+            m_RingSource.clip = m_RingSound != null ? m_RingSound : m_RingClip;
             m_ClickSource = CreateSource("Pick Up", output, 0.5f, false);
         }
 

@@ -96,6 +96,15 @@ namespace PoliticalShift.EndScreen
         /// <summary>Ready-made ballots in the player's pockets when the current day started (#3631).</summary>
         public int DayStartPocket { get; private set; }
 
+        /// <summary>
+        /// The player took his time card off the whiteboard (#3669). Only day 1 asks for it; a restart
+        /// of the day keeps it (the state lives for the whole session), a new campaign takes it away.
+        /// </summary>
+        public bool HasTimeCard { get; private set; }
+
+        /// <summary>Whether an egg was in the pocket when the current day started (#3660).</summary>
+        public bool DayStartEgg { get; private set; }
+
         #region Public Methods
 
         /// <summary>A new campaign: day 1, election 1, no results, no head start adjustment.</summary>
@@ -107,10 +116,18 @@ namespace PoliticalShift.EndScreen
             DayStartMoney = 0;
             DayStartTray = 0;
             DayStartPocket = 0;
+            DayStartEgg = false;
             Election = 1;
             HighestElection = 1;
             Completed = false;
             HeadStartAdjustment = 0;
+            HasTimeCard = false;
+        }
+
+        /// <summary>The player took his time card off the whiteboard (#3669).</summary>
+        public void TakeTimeCard()
+        {
+            HasTimeCard = true;
         }
 
         /// <summary>
@@ -141,6 +158,9 @@ namespace PoliticalShift.EndScreen
             HighestElection = Math.Max(Election, highestElection);
             HeadStartAdjustment = headStartAdjustment;
             Completed = completed;
+
+            // A saved campaign is past its first day: the time card was taken then (#3669).
+            HasTimeCard = true;
         }
 
         /// <summary>
@@ -228,6 +248,12 @@ namespace PoliticalShift.EndScreen
         {
             DayStartTray = Math.Max(0, tray);
             DayStartPocket = Math.Max(0, pocket);
+        }
+
+        /// <summary>Remembers whether the current day starts with an egg in the pocket (#3660), for RetryDay.</summary>
+        public void MarkDayStartEgg(bool inPocket)
+        {
+            DayStartEgg = inPocket;
         }
 
         /// <summary>The outcome of the current day. Only the first one per day counts; says whether it was taken.</summary>

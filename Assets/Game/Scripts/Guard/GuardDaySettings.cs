@@ -76,6 +76,11 @@ namespace PoliticalShift.Guard
         [SerializeField]
         private bool m_IndicatorOnlyWithBat = true;
 
+        [Tooltip("The player reads his curses as a subtitle only this close to him (m), with no wall or closed door between (#3614). His voice carries further.")]
+        [SerializeField]
+        [Min(0f)]
+        private float m_CurseSubtitleRadius = SupervisorCurseRules.DefaultSubtitleRadius;
+
         /// <summary>Real seconds at his post before the first break of the day (x to y).</summary>
         public Vector2 FirstPostSeconds => m_FirstPostSeconds;
 
@@ -103,6 +108,9 @@ namespace PoliticalShift.Guard
         public GuardHearingSettings Hearing => m_Hearing ??= new GuardHearingSettings();
 
         public bool IndicatorOnlyWithBat => m_IndicatorOnlyWithBat;
+
+        /// <summary>How close (m) the player reads his curses as a subtitle (#3614, SupervisorCurseRules.InEarshot).</summary>
+        public float CurseSubtitleRadius => m_CurseSubtitleRadius;
 
         /// <summary>His view by day (#3530). Null = GuardSight uses its built-in defaults.</summary>
         public GuardSightSettings Sight => m_Sight;

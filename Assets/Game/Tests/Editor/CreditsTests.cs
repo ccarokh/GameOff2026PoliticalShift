@@ -76,16 +76,23 @@ public class CreditsTests
     }
 
     [Test]
-    public void TheTeam_IsThere_AsAPlaceholder()
+    public void TheTeam_IsNamed()
     {
-        StringAssert.Contains("Namen folgen", Text("de", "CreditsTeam01"));
-        StringAssert.Contains("names to come", Text("en", "CreditsTeam01"));
+        // The names replace the placeholder (#3645).
+        foreach (string locale in new[] { "de", "en" })
+        {
+            StringAssert.Contains("Benjamin \"Arokh\" Hempel", Text(locale, "CreditsTeam01"), locale);
+            StringAssert.Contains("Justin Schmidt", Text(locale, "CreditsTeam01"), locale);
+        }
     }
 
     [Test]
-    public void TheTeamsOwnWork_IsReserved_ForThisProjectOnly()
+    public void TheTeamsOwnWork_IsReserved_ViewingAndBuildingAllowed()
     {
-        StringAssert.Contains("Alle Rechte vorbehalten – nur für dieses Projekt", Text("de", "CreditsTeam02"));
-        StringAssert.Contains("all rights reserved – for this project only", Text("en", "CreditsTeam02"));
+        // Our own licence in short (#3645): all rights reserved; looking, learning, building and running allowed.
+        StringAssert.Contains("Alle Rechte vorbehalten", Text("de", "CreditsTeam02"));
+        StringAssert.Contains("sonst nichts", Text("de", "CreditsTeam02"));
+        StringAssert.Contains("All rights reserved", Text("en", "CreditsTeam02"));
+        StringAssert.Contains("build and run this project", Text("en", "CreditsTeam02"));
     }
 }

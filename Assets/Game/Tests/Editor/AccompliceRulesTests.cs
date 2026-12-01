@@ -253,9 +253,9 @@ public class AccompliceRulesTests
     [Test]
     public void TheShopItems_AreTheOnesTheTicketPricedUp()
     {
-        var one = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopItem>("Assets/Game/Shop/Items/Accomplice.asset");
-        var two = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopItem>("Assets/Game/Shop/Items/Accomplice2.asset");
-        var costumes = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopItem>("Assets/Game/Shop/Items/SpareCostumes.asset");
+        var one = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopItem>("Assets/Config/Shop/Items/Accomplice.asset");
+        var two = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopItem>("Assets/Config/Shop/Items/Accomplice2.asset");
+        var costumes = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopItem>("Assets/Config/Shop/Items/SpareCostumes.asset");
         Assert.IsNotNull(one, "Accomplice.asset");
         Assert.IsNotNull(two, "Accomplice2.asset");
         Assert.IsNotNull(costumes, "SpareCostumes.asset");
@@ -285,7 +285,7 @@ public class AccompliceRulesTests
     [Test]
     public void TheCatalogListsThemAndNotThePlaceholderAnyMore()
     {
-        var catalog = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopCatalog>("Assets/Game/Shop/ShopCatalog.asset");
+        var catalog = UnityEditor.AssetDatabase.LoadAssetAtPath<ShopCatalog>("Assets/Config/Shop/ShopCatalog.asset");
         Assert.IsNotNull(catalog);
         var names = new System.Collections.Generic.List<string>();
         foreach (ShopItem item in catalog.Items)

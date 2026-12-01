@@ -55,10 +55,6 @@ namespace PoliticalShift.Counting
         [SerializeField]
         private int m_BallotsPerUrn = DefaultBallotsPerUrn;
 
-        [Tooltip("Font of the numbers on the ballot boxes (#3565): the static world font of the signs (WorldText SDF). Empty = the default TMP font.")]
-        [SerializeField]
-        private TMPro.TMP_FontAsset m_NumberFont;
-
         [Header("Counting table")]
         [Tooltip("Chance that a voter's ballot is spoiled (both crossed, nothing, scribbled) - it is invalid in the box. Rolled when it is cast (#3620); the player's own booth ballots never are.")]
         [Range(0f, 0.5f)]
@@ -115,9 +111,9 @@ namespace PoliticalShift.Counting
         [SerializeField, Min(0.3f)]
         private float m_FarewellCircle = 0.75f;
 
-        [Tooltip("How far (m) from the counting room door into the room they meet, towards their tables.")]
-        [SerializeField, Min(0.5f)]
-        private float m_RoomMeetDistance = 3f;
+        [Tooltip("How far (m) from the middle of their seats towards the counting room door they meet (#3589): the free middle of the room.")]
+        [SerializeField, Min(0f)]
+        private float m_RoomMeetDistance = 0.9f;
 
         [Tooltip("Where they meet in the corridor: this far (m) out of the door, and this far along the corridor, away from where the supervisor comes from.")]
         [SerializeField]
@@ -243,9 +239,6 @@ namespace PoliticalShift.Counting
         private int m_SuspicionPerCatch = DefaultSuspicionPerCatch;
 
         public int BallotsPerUrn => m_BallotsPerUrn;
-
-        /// <summary>Font of the numbers on the ballot boxes; null = the default TMP font.</summary>
-        public TMPro.TMP_FontAsset NumberFont => m_NumberFont;
 
         public float SpoiledShare => m_SpoiledShare;
 
